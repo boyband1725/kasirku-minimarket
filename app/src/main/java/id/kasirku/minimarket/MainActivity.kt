@@ -3,6 +3,7 @@ package id.kasirku.minimarket
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.os.Bundle
+import android.util.Log
 import android.print.PrintAttributes
 import android.print.PrintManager
 import android.webkit.JavascriptInterface
@@ -90,8 +91,23 @@ class MainActivity : ComponentActivity() {
 
                             override fun onPageFinished(view: WebView, url: String) {
                                 canGoBack = view.canGoBack()
+                                Log.i("SeaMartWebView", "Page finished: $url")
                                 view.evaluateJavascript(
-                                    "(function(){window.print=function(){if(window.SeaMartAndroid){window.SeaMartAndroid.printPage();}};})();",
+                                    """(function(){
+                                      window.print=function(){if(window.SeaMartAndroid){window.SeaMartAndroid.printPage();}};
+                                      window.setTimeout(function(){
+                                        var app=document.querySelector('.app');
+                                        var login=document.getElementById('loginroot');
+                                        var content=document.getElementById('view');
+                                        var appVisible=app && getComputedStyle(app).display!=='none';
+                                        var loginVisible=login && getComputedStyle(login).display!=='none' && login.innerHTML.trim();
+                                        if(appVisible && !loginVisible && content && !content.innerHTML.trim()){
+                                          content.innerHTML='<section style=\"margin:16px;padding:20px;border:1px solid #f0c36d;border-radius:12px;background:#fffaf0;color:#573d12;font:14px Arial,sans-serif\"><h3 style=\"margin-top:0\">Konten SeaMart belum tampil</h3><p>WebView berhasil membuka situs, tetapi halaman belum menghasilkan konten. Periksa koneksi dan pesan JavaScript.</p><pre id=\"sm-android-diagnostic\" style=\"white-space:pre-wrap;overflow-wrap:anywhere\"></pre><button onclick=\"location.reload()\" style=\"padding:10px 16px;border:0;border-radius:8px;background:#087b70;color:white\">Muat ulang</button></section>';
+                                          var detail=document.getElementById('sm-android-diagnostic');
+                                          if(detail)detail.textContent=window.__seamartRuntimeError||'Tidak ada pesan error JavaScript yang tercatat.';
+                                        }
+                                      },8000);
+                                    })();""",
                                     null
                                 )
                             }
@@ -99,7 +115,17 @@ class MainActivity : ComponentActivity() {
                                 canGoBack = view.canGoBack()
                             }
                         }
-                        webChromeClient = WebChromeClient()
+                        webChromeClient = object : WebChromeClient() {
+                            override fun onConsoleMessage(message: android.webkit.ConsoleMessage): Boolean {
+                                val line = "${message.message()} -- ${message.sourceId()}:${message.lineNumber()}"
+                                when (message.messageLevel()) {
+                                    android.webkit.ConsoleMessage.MessageLevel.ERROR -> Log.e("SeaMartWebConsole", line)
+                                    android.webkit.ConsoleMessage.MessageLevel.WARNING -> Log.w("SeaMartWebConsole", line)
+                                    else -> Log.d("SeaMartWebConsole", line)
+                                }
+                                return true
+                            }
+                        }
                         loadUrl(POS_URL)
                     }
                 },
