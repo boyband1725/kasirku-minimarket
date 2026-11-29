@@ -5,6 +5,11 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.graphics.Color
+import android.view.View
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebView
@@ -20,6 +25,16 @@ class MainActivity : ComponentActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Keep the WebView below the Android status bar and above the navigation bar.
+        // This prevents the MYstore header/content from being drawn underneath system icons.
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        window.statusBarColor = Color.rgb(13, 91, 155)
+        window.navigationBarColor = Color.rgb(245, 248, 251)
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = false
+            isAppearanceLightNavigationBars = true
+        }
 
         val webView = WebView(this)
         appWebView = webView
@@ -38,6 +53,12 @@ class MainActivity : ComponentActivity() {
             displayZoomControls = false
         }
         webView.isVerticalScrollBarEnabled = true
+        webView.clipToPadding = true
+        ViewCompat.setOnApplyWindowInsetsListener(webView) { view, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
         webView.isHorizontalScrollBarEnabled = false
         webView.webViewClient = WebViewClient()
         webView.webChromeClient = object : WebChromeClient() {
