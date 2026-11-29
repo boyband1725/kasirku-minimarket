@@ -15107,3 +15107,26 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 </style>
 
 
+
+<style id="seamart-hide-duplicate-top-search-v1">
+/* Hilangkan kolom pencarian global di atas header POS; kolom scan/barcode katalog tetap ada. */
+#view .odoo-pos-tools,
+#view .pos-global-search{display:none!important}
+</style>
+<script id="seamart-hide-duplicate-top-search-script-v1">
+(function(){
+ function hideDuplicateTopSearch(){
+  var root=document.getElementById('view')||document;
+  root.querySelectorAll('input').forEach(function(input){
+   var hint=((input.getAttribute('placeholder')||'')+' '+(input.getAttribute('aria-label')||'')).toLowerCase();
+   if(!/cari produk/.test(hint))return;
+   if(input.closest('.odoo-catalog-panel')||input.id==='posbarcode')return;
+   var wrap=input.closest('.odoo-pos-tools,.pos-global-search,.pos-searchbox,.search-box,.search-wrap')||input.parentElement;
+   if(wrap)wrap.style.setProperty('display','none','important');
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hideDuplicateTopSearch);
+ else hideDuplicateTopSearch();
+ new MutationObserver(hideDuplicateTopSearch).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
