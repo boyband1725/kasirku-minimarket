@@ -7485,6 +7485,130 @@ body:has(#odooPosLayout) #odooOrderPanel #checkoutBtn{background:linear-gradient
     grid-template-columns:42px minmax(0,1fr) 42px!important;
   }
 }
+
+/* FINAL DESKTOP POS WORKSPACE — isolated from Android/tablet layout */
+@media (min-width:1101px){
+ body.seamart-pos-fullscreen .content,
+ body .content:has(#odooPosLayout){
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  padding:18px 22px!important;
+ }
+ #odooPosLayout.odoo-pos-layout{
+  display:grid!important;
+  grid-template-columns:150px minmax(0,1fr) 370px!important;
+  gap:14px!important;
+  align-items:stretch!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+ }
+ #odooPosLayout>.odoo-category-panel{
+  grid-column:1!important;grid-row:1!important;
+  min-width:0!important;max-height:calc(100vh - 145px)!important;
+  overflow:auto!important;position:sticky!important;top:76px!important;
+ }
+ #odooPosLayout>.odoo-catalog-panel{
+  grid-column:2!important;grid-row:1!important;
+  display:flex!important;flex-direction:column!important;
+  min-width:0!important;width:100%!important;
+  height:calc(100vh - 145px)!important;max-height:calc(100vh - 145px)!important;
+  min-height:0!important;padding:16px!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  scrollbar-gutter:stable!important;
+ }
+ #odooPosLayout>.odoo-order-panel{
+  grid-column:3!important;grid-row:1!important;
+  display:flex!important;flex-direction:column!important;
+  min-width:0!important;width:100%!important;
+  height:calc(100vh - 145px)!important;max-height:calc(100vh - 145px)!important;
+  min-height:0!important;position:sticky!important;top:76px!important;
+  overflow:hidden!important;
+ }
+ #odooPosLayout .odoo-order-head{flex:0 0 auto!important;padding:17px 18px!important}
+ #odooPosLayout .odoo-order-body{
+  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+  min-height:0!important;overflow:hidden!important;padding:14px 16px!important;
+ }
+ #odooPosLayout .odoo-order-lines{
+  flex:1 1 auto!important;min-height:90px!important;
+  max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;
+ }
+ #odooPosLayout .odoo-order-body>.grand,
+ #odooPosLayout .odoo-order-body>.odoo-checkout,
+ #odooPosLayout .odoo-order-body>button.odoo-checkout{flex:0 0 auto!important}
+ #odooPosLayout #posproducts.odoo-products{
+  display:block!important;flex:1 0 auto!important;width:100%!important;
+  min-width:0!important;overflow:visible!important;
+ }
+ #odooPosLayout #posproducts .pos-featured,
+ #odooPosLayout #posproducts .pos-all-products{
+  display:block!important;width:100%!important;max-width:none!important;
+  min-width:0!important;margin:0 0 14px!important;box-sizing:border-box!important;
+ }
+ #odooPosLayout #posproducts .pos-featured-grid,
+ #odooPosLayout #posproducts .pos-products-grid{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-auto-rows:auto!important;grid-template-rows:none!important;
+  align-items:stretch!important;gap:12px!important;width:100%!important;
+  max-height:none!important;min-height:0!important;overflow:visible!important;
+ }
+ #odooPosLayout #posproducts .odoo-product{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;
+  padding:9px!important;gap:5px!important;box-sizing:border-box!important;
+ }
+ #odooPosLayout #posproducts .odoo-product-image{
+  display:grid!important;width:100%!important;height:92px!important;
+  min-height:92px!important;max-height:92px!important;flex:0 0 92px!important;
+  overflow:hidden!important;
+ }
+ #odooPosLayout #posproducts .odoo-product-image img{
+  width:100%!important;height:100%!important;object-fit:contain!important;
+ }
+ #odooPosLayout #posproducts .odoo-product-name{
+  display:-webkit-box!important;min-height:34px!important;max-height:34px!important;
+  overflow:hidden!important;font-size:12px!important;line-height:1.4!important;
+  -webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;
+ }
+ #odooPosLayout #posproducts .odoo-product-price{
+  display:block!important;min-height:30px!important;margin-top:3px!important;
+  padding:6px 7px!important;font-size:13px!important;
+ }
+ #odooPosLayout #posproducts .product-qty-control{
+  display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+  gap:6px!important;width:100%!important;margin-top:auto!important;padding-top:7px!important;
+ }
+ #odooPosLayout #posproducts .product-qty-control button{
+  flex:0 0 32px!important;width:32px!important;min-width:32px!important;
+  max-width:32px!important;height:32px!important;min-height:32px!important;
+ }
+ #odooPosLayout #posproducts .product-qty-control .qty-value{
+  flex:1 1 auto!important;min-width:0!important;height:32px!important;min-height:32px!important;
+ }
+ #odooPosLayout .odoo-catalog-top{
+  display:flex!important;flex:0 0 auto!important;align-items:center!important;
+  flex-wrap:nowrap!important;gap:12px!important;margin-bottom:14px!important;
+ }
+ #odooPosLayout .odoo-catalog-top h3{font-size:18px!important;white-space:nowrap!important}
+ #odooPosLayout .seamart-catalog-barcode{flex:1 1 auto!important;min-width:120px!important}
+ #odooPosLayout .seamart-catalog-barcode input{width:100%!important;min-width:0!important}
+}
+@media (min-width:1101px) and (max-width:1350px){
+ #odooPosLayout.odoo-pos-layout{grid-template-columns:130px minmax(0,1fr) 330px!important;gap:10px!important}
+ #odooPosLayout #posproducts .pos-featured-grid,
+ #odooPosLayout #posproducts .pos-products-grid{gap:8px!important}
+ #odooPosLayout #posproducts .odoo-product-image{height:78px!important;min-height:78px!important;max-height:78px!important;flex-basis:78px!important}
+ #odooPosLayout>.odoo-catalog-panel,
+ #odooPosLayout>.odoo-order-panel{height:calc(100vh - 130px)!important;max-height:calc(100vh - 130px)!important}
+}
+@media (min-width:1101px) and (max-height:800px){
+ #odooPosLayout>.odoo-catalog-panel,
+ #odooPosLayout>.odoo-order-panel{height:calc(100vh - 120px)!important;max-height:calc(100vh - 120px)!important}
+ #odooPosLayout #posproducts .odoo-product-image{height:68px!important;min-height:68px!important;max-height:68px!important;flex-basis:68px!important}
+}
+
 </style>
 
 </body></html>
