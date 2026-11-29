@@ -5250,7 +5250,7 @@ async function connectWindowsReceiptPrinter(){
 }
 async function seamartPrintWindowsSerial(s,isCopy=false){
  if(!seamartWindowsSerialPort||!seamartWindowsSerialPort.writable)throw new Error('Printer PC belum tersambung. Klik Pilih Printer PC terlebih dahulu.');
- const logo=await seamartReceiptLogoBase64(),img=new Image(),url='data:image/jpeg;base64,'+logo;
+ const logo=await seamartReceiptLogoThermalBase64(await seamartReceiptLogoBase64()),img=new Image(),url='data:image/png;base64,'+logo;
  await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url;});
  const w=384,h=Math.max(1,Math.round(img.height*w/img.width)),canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
  const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);
@@ -5274,26 +5274,19 @@ async function seamartReceiptLogoThermalBase64(sourceBase64){
  const img=new Image();
  img.src='data:image/jpeg;base64,'+sourceBase64;
  await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('Logo struk gagal dimuat.'));});
- // 58 mm printer: preserve the complete supplied PELNI artwork at the printer's 384-dot width.
+ // Keep the supplied PELNI logo intact: symbol, PELNI, SERVICES and company name.
+ // Only resize to the 384-dot print width and strengthen the original grey pixels.
  const width=384,height=Math.max(1,Math.round(img.naturalHeight*width/img.naturalWidth));
  const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
  const ctx=canvas.getContext('2d',{willReadFrequently:true});
  ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);
  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
  ctx.drawImage(img,0,0,width,height);
- // The source company line is very faint and only 320 px wide. Reprint that same
- // original wording cleanly so it remains legible on a low-resolution thermal head.
- ctx.fillStyle='#fff';
- ctx.fillRect(width*.30,height*.815,width*.69,height*.17);
- ctx.fillStyle='#111';
- ctx.font='bold 10px Arial, sans-serif';
- ctx.textAlign='center';ctx.textBaseline='alphabetic';
- ctx.fillText('PT Pelita Indonesia Djaya',width*.645,height*.94);
- // Use clean monochrome pixels instead of error-diffusion dots that made the logo grainy.
  const frame=ctx.getImageData(0,0,width,height),px=frame.data;
  for(let p=0;p<px.length;p+=4){
   const luminance=.299*px[p]+.587*px[p+1]+.114*px[p+2];
-  const v=luminance<188?0:255;
+  const enhanced=Math.max(0,Math.min(255,(luminance-128)*1.18+128));
+  const v=enhanced<220?0:255;
   px[p]=px[p+1]=px[p+2]=v;px[p+3]=255;
  }
  ctx.putImageData(frame,0,0);
