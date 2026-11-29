@@ -4068,6 +4068,8 @@ function startSeaMartStockRealtime(){
  }
 }
 async function finishSeaMartLogin(user){
+ // Define the timeout helper before the first membership query uses it.
+ const startupTimeout=(promise,label,ms=15000)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label+' melewati batas waktu '+Math.round(ms/1000)+' detik. Periksa koneksi internet/Supabase lalu coba lagi.')),ms))]);
  const sb=getSeaMartAuthClient();
  // Hide the old shell immediately. Never leave a dead dashboard visible while auth/store lookup is pending.
  window.seamartStartupUser=user;
@@ -4134,7 +4136,7 @@ async function refreshSeaMartCloudSales(){
  return merged;
 }
  const startupStep=(percent,message,stats={})=>updateSeaMartSyncProgress(percent,message,{total:138,added:0,skipped:0,failed:0,...stats});
- const startupTimeout=(promise,label,ms=15000)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label+' melewati batas waktu '+Math.round(ms/1000)+' detik. Periksa koneksi internet/Supabase lalu coba lagi.')),ms))]);
+
  startupStep(8,'Menyiapkan sesi dan data toko…');
  try{
   startupStep(16,'Memeriksa transaksi lokal yang belum tersinkron…');
