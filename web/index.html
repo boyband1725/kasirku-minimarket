@@ -203,7 +203,7 @@
 }
 
 /* Desktop POS correction based on the supplied cashier reference */
-@media(min-width:1101px){
+@media(min-width:901px){
  .content{max-width:none!important;width:100%!important;padding:14px 16px!important}
  .odoo-pos-layout{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(370px,36%)!important;gap:12px!important;align-items:stretch!important;width:100%!important}
  .odoo-category-panel{display:none!important}
@@ -226,12 +226,12 @@
  .odoo-product-qty span{text-align:center;font-weight:800;font-size:14px}
  .odoo-order-lines{max-height:38vh!important;min-height:180px!important}
 }
-@media(min-width:1101px) and (max-width:1350px){
+@media(min-width:901px) and (max-width:1350px){
  .odoo-pos-layout{grid-template-columns:minmax(0,1fr) minmax(330px,35%)!important}
- #posproducts .pos-featured-grid,#posproducts .pos-products-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #posproducts .pos-featured-grid,#posproducts .pos-products-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
  #posproducts .odoo-product-image{flex-basis:62px!important;width:62px!important;height:76px!important}
 }
-@media(max-width:1100px){
+@media(max-width:900px){
  .odoo-pos-layout{display:flex!important;flex-direction:column!important}
  .odoo-category-panel{display:none!important}
  #posproducts .pos-featured-grid,#posproducts .pos-products-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
