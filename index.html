@@ -5533,7 +5533,107 @@ async function printReceiptNow(id,isCopy=false){
     const logoSrc='data:image/jpeg;base64,'+logoBase64;
     const logoAt=paperHtml.indexOf(logoSrc);
     if(logoAt>=0)paperHtml=paperHtml.slice(0,logoAt)+'data:image/png;base64,'+thermalLogoBase64+paperHtml.slice(logoAt+logoSrc.length);
-   const printHtml='<!doctype html><html><head><meta charset="utf-8"><title>Cetak Struk</title><style>@page{size:58mm auto;margin:2mm}*{box-sizing:border-box}html,body{width:100%;margin:0;padding:0}body{font:13px/1.45 Arial,sans-serif;font-weight:600;letter-spacing:.12px;color:#000;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}.paper{width:100%;max-width:54mm;margin:0 auto;padding:0 1mm;overflow:visible}.sm-receipt-brand{display:block;width:100%;max-width:100%;margin:0 auto 3mm;text-align:center;overflow:visible}.sm-receipt-brand img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;margin:0 auto}.sm-receipt-brand svg{display:block;width:100%;height:auto;max-width:100%}.sm-receipt-paper img{max-width:100%;height:auto;object-fit:contain}.sm-receipt-detail,.sm-receipt-total{display:flex;justify-content:space-between;gap:4px;margin:7px 0}.sm-receipt-item{margin:9px 0}.sm-receipt-name{font-weight:800;overflow-wrap:anywhere;color:#000}.sm-receipt-detail{font-weight:600;color:#000}.sm-receipt-total{font-weight:900;color:#000}.sm-receipt-thanks{text-align:center}hr{border:0;border-top:1px dashed #777}</style></head><body><article class="paper">'+copy+(paper?paperHtml:'')+'</article></body></html>';
+   const printHtml='<!doctype html><html><head><meta charset="utf-8"><title>Cetak Struk</title><style>@page{size:58mm auto;margin:2mm}*{box-sizing:border-box}html,body{width:100%;margin:0;padding:0}body{font:13px/1.45 Arial,sans-serif;font-weight:600;letter-spacing:.12px;color:#000;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}.paper{width:100%;max-width:54mm;margin:0 auto;padding:0 1mm;overflow:visible}.sm-receipt-brand{display:block;width:100%;max-width:100%;margin:0 auto 3mm;text-align:center;overflow:visible}.sm-receipt-brand img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;margin:0 auto}.sm-receipt-brand svg{display:block;width:100%;height:auto;max-width:100%}.sm-receipt-paper img{max-width:100%;height:auto;object-fit:contain}.sm-receipt-detail,.sm-receipt-total{display:flex;justify-content:space-between;gap:4px;margin:7px 0}.sm-receipt-item{margin:9px 0}.sm-receipt-name{font-weight:800;overflow-wrap:anywhere;color:#000}.sm-receipt-detail{font-weight:600;color:#000}.sm-receipt-total{font-weight:900;color:#000}.sm-receipt-thanks{text-align:center}hr{border:0;border-top:1px dashed #777}</style></head><body><article class="paper">'+copy+(paper?paperHtml:'')+'</article>
+<style id="seamart-desktop-fit-scroll">
+/* DESKTOP VIEWPORT FIT + INDEPENDENT SCROLL — final override */
+@media screen and (min-width:1101px) and (hover:hover) and (pointer:fine){
+ html,body{width:100%!important;min-height:100%!important;height:100%!important;overflow:hidden!important}
+ body:has(#odooPosLayout) .app,
+ body:has(#odooPosLayout) .main{height:100dvh!important;min-height:0!important;max-height:100dvh!important;overflow:hidden!important}
+ body:has(#odooPosLayout) .content:has(#odooPosLayout){
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;
+  height:calc(100dvh - 92px)!important;min-height:0!important;max-height:calc(100dvh - 92px)!important;
+  padding:12px clamp(12px,1.5vw,26px)!important;overflow:hidden!important
+ }
+ body:has(#odooPosLayout) #view:has(#odooPosLayout){
+  width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;overflow:hidden!important
+ }
+ body:has(#odooPosLayout) .odoo-pos-head{
+  position:relative!important;top:auto!important;min-height:54px!important;
+  padding:4px 2px 10px!important;flex:0 0 auto!important
+ }
+ body:has(#odooPosLayout) #odooPosLayout.odoo-pos-layout{
+  display:grid!important;
+  grid-template-columns:clamp(145px,12vw,195px) minmax(0,1fr) clamp(320px,27vw,440px)!important;
+  grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important;
+  gap:clamp(10px,1vw,18px)!important;width:100%!important;max-width:none!important;
+  height:calc(100% - 58px)!important;min-height:0!important;max-height:none!important;overflow:hidden!important
+ }
+ body:has(#odooPosLayout) #odooPosLayout>.odoo-category-panel,
+ body:has(#odooPosLayout) #odooPosLayout>.odoo-catalog-panel,
+ body:has(#odooPosLayout) #odooPosLayout>.odoo-order-panel{
+  box-sizing:border-box!important;min-width:0!important;min-height:0!important;
+  height:100%!important;max-height:100%!important;align-self:stretch!important
+ }
+ body:has(#odooPosLayout) #odooPosLayout>.odoo-category-panel{
+  grid-column:1!important;grid-row:1!important;overflow-y:auto!important;overflow-x:hidden!important
+ }
+ body:has(#odooPosLayout) #odooPosLayout>.odoo-catalog-panel{
+  grid-column:2!important;grid-row:1!important;display:flex!important;flex-direction:column!important;
+  overflow:hidden!important;padding:clamp(10px,1vw,16px)!important
+ }
+ body:has(#odooPosLayout) #odooPosLayout #posproducts.odoo-products{
+  display:block!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;
+  min-height:0!important;height:100%!important;max-height:100%!important;
+  overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;
+  scrollbar-gutter:stable!important;padding:2px 5px 18px 2px!important
+ }
+ body:has(#odooPosLayout) #odooPosLayout #posproducts .pos-featured,
+ body:has(#odooPosLayout) #odooPosLayout #posproducts .pos-all-products{
+  width:100%!important;max-width:none!important;min-width:0!important;overflow:visible!important
+ }
+ body:has(#odooPosLayout) #odooPosLayout #posproducts .pos-featured-grid,
+ body:has(#odooPosLayout) #odooPosLayout #posproducts .pos-products-grid{
+  display:grid!important;grid-template-columns:repeat(auto-fill,minmax(clamp(142px,12vw,205px),1fr))!important;
+  grid-auto-rows:auto!important;align-items:stretch!important;gap:clamp(9px,.85vw,15px)!important;
+  width:100%!important;max-height:none!important;overflow:visible!important
+ }
+ body:has(#odooPosLayout) #odooPosLayout #posproducts .odoo-product{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;height:auto!important;
+  min-height:0!important;display:flex!important;flex-direction:column!important;gap:7px!important;padding:10px!important
+ }
+ body:has(#odooPosLayout) #odooPosLayout #posproducts .odoo-product-image{
+  width:100%!important;height:clamp(88px,11vh,142px)!important;min-height:88px!important;
+  max-height:142px!important;flex:0 0 auto!important;overflow:hidden!important
+ }
+ body:has(#odooPosLayout) #odooPosLayout #posproducts .odoo-product-image img{
+  width:100%!important;height:100%!important;object-fit:contain!important
+ }
+ body:has(#odooPosLayout) #odooPosLayout>.odoo-order-panel{
+  grid-column:3!important;grid-row:1!important;position:relative!important;top:auto!important;
+  display:flex!important;flex-direction:column!important;overflow:hidden!important
+ }
+ body:has(#odooPosLayout) #odooPosLayout .odoo-order-head{flex:0 0 auto!important}
+ body:has(#odooPosLayout) #odooPosLayout .odoo-order-body{
+  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+  min-height:0!important;overflow:hidden!important
+ }
+ body:has(#odooPosLayout) #odooPosLayout .odoo-order-lines{
+  flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;
+  overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;
+  scrollbar-gutter:stable!important
+ }
+ body:has(#odooPosLayout) #odooPosLayout .odoo-order-body>.grand,
+ body:has(#odooPosLayout) #odooPosLayout .odoo-order-body>.odoo-checkout,
+ body:has(#odooPosLayout) #odooPosLayout .odoo-order-body>button.odoo-checkout{flex:0 0 auto!important}
+ body:has(#odooPosLayout) #odooPosLayout #posproducts,
+ body:has(#odooPosLayout) #odooPosLayout .odoo-order-lines,
+ body:has(#odooPosLayout) #odooPosLayout>.odoo-category-panel{scrollbar-width:thin;scrollbar-color:#9bb8d8 transparent}
+ body:has(#odooPosLayout) #odooPosLayout #posproducts::-webkit-scrollbar,
+ body:has(#odooPosLayout) #odooPosLayout .odoo-order-lines::-webkit-scrollbar,
+ body:has(#odooPosLayout) #odooPosLayout>.odoo-category-panel::-webkit-scrollbar{width:8px}
+ body:has(#odooPosLayout) #odooPosLayout #posproducts::-webkit-scrollbar-thumb,
+ body:has(#odooPosLayout) #odooPosLayout .odoo-order-lines::-webkit-scrollbar-thumb,
+ body:has(#odooPosLayout) #odooPosLayout>.odoo-category-panel::-webkit-scrollbar-thumb{background:#b6cbe3;border-radius:20px}
+}
+@media screen and (min-width:1101px) and (max-height:700px) and (hover:hover) and (pointer:fine){
+ body:has(#odooPosLayout) .content:has(#odooPosLayout){height:calc(100dvh - 76px)!important;max-height:calc(100dvh - 76px)!important;padding-top:7px!important;padding-bottom:7px!important}
+ body:has(#odooPosLayout) #odooPosLayout.odoo-pos-layout{height:calc(100% - 48px)!important}
+ body:has(#odooPosLayout) #odooPosLayout #posproducts .odoo-product-image{height:76px!important;min-height:76px!important}
+}
+</style>
+
+</body></html>';
    w.document.open();w.document.write(printHtml);w.document.close();w.focus();w.print();const b=document.getElementById('smPrintAgainBtn');if(b){b.textContent='Cetak Lagi';b.dataset.copy='1';}return;
   }
   if(choice==='windows'){
