@@ -3329,6 +3329,56 @@ try{initializeMYstoreAccounting();}catch(e){console.warn('Inisialisasi COA MYsto
   }
 }
 </style>
+<style id="mystore-touch-device-pos-layout-v3">
+/* Touch-device override: also applies when Android browser requests Desktop site */
+@media (pointer:coarse) and (hover:none){
+  html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+  main{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch!important}
+  main>section:not(.hidden){width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;min-height:100%!important;max-height:none!important;overflow:visible!important}
+  #cashierPage{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;overflow:visible!important}
+  #cashierPage .cashier-layout{
+    display:grid!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    height:auto!important;min-height:0!important;max-height:none!important;
+    overflow:visible!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto auto!important;
+    gap:10px!important;
+  }
+  #cashierPage .cashier-layout>aside.panel{
+    grid-column:1!important;grid-row:1!important;
+    display:flex!important;flex-direction:column!important;
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    height:auto!important;min-height:0!important;max-height:none!important;
+    overflow:visible!important;position:static!important;
+  }
+  #cashierPage .cashier-layout>aside .cart-list{
+    flex:none!important;width:100%!important;
+    min-height:44px!important;max-height:120px!important;
+    overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;
+  }
+  #cashierPage .cashier-layout>aside .summary,
+  #cashierPage .cashier-layout>aside .pay-row{flex:none!important}
+  #cashierPage .cashier-layout>.panel:first-child{
+    grid-column:1!important;grid-row:2!important;
+    display:block!important;position:static!important;
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    height:auto!important;min-height:0!important;max-height:none!important;
+    overflow:visible!important;
+  }
+  #cashierPage .cashier-layout>.panel:first-child .product-grid{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:9px!important;width:100%!important;min-width:0!important;
+  }
+  #cashierPage .product{width:100%!important;min-width:0!important;max-width:100%!important;min-height:130px!important;box-sizing:border-box!important}
+  #cashierPage .product-name{font-size:13px!important;line-height:1.35!important;overflow-wrap:anywhere!important}
+  #cashierPage .product-price{font-size:14px!important}
+  #cashierPage .product img{max-width:100%!important;object-fit:contain!important}
+  #cashierPage .search{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+  .modal-backdrop{overflow-y:auto!important;align-items:flex-start!important}
+}
+</style>
 </body>
 </html><style>
 /* Compact app launcher on phones */
