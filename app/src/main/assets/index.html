@@ -3182,6 +3182,153 @@ try{initializeMYstoreAccounting();}catch(e){console.warn('Inisialisasi COA MYsto
 }
 </style>
 
+
+<style id="mystore-mobile-master-layout-repair-v2">
+/* Repair collapsed Master Barang / product detail layout on Android phones */
+@media screen and (max-width:850px){
+  #barangPage{
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    overflow:visible!important;
+  }
+  #barangPage > *{
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+  }
+  #barangPage .page-title{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    gap:10px!important;
+    width:100%!important;
+    min-width:0!important;
+  }
+  #barangPage .page-title > div{
+    display:block!important;
+    flex:1 1 auto!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+  }
+  #barangPage h1,#barangPage h2,#barangPage .sub,
+  #barangPage label,#barangPage p,#barangPage small{
+    max-width:100%!important;
+    min-width:0!important;
+    word-break:normal!important;
+    overflow-wrap:anywhere!important;
+    writing-mode:horizontal-tb!important;
+    text-orientation:mixed!important;
+  }
+  #barangPage .panel,
+  #barangPage .product-admin-panel,
+  #barangPage .group-admin-panel{
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    height:auto!important;
+    max-height:none!important;
+    overflow:visible!important;
+    box-sizing:border-box!important;
+  }
+  #barangPage .master-tools,
+  #barangPage .master-import-export,
+  #barangPage .group-create-row{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+  }
+  #barangPage .master-tools .search,
+  #barangPage .group-create-row input{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  #barangPage .product-admin-row{
+    display:grid!important;
+    grid-template-columns:52px minmax(0,1fr)!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  #barangPage .product-admin-info{
+    min-width:0!important;
+    width:100%!important;
+    overflow-wrap:anywhere!important;
+  }
+  #barangPage .product-admin-row .btn{
+    grid-column:1/-1!important;
+    width:100%!important;
+    max-width:100%!important;
+    white-space:normal!important;
+  }
+  .modal-backdrop{
+    align-items:flex-start!important;
+    justify-content:center!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    padding:10px!important;
+  }
+  .modal,.edit-product-modal{
+    display:block!important;
+    width:100%!important;
+    max-width:620px!important;
+    min-width:0!important;
+    max-height:calc(100dvh - 20px)!important;
+    height:auto!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    box-sizing:border-box!important;
+    margin:0 auto!important;
+  }
+  .edit-product-grid{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    width:100%!important;
+    min-width:0!important;
+    gap:0!important;
+  }
+  .edit-product-grid label,
+  .edit-product-grid .wide,
+  .edit-product-grid .tax-mode-field{
+    display:block!important;
+    grid-column:1!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+  }
+  .edit-product-grid input,
+  .edit-product-grid select{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  .edit-photo-section{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+  }
+  .modal-actions{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    gap:8px!important;
+    width:100%!important;
+  }
+  .modal-actions .btn{
+    flex:1 1 120px!important;
+    min-width:0!important;
+    white-space:normal!important;
+  }
+}
+</style>
 </body>
 </html><style>
 /* Compact app launcher on phones */
