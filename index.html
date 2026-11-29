@@ -4069,11 +4069,22 @@ function startSeaMartStockRealtime(){
 }
 async function finishSeaMartLogin(user){
  const sb=getSeaMartAuthClient();
- const member=await sb.from('store_members').select('store_id,role').eq('user_id',user.id).limit(1).maybeSingle();
+ // Hide the old shell immediately. Never leave a dead dashboard visible while auth/store lookup is pending.
+ window.seamartStartupUser=user;
+ window.seamartSupabase=sb;
+ window.seamartUserId=user.id;
+ const startupApp=document.querySelector('.app');if(startupApp)startupApp.style.display='none';
+ const loginRoot=document.getElementById('loginroot');
+ if(loginRoot){
+  loginRoot.style.cssText='display:block!important;position:fixed!important;inset:0!important;z-index:99999!important;visibility:visible!important;opacity:1!important';
+  loginRoot.innerHTML='<div class="login-screen"><div class="login-card" style="max-width:440px"><div class="login-brand" aria-label="SeaMart"><b style="font-size:26px;color:#087b43">SeaMart</b></div><h2 style="margin:8px 0 4px">Menyiapkan akun toko…</h2><p style="color:#64748b;font-size:13px;margin:0">Memeriksa akses login dan menyiapkan sinkronisasi data.</p><div id="seamartSyncProgress"></div></div></div>';
+ }
+ updateSeaMartSyncProgress(5,'Memeriksa akun dan akses toko…',{total:138});
+ const member=await startupTimeout(sb.from('store_members').select('store_id,role').eq('user_id',user.id).limit(1).maybeSingle(),'Pemeriksaan keanggotaan toko',12000);
  if(member.error)throw member.error;
- if(!member.data)throw new Error('Akun belum terhubung ke toko SeaMart.');
- window.seamartSupabase=sb;window.seamartStoreId=member.data.store_id;window.seamartUserId=user.id;window.seamartCashFlowSyncReady=false;ensureSeaMartOrderRealtime(sb,member.data.store_id);
- const loginRoot=document.getElementById('loginroot');if(loginRoot){loginRoot.style.display='block';loginRoot.innerHTML='<div class="login-screen"><div class="login-card" style="max-width:440px"><div class="login-brand" aria-label="Logo SeaMart"><svg viewBox="0 0 250 76" role="img" aria-label="SeaMart"><defs><linearGradient id="seaGlowLogin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6ff43"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs><path d="M154 13 Q190 -5 225 14 Q194 10 168 29 Q178 10 154 13Z" fill="url(#seaGlowLogin)"/><path d="M8 64 Q110 48 239 65 Q160 57 8 73Z" fill="url(#seaGlowLogin)"/><text x="8" y="55" font-size="51" font-weight="800" fill="#087b43">Sea</text><text x="102" y="55" font-size="51" font-weight="800" fill="#075b36">Mart</text></svg></div><h2 style="margin:8px 0 4px">Login berhasil!</h2><p style="color:#64748b;font-size:13px;margin:0">Menyiapkan data toko sebelum masuk kasir</p><div id="seamartSyncProgress"></div></div></div>';}
+ if(!member.data)throw new Error('Akun berhasil login, tetapi belum terhubung ke toko SeaMart. Periksa data store_members.');
+ window.seamartStoreId=member.data.store_id;window.seamartCashFlowSyncReady=false;ensureSeaMartOrderRealtime(sb,member.data.store_id);
+ if(loginRoot){loginRoot.innerHTML='<div class="login-screen"><div class="login-card" style="max-width:440px"><div class="login-brand" aria-label="Logo SeaMart"><b style="font-size:26px;color:#087b43">SeaMart</b></div><h2 style="margin:8px 0 4px">Login berhasil!</h2><p style="color:#64748b;font-size:13px;margin:0">Menyiapkan data toko sebelum masuk kasir</p><div id="seamartSyncProgress"></div></div></div>';}
 // Do not expose the dashboard or hide the login/progress screen before initial data loading completes.
  currentUser={username:user.email||user.id,nama:user.user_metadata?.name||user.email||'Pengguna SeaMart',role:member.data.role==='owner'?'admin':'kasir'};
  const startupApp=document.querySelector('.app');if(startupApp)startupApp.style.display='none';
@@ -4180,6 +4191,7 @@ async function doLogin(){
  if(!email||!password){if(err)err.textContent='Email dan password wajib diisi.';return;}
  seamartLoginBusy=true;if(btn){btn.disabled=true;btn.textContent='Memverifikasi…';}if(err)err.textContent='';
  try{
+  window.seamartStartupUser=null;
   sb=getSeaMartAuthClient();
   const {data,error}=await sb.auth.signInWithPassword({email,password});
   if(error)throw error;
@@ -4188,7 +4200,7 @@ async function doLogin(){
   await finishSeaMartLogin(data.user);
  }catch(e){
   const message=e?.message||'Login gagal. Periksa email, password, dan koneksi internet.';
-  if(window.seamartSupabase&&window.seamartStoreId&&window.seamartStartupUser){
+  if(window.seamartStartupUser){
    showSeaMartStartupError(message);
   }else{
    if(sb){try{await sb.auth.signOut();}catch(signOutError){console.warn('Gagal membersihkan sesi login:',signOutError);}}
@@ -4208,7 +4220,7 @@ async function restoreSeaMartSession(){
   if(data.session?.user){window.seamartStartupUser=data.session.user;await finishSeaMartLogin(data.session.user);}
  }catch(e){
   console.warn('Pemulihan sesi SeaMart gagal:',e);
-  if(window.seamartSupabase&&window.seamartStoreId&&window.seamartStartupUser){
+  if(window.seamartStartupUser){
    showSeaMartStartupError(e?.message||'Sinkronisasi awal gagal. Tekan Coba sinkronisasi lagi.');
   }else{
    try{await sb.auth.signOut();}catch(signOutError){console.warn('Pembersihan sesi gagal:',signOutError);}
