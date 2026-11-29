@@ -4074,14 +4074,11 @@ async function finishSeaMartLogin(user){
  if(!member.data)throw new Error('Akun belum terhubung ke toko SeaMart.');
  window.seamartSupabase=sb;window.seamartStoreId=member.data.store_id;window.seamartUserId=user.id;window.seamartCashFlowSyncReady=false;ensureSeaMartOrderRealtime(sb,member.data.store_id);
  const loginRoot=document.getElementById('loginroot');if(loginRoot){loginRoot.style.display='block';loginRoot.innerHTML='<div class="login-screen"><div class="login-card" style="max-width:440px"><div class="login-brand" aria-label="Logo SeaMart"><svg viewBox="0 0 250 76" role="img" aria-label="SeaMart"><defs><linearGradient id="seaGlowLogin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6ff43"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs><path d="M154 13 Q190 -5 225 14 Q194 10 168 29 Q178 10 154 13Z" fill="url(#seaGlowLogin)"/><path d="M8 64 Q110 48 239 65 Q160 57 8 73Z" fill="url(#seaGlowLogin)"/><text x="8" y="55" font-size="51" font-weight="800" fill="#087b43">Sea</text><text x="102" y="55" font-size="51" font-weight="800" fill="#075b36">Mart</text></svg></div><h2 style="margin:8px 0 4px">Login berhasil!</h2><p style="color:#64748b;font-size:13px;margin:0">Menyiapkan data toko sebelum masuk kasir</p><div id="seamartSyncProgress"></div></div></div>';}
-// Show the real admin page immediately; do not leave the temporary blank-dashboard fallback visible during cloud sync.
+// Do not expose the dashboard or hide the login/progress screen before initial data loading completes.
  currentUser={username:user.email||user.id,nama:user.user_metadata?.name||user.email||'Pengguna SeaMart',role:member.data.role==='owner'?'admin':'kasir'};
- const earlyApp=document.querySelector('.app');if(earlyApp)earlyApp.style.display='';
- const earlyLoginRoot=document.getElementById('loginroot');if(earlyLoginRoot){earlyLoginRoot.innerHTML='';earlyLoginRoot.style.display='none';}
- document.getElementById('sessionUser').textContent=currentUser.nama+' · '+(currentUser.role==='admin'?'Admin':'Kasir');
- document.getElementById('sessionAvatar').textContent=currentUser.nama.slice(0,1).toUpperCase();
- document.querySelectorAll('.nav').forEach(b=>{b.style.display=currentUser.role==='kasir'&&!['kasir'].includes(b.dataset.page)?'none':''});
- document.getElementById('shiftAction').style.display='';updateShiftButton();page(currentUser.role==='kasir'?'kasir':'dashboard');
+ const startupApp=document.querySelector('.app');if(startupApp)startupApp.style.display='none';
+ const startupLoginRoot=document.getElementById('loginroot');if(startupLoginRoot){startupLoginRoot.style.display='block';startupLoginRoot.style.visibility='visible';}
+
  async function syncSeaMartLegacySales(){
  const sb=window.seamartSupabase,store=window.seamartStoreId;
  if(!sb||!store)return {uploaded:0,failed:0,errors:[]};
@@ -4150,6 +4147,14 @@ async function refreshSeaMartCloudSales(){
  document.getElementById('shiftAction').style.display='';updateShiftButton();page(currentUser.role==='kasir'?'kasir':'dashboard');
 }
 let seamartLoginBusy=false;
+function showSeaMartStartupError(message){
+ const root=document.getElementById('loginroot');if(!root)return;
+ root.style.display='block';root.style.visibility='visible';
+ root.innerHTML='<div class="login-screen"><div class="login-card" style="max-width:440px"><h2>Sinkronisasi awal belum selesai</h2><p style="color:#64748b">Login berhasil, tetapi data toko belum berhasil dimuat. Sesi tetap disimpan dan data tidak dihapus.</p><div style="padding:12px;background:#fff1f2;color:#991b1b;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere" id="seamartStartupError"></div><button id="seamartRetryStartup" class="btn-primary" style="margin-top:14px;width:100%">Coba sinkronisasi lagi</button><button id="seamartBackLogin" class="btn-secondary" style="margin-top:8px;width:100%">Kembali ke login</button></div></div>';
+ const detail=document.getElementById('seamartStartupError');if(detail)detail.textContent=message||'Kesalahan tidak diketahui';
+ document.getElementById('seamartRetryStartup').onclick=async()=>{const b=document.getElementById('seamartRetryStartup');b.disabled=true;b.textContent='Mencoba lagi…';try{await finishSeaMartLogin(window.seamartStartupUser)}catch(e){showSeaMartStartupError(e?.message||String(e));}};
+ document.getElementById('seamartBackLogin').onclick=async()=>{try{await getSeaMartAuthClient().auth.signOut()}catch(e){}window.seamartSupabase=null;window.seamartStoreId=null;window.seamartUserId=null;currentUser=null;const app=document.querySelector('.app');if(app)app.style.display='none';showLogin();};
+}
 async function doLogin(){
  const email=normalizeLoginEmail(document.getElementById('loginUser')?.value),password=document.getElementById('loginPass')?.value||'';
  const btn=document.getElementById('cloudLoginBtn');
@@ -4163,13 +4168,18 @@ async function doLogin(){
   const {data,error}=await sb.auth.signInWithPassword({email,password});
   if(error)throw error;
   if(!data?.user)throw new Error('Server tidak mengembalikan akun yang terverifikasi.');
+  window.seamartStartupUser=data.user;
   await finishSeaMartLogin(data.user);
  }catch(e){
-  if(sb){try{await sb.auth.signOut();}catch(signOutError){console.warn('Gagal membersihkan sesi login:',signOutError);}}
-  window.seamartSupabase=null;window.seamartStoreId=null;window.seamartUserId=null;currentUser=null;
-  showLogin();
   const message=e?.message||'Login gagal. Periksa email, password, dan koneksi internet.';
-  const status=document.getElementById('cloudLoginError');if(status)status.textContent=message;
+  if(window.seamartSupabase&&window.seamartStoreId&&window.seamartStartupUser){
+   showSeaMartStartupError(message);
+  }else{
+   if(sb){try{await sb.auth.signOut();}catch(signOutError){console.warn('Gagal membersihkan sesi login:',signOutError);}}
+   window.seamartSupabase=null;window.seamartStoreId=null;window.seamartUserId=null;currentUser=null;
+   showLogin();
+   const status=document.getElementById('cloudLoginError');if(status)status.textContent=message;
+  }
  }finally{
   seamartLoginBusy=false;
   const currentButton=document.getElementById('cloudLoginBtn');if(currentButton){currentButton.disabled=false;currentButton.textContent='Log In';}
