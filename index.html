@@ -15130,3 +15130,32 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
  new MutationObserver(hideDuplicateTopSearch).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
+
+<style id="seamart-pos-remove-extra-search-v2">
+/* On the cashier screen keep only the barcode/product finder inside the catalog. */
+#view:has(.odoo-pos-layout) input.search:not(#posbarcode),
+#view:has(.odoo-pos-layout) input[type="search"]:not(#posbarcode) {
+  display:none!important;
+}
+</style>
+<script id="seamart-pos-remove-extra-search-v2-script">
+(function(){
+  function cleanPosSearch(){
+    var root=document.getElementById('view');
+    if(!root || !root.querySelector('.odoo-pos-layout')) return;
+    root.querySelectorAll('input').forEach(function(input){
+      if(input.id==='posbarcode' || input.closest('.odoo-catalog-panel')) return;
+      var cls=String(input.className||'').toLowerCase();
+      var type=String(input.type||'').toLowerCase();
+      if(type==='search' || /(^|\\s)search(\\s|$)/.test(cls)){
+        var holder=input.closest('label,.field-wrap,.search-wrap,.pos-searchbox,.search-box') || input.parentElement;
+        if(holder) holder.style.setProperty('display','none','important');
+        input.style.setProperty('display','none','important');
+      }
+    });
+  }
+  cleanPosSearch();
+  document.addEventListener('DOMContentLoaded',cleanPosSearch);
+  new MutationObserver(cleanPosSearch).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
