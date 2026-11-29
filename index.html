@@ -3672,6 +3672,35 @@ window.addEventListener('error', function(e) {
  #ptable .tablewrap tr>td:nth-child(3){min-height:88px!important}
 }
 </style>
+
+<style id="seamart-android-page-scroll-fix">
+/* Final Android fix: dashboard and every workspace must scroll as one page. */
+@media (max-width: 760px) {
+  html, body {
+    height: auto !important; min-height: 100% !important; max-height: none !important;
+    overflow-x: hidden !important; overflow-y: auto !important;
+    overscroll-behavior-y: auto !important; -webkit-overflow-scrolling: touch !important;
+  }
+  body.seamart-pos-fullscreen:not(.seamart-cart-open) {
+    position: relative !important; height: auto !important; min-height: 100dvh !important;
+    max-height: none !important; overflow-x: hidden !important; overflow-y: auto !important;
+  }
+  body.seamart-pos-fullscreen:not(.seamart-cart-open) .app,
+  body.seamart-pos-fullscreen:not(.seamart-cart-open) .main,
+  body.seamart-pos-fullscreen:not(.seamart-cart-open) .content,
+  body.seamart-pos-fullscreen:not(.seamart-cart-open) #view {
+    display: block !important; position: relative !important; height: auto !important;
+    min-height: 0 !important; max-height: none !important; overflow: visible !important;
+    overflow-y: visible !important; contain: none !important;
+  }
+  body.seamart-pos-fullscreen:not(.seamart-cart-open) .content {
+    min-height: 100dvh !important; padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body.seamart-pos-fullscreen:not(.seamart-cart-open) #view > * {
+    max-height: none !important; overflow: visible !important;
+  }
+}
+</style>
 </head>
 <body>
 <div class="app">
