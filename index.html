@@ -5255,7 +5255,7 @@ async function seamartPrintWindowsSerial(s,isCopy=false){
  const w=384,h=Math.max(1,Math.round(img.height*w/img.width)),canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
  const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);
  const px=ctx.getImageData(0,0,w,h).data,bpr=Math.ceil(w/8),raster=new Uint8Array(bpr*h);
- for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if((.299*px[i]+.587*px[i+1]+.114*px[i+2])<175)raster[y*bpr+(x>>3)]|=128>>(x&7);}
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if((.299*px[i]+.587*px[i+1]+.114*px[i+2])<238)raster[y*bpr+(x>>3)]|=128>>(x&7);}
  const parts=[],enc=new TextEncoder(),add=a=>parts.push(a instanceof Uint8Array?a:new Uint8Array(a)),cmd=(...a)=>add(a),line=t=>{add(enc.encode(String(t)));cmd(10);},money=n=>Number(n||0).toLocaleString('id-ID');
  cmd(27,64,27,97,1);cmd(29,118,48,0,bpr&255,(bpr>>8)&255,h&255,(h>>8)&255);add(raster);cmd(10,10);cmd(27,97,0);if(isCopy){cmd(27,97,1);line('*** COPY / CETAK ULANG ***');cmd(27,97,0);}
 
@@ -5270,6 +5270,24 @@ async function seamartPrintWindowsSerial(s,isCopy=false){
  const bytes=parts.reduce((a,b)=>{const n=new Uint8Array(a.length+b.length);n.set(a);n.set(b,a.length);return n;},new Uint8Array());
  const writer=seamartWindowsSerialPort.writable.getWriter();try{await writer.write(bytes);}finally{writer.releaseLock();}
 }
+async function seamartReceiptLogoThermalBase64(sourceBase64){
+ const img=new Image();
+ img.src='data:image/jpeg;base64,'+sourceBase64;
+ await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('Logo struk gagal dimuat.'));});
+ const width=576,height=Math.max(1,Math.round(img.naturalHeight*width/img.naturalWidth));
+ const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+ ctx.drawImage(img,0,0,width,height);
+ const frame=ctx.getImageData(0,0,width,height),px=frame.data;
+ for(let i=0;i<px.length;i+=4){
+  const lum=.299*px[i]+.587*px[i+1]+.114*px[i+2];
+  const value=lum<238?0:255;
+  px[i]=px[i+1]=px[i+2]=value;px[i+3]=255;
+ }
+ ctx.putImageData(frame,0,0);
+ return canvas.toDataURL('image/png').split(',')[1];
+}
 async function printReceiptNow(id,isCopy=false){
  const s=db.sales.find(x=>x.id===id);
  if(!s)return alert('Transaksi tidak ditemukan.');
@@ -5280,8 +5298,9 @@ async function printReceiptNow(id,isCopy=false){
  const fmt=n=>Number(n||0).toLocaleString('id-ID');
  const isCash=String(s.pay||'').toLowerCase().includes('tunai')||String(s.pay||'').toLowerCase().includes('cash');
  const logoBase64=await seamartReceiptLogoBase64();
+ const thermalLogoBase64=await seamartReceiptLogoThermalBase64(logoBase64);
  const content=[
-  {type:'image',base64:logoBase64,align:'center',dither:false},
+  {type:'image',base64:thermalLogoBase64,align:'center',dither:false},
   
   ...(isCopy?[{type:'text',text:'*** COPY / CETAK ULANG ***',bold:true,align:'center'}]:[]),
   {type:'divider'},
@@ -5308,6 +5327,8 @@ async function printReceiptNow(id,isCopy=false){
    const w=browserWindow;if(!w)throw new Error('Jendela cetak diblokir. Izinkan pop-up untuk SeaMart lalu tekan Cetak Struk lagi.');
    const paper=document.getElementById('smReceiptPaper');
    const copy=isCopy?'<p style="text-align:center;font-weight:bold">*** COPY / CETAK ULANG ***</p>':'';
+   let paperHtml=paper?paper.innerHTML:'';
+   paperHtml=paperHtml.replace(/(<img\\b[^>]*\\bsrc=["'])data:image\\/jpeg;base64,[^"']+(["'])/i,'$1data:image/png;base64,'+thermalLogoBase64+'$2');
    w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak Struk</title><style>@page{size:58mm auto;margin:2mm}*{box-sizing:border-box}html,body{width:100%;margin:0;padding:0}body{font:12px Arial;color:#111}.paper{width:100%;max-width:54mm;margin:0 auto;padding:0 1mm;overflow:visible}.sm-receipt-brand{display:block;width:100%;max-width:100%;margin:0 auto 3mm;text-align:center;overflow:visible}.sm-receipt-brand img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;margin:0 auto}.sm-receipt-brand svg{display:block;width:100%;height:auto;max-width:100%}.sm-receipt-paper img{max-width:100%;height:auto;object-fit:contain}.sm-receipt-detail,.sm-receipt-total{display:flex;justify-content:space-between;gap:4px;margin:7px 0}.sm-receipt-item{margin:9px 0}.sm-receipt-name{font-weight:bold;overflow-wrap:anywhere}.sm-receipt-thanks{text-align:center}hr{border:0;border-top:1px dashed #777}</style></head><body><article class="paper">'+copy+(paper?paper.innerHTML:'')+'</article><script>window.onload=function(){window.focus();window.print()}<\\/script></body></html>');
    w.document.close();const b=document.getElementById('smPrintAgainBtn');if(b){b.textContent='Cetak Lagi';b.dataset.copy='1';}return;
   }
