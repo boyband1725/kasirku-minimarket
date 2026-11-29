@@ -4122,21 +4122,37 @@ async function refreshSeaMartCloudSales(){
  save();
  return merged;
 }
- const legacySalesSync=await syncSeaMartLegacySales();
- if(legacySalesSync.failed)console.warn('Sebagian riwayat lokal belum masuk cloud:',legacySalesSync.errors);
- try{await refreshSeaMartCloudSales();}catch(e){console.warn('Riwayat penjualan cloud belum berhasil dimuat:',e.message||e);}
- const cloudFlows=await sb.from('cash_flows').select('id,created_at,direction,category,description,amount,transaction_date,source,source_ref').eq('store_id',member.data.store_id).order('transaction_date',{ascending:false});
- if(!cloudFlows.error){db.cashflows=(cloudFlows.data||[]).map(mapCloudCashFlow);window.seamartCashFlowSyncReady=true;save();}
- else{console.warn('Arus kas cloud belum tersedia:',cloudFlows.error.message);}
- const cats=await sb.from('categories').select('id,name').eq('store_id',member.data.store_id);
- if(cats.error)throw cats.error;
- const catNames=new Map((cats.data||[]).map(x=>[x.id,x.name]));
- let remote=await fetchAllStoreProducts(sb,member.data.store_id);
- const officialMaster=await loadNovemberMasterRows();
- db.products=mergeNovemberMaster(officialMaster,db.products,remote.data||[]);
+ const startupStep=(percent,message,stats={})=>updateSeaMartSyncProgress(percent,message,{total:138,added:0,skipped:0,failed:0,...stats});
+ const startupTimeout=(promise,label,ms=15000)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label+' melewati batas waktu '+Math.round(ms/1000)+' detik. Periksa koneksi internet/Supabase lalu coba lagi.')),ms))]);
+ startupStep(8,'Menyiapkan sesi dan data toko…');
+ try{
+  startupStep(16,'Memeriksa transaksi lokal yang belum tersinkron…');
+  const legacySalesSync=await startupTimeout(syncSeaMartLegacySales(),'Sinkronisasi transaksi lokal',12000);
+  if(legacySalesSync.failed)console.warn('Sebagian riwayat lokal belum masuk cloud:',legacySalesSync.errors);
+ }catch(e){console.warn('Sinkronisasi transaksi lokal ditunda:',e.message||e);}
+ try{
+  startupStep(25,'Memuat riwayat penjualan cloud…');
+  await startupTimeout(refreshSeaMartCloudSales(),'Pemuatan riwayat penjualan',12000);
+ }catch(e){console.warn('Riwayat penjualan cloud belum berhasil dimuat:',e.message||e);}
+ try{
+  startupStep(34,'Memuat data arus kas…');
+  const cloudFlows=await startupTimeout(sb.from('cash_flows').select('id,created_at,direction,category,description,amount,transaction_date,source,source_ref').eq('store_id',member.data.store_id).order('transaction_date',{ascending:false}),'Pemuatan arus kas',12000);
+  if(cloudFlows.error)throw cloudFlows.error;
+  db.cashflows=(cloudFlows.data||[]).map(mapCloudCashFlow);window.seamartCashFlowSyncReady=true;save();
+ }catch(e){console.warn('Arus kas cloud belum tersedia; modul kas akan mencoba memuat ulang nanti:',e.message||e);window.seamartCashFlowSyncReady=false;}
+ startupStep(45,'Memuat master barang cloud…');
+ let remote=[];
+ try{
+  const remoteResult=await startupTimeout(fetchAllStoreProducts(sb,member.data.store_id),'Pemuatan master barang cloud',15000);
+  remote=remoteResult.data||[];
+ }catch(e){console.warn('Master cloud belum dapat dimuat; melanjutkan dengan master resmi dan data lokal:',e.message||e);}
+ startupStep(68,'Memvalidasi master resmi 138 barang…');
+ const officialMaster=await startupTimeout(loadNovemberMasterRows(),'Pembacaan file master resmi',12000);
+ db.products=mergeNovemberMaster(officialMaster,db.products,remote);
  save();localStorage.setItem('seamart_master_source_v1','local');
- updateSeaMartSyncProgress(100,'Master resmi 138 barang ditampilkan. Barang cloud di luar master tidak ditarik atau disinkronkan otomatis. Gunakan tombol sinkronisasi manual bila diperlukan.',{total:138,added:0,skipped:138,failed:0,finished:true});
- try{await refreshSeaMartCloudStock();}catch(e){console.warn('Stok cloud awal belum berhasil dimuat:',e.message||e);}
+ startupStep(82,'Master resmi 138 barang siap. Menyegarkan stok cloud…');
+ try{await startupTimeout(refreshSeaMartCloudStock(),'Penyegaran stok cloud',12000);}catch(e){console.warn('Stok cloud awal belum berhasil dimuat; data lokal tetap dipakai:',e.message||e);}
+ updateSeaMartSyncProgress(100,'Persiapan selesai. 138 barang resmi siap digunakan. Sinkronisasi data cloud yang tertunda dapat dicoba kembali.',{total:138,added:138,skipped:0,failed:0,finished:true});
  startSeaMartStockRealtime();
  currentUser={username:user.email||user.id,nama:user.user_metadata?.name||user.email||'Pengguna SeaMart',role:member.data.role==='owner'?'admin':'kasir'};
  const app=document.querySelector('.app');if(app)app.style.display='';
