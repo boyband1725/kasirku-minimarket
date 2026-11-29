@@ -3379,6 +3379,158 @@ try{initializeMYstoreAccounting();}catch(e){console.warn('Inisialisasi COA MYsto
   .modal-backdrop{overflow-y:auto!important;align-items:flex-start!important}
 }
 </style>
+<style id="mystore-pc-cashier-polish-v1">
+/* Desktop cashier refinement: balanced cart, readable product cards, predictable scroll */
+@media screen and (min-width:851px) and (pointer:fine){
+  #cashierPage{
+    display:flex!important;
+    flex-direction:column!important;
+    min-width:0!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
+  #cashierPage>.page-title{
+    flex:0 0 auto!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:16px!important;
+    margin:0 0 14px!important;
+    padding:2px 2px 10px!important;
+    border-bottom:1px solid var(--line)!important;
+  }
+  #cashierPage>.page-title h1{
+    font-size:24px!important;
+    line-height:1.2!important;
+    margin:0 0 4px!important;
+  }
+  #cashierPage>.page-title .sub{font-size:13px!important}
+  #cashierPage .cashier-layout{
+    flex:1 1 0!important;
+    display:grid!important;
+    grid-template-columns:minmax(340px, min(38%, 430px)) minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,1fr)!important;
+    gap:16px!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:420px!important;
+    height:auto!important;
+    max-height:none!important;
+    overflow:hidden!important;
+    align-items:stretch!important;
+  }
+  #cashierPage .cashier-layout>aside.panel{
+    grid-column:1!important;grid-row:1!important;
+    display:flex!important;flex-direction:column!important;
+    width:100%!important;min-width:0!important;min-height:0!important;
+    height:100%!important;max-height:none!important;
+    padding:18px!important;
+    border-radius:12px!important;
+    overflow:hidden!important;
+    box-shadow:0 3px 14px rgba(24,48,72,.07)!important;
+  }
+  #cashierPage .cashier-layout>aside .cart-title{
+    flex:0 0 auto!important;
+    align-items:center!important;
+    gap:12px!important;
+    margin:0 0 12px!important;
+    padding:0 0 12px!important;
+  }
+  #cashierPage .cashier-layout>aside .cart-title h2{font-size:18px!important}
+  #cashierPage .cashier-layout>aside #cartList{
+    flex:1 1 auto!important;
+    min-height:100px!important;
+    max-height:none!important;
+    overflow-y:auto!important;overflow-x:hidden!important;
+    padding:0 4px!important;
+    scrollbar-gutter:stable!important;
+  }
+  #cashierPage .cashier-layout>aside .cart-row{
+    grid-template-columns:minmax(0,1fr) auto!important;
+    gap:12px!important;
+    padding:13px 4px!important;
+  }
+  #cashierPage .cashier-layout>aside .cart-item-name{font-size:13px!important;line-height:1.4!important}
+  #cashierPage .cashier-layout>aside .qty-control{gap:8px!important}
+  #cashierPage .cashier-layout>aside .qty-control button{width:30px!important;height:30px!important}
+  #cashierPage .cashier-layout>aside .summary{
+    flex:0 0 auto!important;
+    width:100%!important;
+    padding:12px 2px 0!important;
+    border-top:1px solid var(--line)!important;
+    background:#fff!important;
+  }
+  #cashierPage .cashier-layout>aside .summary .sumline{font-size:13px!important;margin:7px 0!important}
+  #cashierPage .cashier-layout>aside .summary .sumline.total{
+    font-size:21px!important;margin-top:10px!important;padding-top:11px!important;
+  }
+  #cashierPage .cashier-layout>aside .summary .keyboard-shortcut-note{
+    font-size:10px!important;line-height:1.45!important;margin:8px 0!important;
+  }
+  #cashierPage .cashier-layout>aside .summary .pay-row{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px!important;width:100%!important;margin-top:10px!important;
+  }
+  #cashierPage .cashier-layout>aside .summary .pay-row .btn{
+    width:100%!important;min-width:0!important;height:46px!important;
+    min-height:46px!important;font-size:13px!important;border-radius:8px!important;
+  }
+  #cashierPage .cashier-layout>div.panel{
+    grid-column:2!important;grid-row:1!important;
+    display:flex!important;flex-direction:column!important;
+    width:100%!important;min-width:0!important;min-height:0!important;
+    height:100%!important;max-height:none!important;
+    padding:18px!important;border-radius:12px!important;
+    overflow:hidden!important;
+    box-shadow:0 3px 14px rgba(24,48,72,.07)!important;
+  }
+  #cashierPage .cashier-layout>div.panel>.search{
+    flex:0 0 auto!important;width:100%!important;height:46px!important;
+    box-sizing:border-box!important;font-size:14px!important;
+    border-radius:8px!important;padding:11px 14px!important;
+  }
+  #cashierPage .cashier-layout>div.panel>.category-toolbar,
+  #cashierPage .cashier-layout>div.panel>.category-row{
+    flex:0 0 auto!important;
+  }
+  #cashierPage .cashier-layout>div.panel>.category-row{
+    max-height:76px!important;overflow-y:auto!important;
+    padding:2px 2px 6px!important;
+  }
+  #cashierPage .cashier-layout>div.panel>#productGrid{
+    flex:1 1 0!important;
+    display:grid!important;
+    grid-template-columns:repeat(auto-fill,minmax(160px,1fr))!important;
+    grid-auto-rows:max-content!important;
+    align-content:start!important;
+    gap:12px!important;
+    width:100%!important;min-width:0!important;min-height:0!important;
+    height:auto!important;max-height:none!important;
+    overflow-y:auto!important;overflow-x:hidden!important;
+    padding:4px 6px 14px 2px!important;
+    scrollbar-gutter:stable!important;
+    overscroll-behavior:contain!important;
+  }
+  #cashierPage #productGrid .product{
+    width:100%!important;min-width:0!important;min-height:150px!important;
+    padding:13px!important;border-radius:10px!important;
+    box-sizing:border-box!important;
+  }
+  #cashierPage #productGrid .product-name{
+    font-size:13px!important;line-height:1.4!important;
+    overflow-wrap:anywhere!important;
+  }
+  #cashierPage #productGrid .product-price{font-size:15px!important}
+  #cashierPage #productGrid .product-stock{font-size:11px!important}
+}
+@media screen and (min-width:851px) and (pointer:fine) and (max-height:760px){
+  #cashierPage .cashier-layout{min-height:360px!important}
+  #cashierPage .cashier-layout>aside.panel,
+  #cashierPage .cashier-layout>div.panel{padding:12px!important}
+  #cashierPage .cashier-layout>aside .summary .keyboard-shortcut-note{display:none!important}
+  #cashierPage #productGrid .product{min-height:125px!important;padding:10px!important}
+}
+</style>
 </body>
 </html><style>
 /* Compact app launcher on phones */
