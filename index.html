@@ -3278,6 +3278,18 @@ body.sm-payment-open .mobile-cart-backdrop{display:none!important;visibility:hid
  .sm-payment-keypad button{min-height:42px}
 }
 
+
+/* Clear post-payment confirmation, then receipt preview as a separate step */
+.sm-sale-success-backdrop{position:fixed!important;inset:0!important;z-index:2147483002!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:14px!important;background:rgba(13,28,39,.62)!important;backdrop-filter:blur(3px)}
+.sm-sale-success{width:min(100%,440px)!important;max-height:calc(100dvh - 28px)!important;overflow:auto!important;padding:26px!important;border-radius:20px!important;text-align:center!important;background:#fff!important}
+.sm-sale-success-icon{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 12px;border-radius:50%;background:#e7f6ed;color:#18834e;font-size:34px;font-weight:900}
+.sm-sale-success h2{margin:0 0 8px!important;color:#173d59;font-size:24px!important}
+.sm-sale-success .totalrow{margin-top:12px}
+.sm-sale-success .actions{display:flex;gap:10px;justify-content:center;margin-top:22px}
+.sm-sale-success .actions button{min-height:46px;padding:0 16px;border-radius:11px;font-weight:800}
+.sm-sale-success .actions .btn-primary{flex:1}
+@media(max-width:600px){.sm-sale-success{padding:20px!important}.sm-sale-success .actions{flex-direction:column-reverse}.sm-sale-success .actions button{width:100%;min-height:48px}}
+
 </style>
 <script>
 window.__seamartRuntimeError = '';
@@ -5269,6 +5281,8 @@ function checkout(){
  const current=document.getElementById('paymethod')?.value||'Tunai';
  window.smSelectedPayment=current;
  window.smPaymentTotal=total;
+ // Tutup panel keranjang mobile/desktop sebelum membuka alur pembayaran.
+ if(typeof toggleMobileCart==='function')toggleMobileCart(false);
  document.body.classList.remove('seamart-cart-open');
  document.body.classList.add('sm-payment-open');
  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
@@ -5382,7 +5396,19 @@ async function completeCheckout(pay,paid){
  db.cashflows.push(saleCash);save();
  if(!cloudSaved&&window.seamartCashFlowSyncReady)syncCashFlowEntry(saleCash).catch(e=>alert('Transaksi lokal tersimpan, tetapi arus kas belum tersinkron: '+(e.message||e)));
  cart=[];
- document.getElementById('modalroot').innerHTML=`<div class="modalback"><div class="modal"><h2>Transaksi berhasil</h2><p class="muted">${id} · ${dateNow()}</p>${items.map(x=>`<div class="totalrow"><span>${esc(x.nama)} × ${x.qty}</span><b>${rupiah(x.subtotal)}</b></div>`).join('')}<div class="totalrow grand"><span>Total</span><span>${rupiah(total)}</span></div><p class="muted">Metode: ${esc(pay)} · ${cloudSaved?'Tersinkron ke cloud':'Mode lokal'}</p>${pay==='Tunai'?'<div class="totalrow"><span>Uang diterima</span><b>'+rupiah(paid)+'</b></div><div class="totalrow"><span>Kembalian</span><b>'+rupiah(change)+'</b></div>':''}<div class="actions"><button class="btn-light" onclick="closeModal()">Tutup</button><button class="btn-primary" onclick="printReceipt('${id}')">Cetak Struk</button></div></div></div>`;
+ // Setelah transaksi tersimpan, tampilkan konfirmasi sukses terlebih dahulu.
+ // Dialog cetak struk baru dibuka setelah kasir menekan tombol berikutnya.
+ if(typeof toggleMobileCart==='function')toggleMobileCart(false);
+ document.body.classList.remove('seamart-cart-open');
+ document.getElementById('modalroot').innerHTML=`<div class="modalback sm-sale-success-backdrop"><section class="modal sm-sale-success" role="dialog" aria-modal="true" aria-labelledby="smSaleSuccessTitle">
+  <div class="sm-sale-success-icon" aria-hidden="true">✓</div>
+  <h2 id="smSaleSuccessTitle">Pembayaran berhasil</h2>
+  <p class="muted">Transaksi <b>${id}</b> berhasil disimpan.</p>
+  <div class="totalrow grand"><span>Total dibayar</span><strong>${rupiah(total)}</strong></div>
+  <p class="muted">Metode: ${esc(pay)} · ${cloudSaved?'Tersinkron ke cloud':'Tersimpan di perangkat'}</p>
+  ${pay==='Tunai'?'<div class="totalrow"><span>Uang diterima</span><b>'+rupiah(paid)+'</b></div><div class="totalrow"><span>Kembalian</span><b>'+rupiah(change)+'</b></div>':''}
+  <div class="actions"><button class="btn-light" onclick="closeModal()">Selesai</button><button class="btn-primary" onclick="printReceipt('${id}')">Lanjut ke cetak struk →</button></div>
+ </section></div>`;
  renderCart();
 }
 
