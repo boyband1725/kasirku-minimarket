@@ -1,4 +1,4 @@
-const CACHE_NAME = 'seamart-pos-shell-v3';
+const CACHE_NAME = 'seamart-pos-shell-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './seamart-pwa-icon.svg'];
 
 self.addEventListener('install', event => {
