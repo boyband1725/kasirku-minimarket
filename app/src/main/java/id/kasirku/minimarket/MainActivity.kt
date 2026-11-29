@@ -18,7 +18,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
 
-private const val POS_URL = "https://seamartstore.id/kasir.html"
+private const val POS_URL = "https://seamartstore.id/"
 
 class MainActivity : ComponentActivity() {
     private var webView: WebView? = null
