@@ -5274,16 +5274,30 @@ async function seamartReceiptLogoThermalBase64(sourceBase64){
  const img=new Image();
  img.src='data:image/jpeg;base64,'+sourceBase64;
  await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('Logo struk gagal dimuat.'));});
- const width=576,height=Math.max(1,Math.round(img.naturalHeight*width/img.naturalWidth));
+ // 58 mm ESC/POS printers are typically 384 dots wide. Keep the source aspect ratio.
+ const width=384,height=Math.max(1,Math.round(img.naturalHeight*width/img.naturalWidth));
  const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
  const ctx=canvas.getContext('2d',{willReadFrequently:true});
- ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
  ctx.drawImage(img,0,0,width,height);
  const frame=ctx.getImageData(0,0,width,height),px=frame.data;
- for(let i=0;i<px.length;i+=4){
-  const lum=.299*px[i]+.587*px[i+1]+.114*px[i+2];
-  const value=lum<238?0:255;
-  px[i]=px[i+1]=px[i+2]=value;px[i+3]=255;
+ // Floyd-Steinberg monochrome dithering preserves thin strokes and small lettering.
+ const gray=new Float32Array(width*height);
+ for(let p=0,k=0;p<px.length;p+=4,k++)gray[k]=.299*px[p]+.587*px[p+1]+.114*px[p+2];
+ for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+  const k=y*width+x,old=gray[k],next=old<166?0:255,err=old-next;
+  gray[k]=next;
+  if(x+1<width)gray[k+1]+=err*7/16;
+  if(y+1<height){
+   if(x>0)gray[k+width-1]+=err*3/16;
+   gray[k+width]+=err*5/16;
+   if(x+1<width)gray[k+width+1]+=err/16;
+  }
+ }
+ for(let k=0,p=0;k<gray.length;k++,p+=4){
+  const v=gray[k]<128?0:255;
+  px[p]=px[p+1]=px[p+2]=v;px[p+3]=255;
  }
  ctx.putImageData(frame,0,0);
  return canvas.toDataURL('image/png').split(',')[1];
