@@ -7324,4 +7324,30 @@ body:has(#odooPosLayout) #odooOrderPanel #checkoutBtn{background:linear-gradient
 }
 </style>
 
+
+<style id="seamart-show-disabled-minus">
+/* Keep minus control visible even when quantity is zero; it remains disabled. */
+#odooPosLayout #posproducts .product-qty-control .qty-minus:disabled{
+  display:flex!important;visibility:visible!important;opacity:.45!important;
+  align-items:center!important;justify-content:center!important;
+  cursor:not-allowed!important;pointer-events:none!important;
+}
+#odooPosLayout #posproducts .product-qty-control{
+  display:grid!important;
+  grid-template-columns:42px minmax(0,1fr) 42px!important;
+  align-items:center!important;gap:7px!important;
+}
+#odooPosLayout #posproducts .product-qty-control .qty-minus{
+  width:42px!important;min-width:42px!important;height:38px!important;
+  min-height:38px!important;border:1px solid #d5e5fa!important;
+  border-radius:10px!important;background:#edf4ff!important;
+  color:#225b9f!important;font-size:23px!important;font-weight:800!important;
+}
+@media(max-width:700px){
+  #odooPosLayout #posproducts .product-qty-control{
+    grid-template-columns:42px minmax(0,1fr) 42px!important;
+  }
+}
+</style>
+
 </body></html>
