@@ -6699,6 +6699,30 @@ restoreSeaMartSession();
  #posproducts .product-qty-control button{flex-basis:29px!important;width:29px!important;min-width:29px!important;max-width:29px!important}
 }
 
+
+/* Mobile interaction correction: restore visible refresh control and usable header */
+@media(max-width:760px){
+ .topbar{position:relative!important;z-index:120!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:5px!important;overflow:visible!important}
+ .topbar-left{flex:0 0 auto!important}
+ .topbar .user{display:flex!important;flex:1 1 auto!important;justify-content:flex-end!important;align-items:center!important;gap:5px!important;min-width:0!important}
+ .topbar #seamartRefreshBtn{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 58px!important;width:58px!important;min-width:58px!important;height:38px!important;
+  padding:0 5px!important;font-size:10px!important;line-height:1!important;white-space:nowrap!important;
+ }
+ .topbar #seamartRefreshBtn::after{content:'Refresh';display:inline!important}
+ .topbar .sm-order-notify-wrap{flex:0 0 38px!important;width:38px!important}
+ .topbar .sm-order-notify-btn{width:38px!important;height:38px!important;min-width:38px!important}
+ .topbar #shiftAction{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 1 auto!important;min-width:0!important;padding:0 8px!important;height:38px!important;font-size:10px!important}
+ .topbar .mobile-cart-trigger{display:inline-flex!important;position:static!important;flex:0 0 38px!important;width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;padding:0!important;border-radius:10px!important}
+ .topbar .mobile-cart-trigger b{position:absolute!important;transform:translate(10px,-10px)!important}
+ .topbar .mobile-menu-btn{position:relative!important;z-index:121!important;pointer-events:auto!important}
+ .app-launcher-backdrop{z-index:130!important}
+ .app-launcher{z-index:131!important;max-height:calc(100dvh - 76px)!important;overscroll-behavior:contain!important}
+ .launcher-tile{min-height:76px!important;touch-action:manipulation!important}
+ .topbar button,.app-launcher-backdrop button{pointer-events:auto!important;touch-action:manipulation!important}
+}
+
 </style>
 <script>
 (function(){
