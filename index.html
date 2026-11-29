@@ -4189,12 +4189,16 @@ async function restoreSeaMartSession(){
  const sb=getSeaMartAuthClient();
  try{
   const {data,error}=await sb.auth.getSession();if(error)throw error;
-  if(data.session?.user)await finishSeaMartLogin(data.session.user);
+  if(data.session?.user){window.seamartStartupUser=data.session.user;await finishSeaMartLogin(data.session.user);}
  }catch(e){
   console.warn('Pemulihan sesi SeaMart gagal:',e);
-  try{await sb.auth.signOut();}catch(signOutError){console.warn('Pembersihan sesi gagal:',signOutError);}
-  window.seamartSupabase=null;window.seamartStoreId=null;window.seamartUserId=null;currentUser=null;showLogin();
-  const status=document.getElementById('cloudLoginError');if(status)status.textContent=e?.message||'Sesi tidak valid. Silakan login kembali.';
+  if(window.seamartSupabase&&window.seamartStoreId&&window.seamartStartupUser){
+   showSeaMartStartupError(e?.message||'Sinkronisasi awal gagal. Tekan Coba sinkronisasi lagi.');
+  }else{
+   try{await sb.auth.signOut();}catch(signOutError){console.warn('Pembersihan sesi gagal:',signOutError);}
+   window.seamartSupabase=null;window.seamartStoreId=null;window.seamartUserId=null;currentUser=null;showLogin();
+   const status=document.getElementById('cloudLoginError');if(status)status.textContent=e?.message||'Sesi tidak valid. Silakan login kembali.';
+  }
  }
 }
 async function logout(){
