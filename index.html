@@ -7709,6 +7709,39 @@ body:has(#odooPosLayout) #odooOrderPanel #checkoutBtn{background:linear-gradient
  body:has(#odooPosLayout) #odooPosLayout #posproducts .odoo-product-image{height:76px!important;min-height:76px!important}
 }
 
+
+/* SeaMart desktop viewport and scrolling fix */
+html,body{min-height:100%;overflow-x:hidden}
+.app{min-height:100vh;min-height:100dvh;align-items:stretch}
+.main{min-width:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.content{width:100%;max-width:none;min-width:0;flex:1;padding:clamp(16px,2vw,30px);overflow:visible}
+.odoo-pos-layout{grid-template-columns:minmax(145px,178px) minmax(0,1fr) minmax(285px,340px);gap:12px}
+.odoo-catalog-panel,.odoo-order-panel{min-width:0}
+.odoo-products{grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px}
+.odoo-order-panel{max-height:calc(100dvh - 94px);display:flex;flex-direction:column}
+.odoo-order-body{min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.odoo-order-lines{min-height:110px;max-height:min(36vh,330px);overflow-y:auto;overscroll-behavior:contain}
+@media(min-width:901px){
+  .app{height:100dvh;min-height:0}
+  .sidebar{height:100dvh;overflow-y:auto;overscroll-behavior:contain}
+  .main{height:100dvh;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+  .topbar{flex:0 0 64px}
+}
+@media(min-width:901px) and (max-width:1200px){
+  .sidebar{width:205px}
+  .odoo-pos-layout{grid-template-columns:minmax(130px,155px) minmax(0,1fr) minmax(270px,300px);gap:10px}
+  .odoo-products{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+  .odoo-product-image{height:88px}
+}
+@media(max-width:900px){
+  .app{height:auto;min-height:100dvh}
+  .main{height:auto;min-height:100dvh;overflow:visible}
+  .content{overflow:visible}
+  .odoo-pos-layout{grid-template-columns:minmax(0,1fr)}
+  .odoo-category-panel,.odoo-order-panel{position:static;max-height:none}
+  .odoo-order-body{overflow:visible}
+  .odoo-order-lines{max-height:42vh}
+}
 </style>
 
 </body></html>
