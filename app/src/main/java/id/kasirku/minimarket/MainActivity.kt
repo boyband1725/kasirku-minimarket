@@ -95,18 +95,48 @@ class MainActivity : ComponentActivity() {
                                 view.evaluateJavascript(
                                     """(function(){
                                       window.print=function(){if(window.SeaMartAndroid){window.SeaMartAndroid.printPage();}};
-                                      window.setTimeout(function(){
+                                      function seaMartDiag(){
                                         var app=document.querySelector('.app');
+                                        var view=document.getElementById('view');
                                         var login=document.getElementById('loginroot');
-                                        var content=document.getElementById('view');
-                                        var appVisible=app && getComputedStyle(app).display!=='none';
-                                        var loginVisible=login && getComputedStyle(login).display!=='none' && login.innerHTML.trim();
-                                        if(appVisible && !loginVisible && content && !content.innerHTML.trim()){
-                                          content.innerHTML='<section style=\"margin:16px;padding:20px;border:1px solid #f0c36d;border-radius:12px;background:#fffaf0;color:#573d12;font:14px Arial,sans-serif\"><h3 style=\"margin-top:0\">Konten SeaMart belum tampil</h3><p>WebView berhasil membuka situs, tetapi halaman belum menghasilkan konten. Periksa koneksi dan pesan JavaScript.</p><pre id=\"sm-android-diagnostic\" style=\"white-space:pre-wrap;overflow-wrap:anywhere\"></pre><button onclick=\"location.reload()\" style=\"padding:10px 16px;border:0;border-radius:8px;background:#087b70;color:white\">Muat ulang</button></section>';
-                                          var detail=document.getElementById('sm-android-diagnostic');
-                                          if(detail)detail.textContent=window.__seamartRuntimeError||'Tidak ada pesan error JavaScript yang tercatat.';
+                                        var menu=document.querySelector('.mobile-menu-btn');
+                                        var info={
+                                          url:location.href,
+                                          ready:document.readyState,
+                                          menuFunction:typeof window.toggleAppLauncher,
+                                          pageFunction:typeof window.page,
+                                          viewFound:!!view,
+                                          viewLength:view?view.innerHTML.length:-1,
+                                          loginLength:login?login.innerHTML.length:-1,
+                                          runtimeError:window.__seamartRuntimeError||'tidak tercatat'
+                                        };
+                                        return info;
+                                      }
+                                      window.addEventListener('error',function(e){
+                                        window.__seamartRuntimeError=(e.message||'JavaScript error')+' @ '+(e.filename||'')+':'+(e.lineno||0);
+                                      });
+                                      window.addEventListener('unhandledrejection',function(e){
+                                        window.__seamartRuntimeError='Promise: '+String(e.reason&&e.reason.message||e.reason||'unknown');
+                                      });
+                                      window.setTimeout(function(){
+                                        var info=seaMartDiag();
+                                        var app=document.querySelector('.app');
+                                        var view=document.getElementById('view');
+                                        var login=document.getElementById('loginroot');
+                                        var needsHelp=(typeof window.toggleAppLauncher!=='function'||typeof window.page!=='function'||(!login?.innerHTML.trim()&&(!view||!view.innerHTML.trim())));
+                                        if(!needsHelp)return;
+                                        var panel=document.getElementById('sm-android-diagnostic-panel');
+                                        if(!panel){
+                                          panel=document.createElement('div');
+                                          panel.id='sm-android-diagnostic-panel';
+                                          panel.style.cssText='position:fixed;z-index:2147483647;left:10px;right:10px;bottom:12px;max-height:42vh;overflow:auto;background:#fff8e8;color:#382b12;border:2px solid #d49b32;border-radius:12px;padding:12px;font:12px/1.45 monospace;box-shadow:0 4px 24px #0004';
+                                          document.body.appendChild(panel);
                                         }
-                                      },8000);
+                                        panel.innerHTML='<b>DIAGNOSTIK MYstore POS</b><pre id="sm-android-diagnostic-data" style="white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0"></pre><button id="sm-android-diagnostic-reload" style="padding:9px 14px;border:0;border-radius:8px;background:#087b70;color:white">Muat ulang</button>';
+                                        var data=document.getElementById('sm-android-diagnostic-data');
+                                        if(data)data.textContent=JSON.stringify(seaMartDiag(),null,2);
+                                        document.getElementById('sm-android-diagnostic-reload').onclick=function(){location.reload()};
+                                      },5000);
                                     })();""",
                                     null
                                 )
