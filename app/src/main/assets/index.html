@@ -4129,4 +4129,73 @@ try{initializeMYstoreAccounting();}catch(e){console.warn('Inisialisasi COA MYsto
   #dashboardPage .dash-kpis>.dash-card{min-height:68px!important;padding:6px!important}
   #dashboardPage .dash-value{font-size:15px!important}
 }
+
+/* FINAL MOBILE SCROLL REPAIR: use one natural page scroll instead of nested locked panels */
+@media (max-width:850px){
+  html,body{
+    width:100%;
+    height:auto !important;
+    min-height:100% !important;
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+    overscroll-behavior-y:auto;
+  }
+  body{
+    display:block !important;
+    min-height:100dvh !important;
+    max-width:100vw;
+  }
+  main{
+    display:block !important;
+    width:100%;
+    height:auto !important;
+    min-height:0 !important;
+    overflow:visible !important;
+    padding-bottom:calc(24px + env(safe-area-inset-bottom));
+  }
+  main>section:not(.hidden){
+    display:block !important;
+    width:100%;
+    height:auto !important;
+    min-height:0 !important;
+    overflow:visible !important;
+    flex:none !important;
+    padding-bottom:20px;
+    touch-action:pan-y;
+  }
+  #cashierPage,#dashboardPage,#ordersPage,#sessionsPage,#barangPage{
+    height:auto !important;
+    min-height:0 !important;
+    overflow:visible !important;
+  }
+  .cashier-layout{
+    display:grid;
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    overflow:visible !important;
+    grid-template-rows:auto auto !important;
+  }
+  .cashier-layout>aside.panel,
+  .cashier-layout>.panel:first-child{
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    overflow:visible !important;
+  }
+  .cashier-layout>aside .cart-list{
+    max-height:190px;
+    overflow-y:auto !important;
+    -webkit-overflow-scrolling:touch;
+  }
+  .cashier-layout>.panel:first-child .product-grid{
+    min-height:0;
+  }
+  #ordersPage .orders-panel,
+  #ordersPage .orders-table-wrap{
+    height:auto !important;
+    min-height:0 !important;
+    overflow:visible !important;
+  }
+}
 </style>
