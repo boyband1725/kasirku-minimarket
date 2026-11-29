@@ -6915,6 +6915,50 @@ restoreSeaMartSession();
 .sm-payment-modal .sm-cash-validation.is-ok{color:#087b4b}
 @media(max-width:760px){.sm-payment-modal{width:calc(100vw - 24px)!important;max-width:520px!important;max-height:88dvh!important;overflow-y:auto!important;padding:15px!important}.sm-payment-modal .sm-cash-quick button{flex:1 0 28%!important}.sm-payment-modal .actions{position:sticky!important;bottom:0!important;background:#fff!important;padding-top:10px!important}}
 
+
+/* SeaMart POS desktop catalog fix: force the product grid to use the full catalog width.
+   The grid wrapper is a direct child of #posproducts; older width rules left it shrink-wrapped. */
+@media screen and (min-width:1101px){
+  #odooPosLayout{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(360px,400px)!important;
+    grid-template-rows:auto minmax(0,1fr)!important;
+    gap:14px!important;
+    align-items:stretch!important;
+  }
+  #odooPosLayout .odoo-category-panel{grid-column:1!important;grid-row:1!important;min-width:0!important;width:100%!important}
+  #odooPosLayout .odoo-catalog-panel{grid-column:1!important;grid-row:2!important;display:block!important;width:100%!important;min-width:0!important;max-width:none!important;overflow:visible!important}
+  #odooPosLayout .odoo-order-panel{grid-column:2!important;grid-row:1 / span 2!important;width:100%!important;min-width:0!important}
+  #odooPosLayout #posproducts.odoo-products{display:block!important;width:100%!important;min-width:0!important;max-width:none!important}
+  #odooPosLayout #posproducts > .pos-products-grid,
+  #odooPosLayout #posproducts > .pos-featured-grid{
+    display:grid!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    grid-template-columns:repeat(auto-fill,minmax(180px,1fr))!important;
+    gap:12px!important;
+    box-sizing:border-box!important;
+  }
+  #odooPosLayout #posproducts .odoo-product{
+    display:flex!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    box-sizing:border-box!important;
+    flex-direction:column!important;
+  }
+  #odooPosLayout #posproducts .odoo-product-image{width:100%!important;height:120px!important;min-height:120px!important}
+  #odooPosLayout #posproducts .odoo-product-image img{width:100%!important;height:100%!important;object-fit:contain!important}
+  #odooPosLayout #posproducts .odoo-product-name{font-size:13px!important;line-height:1.35!important;min-height:36px!important;overflow-wrap:anywhere!important}
+  #odooPosLayout #posproducts .odoo-product-meta{font-size:11px!important;line-height:1.35!important;overflow-wrap:anywhere!important}
+}
+@media screen and (min-width:1101px) and (max-width:1350px){
+  #odooPosLayout{grid-template-columns:minmax(0,1fr) minmax(340px,370px)!important;gap:10px!important}
+  #odooPosLayout #posproducts > .pos-products-grid,
+  #odooPosLayout #posproducts > .pos-featured-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))!important;gap:9px!important}
+  #odooPosLayout #posproducts .odoo-product-image{height:104px!important;min-height:104px!important}
+}
 </style>
 <script>
 (function(){
