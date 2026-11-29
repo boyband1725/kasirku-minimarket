@@ -5397,61 +5397,7 @@ async function printReceiptNow(id,isCopy=false){
     const logoAt=paperHtml.indexOf(logoSrc);
     if(logoAt>=0)paperHtml=paperHtml.slice(0,logoAt)+'data:image/png;base64,'+thermalLogoBase64+paperHtml.slice(logoAt+logoSrc.length);
    w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak Struk</title><style>@page{size:58mm auto;margin:2mm}*{box-sizing:border-box}html,body{width:100%;margin:0;padding:0}body{font:13px/1.45 Arial,sans-serif;font-weight:600;letter-spacing:.12px;color:#000;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}.paper{width:100%;max-width:54mm;margin:0 auto;padding:0 1mm;overflow:visible}.sm-receipt-brand{display:block;width:100%;max-width:100%;margin:0 auto 3mm;text-align:center;overflow:visible}.sm-receipt-brand img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;margin:0 auto}.sm-receipt-brand svg{display:block;width:100%;height:auto;max-width:100%}.sm-receipt-paper img{max-width:100%;height:auto;object-fit:contain}.sm-receipt-detail,.sm-receipt-total{display:flex;justify-content:space-between;gap:4px;margin:7px 0}.sm-receipt-item{margin:9px 0}.sm-receipt-name{font-weight:800;overflow-wrap:anywhere;color:#000}.sm-receipt-detail{font-weight:600;color:#000}.sm-receipt-total{font-weight:900;color:#000}.sm-receipt-thanks{text-align:center}hr{border:0;border-top:1px dashed #777}</style></head><body><article class="paper">'+copy+(paper?paperHtml:'')+'</article><script>window.onload=function(){window.focus();window.print()}<\\/script>
-<style id="seamart-lotemart-blue-pos-theme">
-/* SeaMart POS blue/white visual refresh, scoped to POS so other modules stay intact. */
-body:has(#odooPosLayout) .topbar{background:linear-gradient(105deg,#0646a8,#0879df)!important;color:#fff!important;border-bottom:1px solid #0b55b9!important}
-body:has(#odooPosLayout) .topbar .crumb,
-body:has(#odooPosLayout) .topbar .user,
-body:has(#odooPosLayout) .topbar button{color:#fff!important}
-body:has(#odooPosLayout) .odoo-pos-head{background:linear-gradient(120deg,#f3f8ff,#e7f2ff)!important;border:1px solid #d6e7ff!important;border-radius:18px!important;padding:18px!important;margin-bottom:14px!important}
-body:has(#odooPosLayout) .odoo-pos-head h1,
-body:has(#odooPosLayout) #pos-category-title,
-body:has(#odooPosLayout) .odoo-catalog-top h3{color:#123f86!important}
-body:has(#odooPosLayout) .pos-clock{background:#fff!important;border:1px solid #d7e7fb!important;box-shadow:0 3px 12px #1b579014!important}
-body:has(#odooPosLayout) .pos-clock strong{color:#0756b8!important}
-body:has(#odooPosLayout) .pos-exit-button,
-body:has(#odooPosLayout) .odoo-count{background:#e5f1ff!important;color:#104e9e!important;border-color:#c9def9!important}
-body:has(#odooPosLayout) .odoo-catalog-panel,
-body:has(#odooPosLayout) .odoo-order-panel,
-body:has(#odooPosLayout) .odoo-category-panel{background:#fff!important;border-color:#dce9fa!important}
-body:has(#odooPosLayout) .seamart-catalog-barcode{border-color:#b9d7ff!important;background:#f8fbff!important}
-body:has(#odooPosLayout) .seamart-catalog-barcode:focus-within{border-color:#1672dc!important;box-shadow:0 0 0 3px #1672dc20!important}
-body:has(#odooPosLayout) .odoo-product{border-color:#dce8f8!important;background:#fff!important;box-shadow:0 3px 12px #194f8c0d!important}
-body:has(#odooPosLayout) .odoo-product-price{background:#e6f2ff!important;color:#064da9!important}
-body:has(#odooPosLayout) .product-qty-control .qty-plus{background:#1268cf!important;color:#fff!important;border-color:#1268cf!important}
-body:has(#odooPosLayout) .product-qty-control .qty-minus{background:#edf4ff!important;color:#225b9f!important;border-color:#d5e5fa!important}
-body:has(#odooPosLayout) .product-qty-control .qty-value{color:#173b70!important}
-body:has(#odooPosLayout) #odooOrderPanel .odoo-order-head{background:#eff6ff!important;border-bottom:1px solid #d9e8fb!important}
-body:has(#odooPosLayout) #odooOrderPanel .grand{background:#eaf3ff!important;color:#103f86!important}
-body:has(#odooPosLayout) #odooOrderPanel #checkoutBtn{background:linear-gradient(100deg,#0754b8,#1683e8)!important;color:#fff!important}
-@media(max-width:760px){
- body:has(#odooPosLayout) .pos-mobile-cart-trigger{
-  display:flex!important;position:fixed!important;left:auto!important;right:16px!important;
-  bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;
-  z-index:10002!important;width:66px!important;height:66px!important;min-width:66px!important;min-height:66px!important;
-  padding:0!important;gap:0!important;justify-content:center!important;align-items:center!important;
-  border:3px solid #fff!important;border-radius:50%!important;
-  background:linear-gradient(145deg,#0879e8,#0646ad)!important;color:#fff!important;
-  box-shadow:0 7px 22px #064da955!important;
- }
- body:has(#odooPosLayout) .pos-mobile-cart-trigger .pos-cart-icon{
-  display:block!important;font-size:29px!important;line-height:1!important;
-  filter:grayscale(1) brightness(0) invert(1)!important;
- }
- body:has(#odooPosLayout) .pos-mobile-cart-trigger>b{
-  position:absolute!important;top:-5px!important;right:-5px!important;
-  display:grid!important;place-items:center!important;min-width:25px!important;height:25px!important;
-  padding:0 5px!important;border:2px solid #fff!important;border-radius:50%!important;
-  background:#ed3434!important;color:#fff!important;font-size:12px!important;font-weight:900!important;
- }
- body:has(#odooPosLayout) .pos-mobile-cart-trigger>strong,
- body:has(#odooPosLayout) .pos-mobile-cart-total{display:none!important}
- body:has(#odooPosLayout) .odoo-pos-head{padding:14px!important;margin:8px 8px 12px!important}
- body:has(#odooPosLayout) .odoo-catalog-panel{border-radius:18px!important}
- body:has(#odooPosLayout) .odoo-product{border-radius:16px!important}
- body:has(#odooPosLayout) .odoo-product-image{background:#f7fbff!important}
-}
-</style>
+
 
 </body></html>');
    w.document.close();const b=document.getElementById('smPrintAgainBtn');if(b){b.textContent='Cetak Lagi';b.dataset.copy='1';}return;
@@ -7235,4 +7181,59 @@ restoreSeaMartSession();
   document.addEventListener('keydown',keyHandler);ok.focus();
  };
 })();
-</script></body></html>
+</script><style id="seamart-lotemart-blue-pos-theme">
+/* SeaMart POS blue/white visual refresh, scoped to POS so other modules stay intact. */
+body:has(#odooPosLayout) .topbar{background:linear-gradient(105deg,#0646a8,#0879df)!important;color:#fff!important;border-bottom:1px solid #0b55b9!important}
+body:has(#odooPosLayout) .topbar .crumb,
+body:has(#odooPosLayout) .topbar .user,
+body:has(#odooPosLayout) .topbar button{color:#fff!important}
+body:has(#odooPosLayout) .odoo-pos-head{background:linear-gradient(120deg,#f3f8ff,#e7f2ff)!important;border:1px solid #d6e7ff!important;border-radius:18px!important;padding:18px!important;margin-bottom:14px!important}
+body:has(#odooPosLayout) .odoo-pos-head h1,
+body:has(#odooPosLayout) #pos-category-title,
+body:has(#odooPosLayout) .odoo-catalog-top h3{color:#123f86!important}
+body:has(#odooPosLayout) .pos-clock{background:#fff!important;border:1px solid #d7e7fb!important;box-shadow:0 3px 12px #1b579014!important}
+body:has(#odooPosLayout) .pos-clock strong{color:#0756b8!important}
+body:has(#odooPosLayout) .pos-exit-button,
+body:has(#odooPosLayout) .odoo-count{background:#e5f1ff!important;color:#104e9e!important;border-color:#c9def9!important}
+body:has(#odooPosLayout) .odoo-catalog-panel,
+body:has(#odooPosLayout) .odoo-order-panel,
+body:has(#odooPosLayout) .odoo-category-panel{background:#fff!important;border-color:#dce9fa!important}
+body:has(#odooPosLayout) .seamart-catalog-barcode{border-color:#b9d7ff!important;background:#f8fbff!important}
+body:has(#odooPosLayout) .seamart-catalog-barcode:focus-within{border-color:#1672dc!important;box-shadow:0 0 0 3px #1672dc20!important}
+body:has(#odooPosLayout) .odoo-product{border-color:#dce8f8!important;background:#fff!important;box-shadow:0 3px 12px #194f8c0d!important}
+body:has(#odooPosLayout) .odoo-product-price{background:#e6f2ff!important;color:#064da9!important}
+body:has(#odooPosLayout) .product-qty-control .qty-plus{background:#1268cf!important;color:#fff!important;border-color:#1268cf!important}
+body:has(#odooPosLayout) .product-qty-control .qty-minus{background:#edf4ff!important;color:#225b9f!important;border-color:#d5e5fa!important}
+body:has(#odooPosLayout) .product-qty-control .qty-value{color:#173b70!important}
+body:has(#odooPosLayout) #odooOrderPanel .odoo-order-head{background:#eff6ff!important;border-bottom:1px solid #d9e8fb!important}
+body:has(#odooPosLayout) #odooOrderPanel .grand{background:#eaf3ff!important;color:#103f86!important}
+body:has(#odooPosLayout) #odooOrderPanel #checkoutBtn{background:linear-gradient(100deg,#0754b8,#1683e8)!important;color:#fff!important}
+@media(max-width:760px){
+ body:has(#odooPosLayout) .pos-mobile-cart-trigger{
+  display:flex!important;position:fixed!important;left:auto!important;right:16px!important;
+  bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;
+  z-index:10002!important;width:66px!important;height:66px!important;min-width:66px!important;min-height:66px!important;
+  padding:0!important;gap:0!important;justify-content:center!important;align-items:center!important;
+  border:3px solid #fff!important;border-radius:50%!important;
+  background:linear-gradient(145deg,#0879e8,#0646ad)!important;color:#fff!important;
+  box-shadow:0 7px 22px #064da955!important;
+ }
+ body:has(#odooPosLayout) .pos-mobile-cart-trigger .pos-cart-icon{
+  display:block!important;font-size:29px!important;line-height:1!important;
+  filter:grayscale(1) brightness(0) invert(1)!important;
+ }
+ body:has(#odooPosLayout) .pos-mobile-cart-trigger>b{
+  position:absolute!important;top:-5px!important;right:-5px!important;
+  display:grid!important;place-items:center!important;min-width:25px!important;height:25px!important;
+  padding:0 5px!important;border:2px solid #fff!important;border-radius:50%!important;
+  background:#ed3434!important;color:#fff!important;font-size:12px!important;font-weight:900!important;
+ }
+ body:has(#odooPosLayout) .pos-mobile-cart-trigger>strong,
+ body:has(#odooPosLayout) .pos-mobile-cart-total{display:none!important}
+ body:has(#odooPosLayout) .odoo-pos-head{padding:14px!important;margin:8px 8px 12px!important}
+ body:has(#odooPosLayout) .odoo-catalog-panel{border-radius:18px!important}
+ body:has(#odooPosLayout) .odoo-product{border-radius:16px!important}
+ body:has(#odooPosLayout) .odoo-product-image{background:#f7fbff!important}
+}
+</style>
+</body></html>
