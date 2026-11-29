@@ -6959,6 +6959,49 @@ restoreSeaMartSession();
   #odooPosLayout #posproducts > .pos-featured-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))!important;gap:9px!important}
   #odooPosLayout #posproducts .odoo-product-image{height:104px!important;min-height:104px!important}
 }
+
+/* FINAL desktop catalog sizing: use three readable product columns */
+@media screen and (min-width:1101px){
+  #odooPosLayout{
+    display:grid!important;
+    grid-template-columns: minmax(130px, 15%) minmax(0, 1fr) minmax(320px, 29%)!important;
+    gap:12px!important;
+    align-items:stretch!important;
+    width:100%!important;
+    min-width:0!important;
+  }
+  #odooPosLayout .odoo-category-panel{grid-column:1!important;min-width:0!important;width:100%!important}
+  #odooPosLayout .odoo-catalog-panel{grid-column:2!important;min-width:0!important;width:100%!important;max-width:none!important;overflow:visible!important}
+  #odooPosLayout .odoo-order-panel{grid-column:3!important;min-width:0!important;width:100%!important}
+  #odooPosLayout #posproducts.odoo-products{display:block!important;width:100%!important;min-width:0!important;max-width:none!important}
+  #odooPosLayout #posproducts .pos-products-grid,
+  #odooPosLayout #posproducts .pos-featured-grid{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    gap:12px!important;
+    box-sizing:border-box!important;
+  }
+  #odooPosLayout #posproducts .odoo-product{
+    display:flex!important;
+    flex-direction:column!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    box-sizing:border-box!important;
+  }
+  #odooPosLayout #posproducts .odoo-product-image{width:100%!important;height:clamp(110px,12vw,170px)!important;min-height:110px!important}
+  #odooPosLayout #posproducts .odoo-product-image img{width:100%!important;height:100%!important;object-fit:contain!important}
+  #odooPosLayout #posproducts .odoo-product-name{font-size:13px!important;line-height:1.35!important;min-height:36px!important}
+  #odooPosLayout #posproducts .odoo-product-meta{font-size:11px!important;line-height:1.35!important}
+  #odooPosLayout #posproducts .odoo-product-price{font-size:14px!important}
+}
+@media screen and (min-width:1101px) and (max-width:1350px){
+  #odooPosLayout{grid-template-columns:minmax(115px,14%) minmax(0,1fr) minmax(290px,31%)!important;gap:9px!important}
+  #odooPosLayout #posproducts .odoo-product-image{height:110px!important;min-height:110px!important}
+}
 </style>
 <script>
 (function(){
