@@ -13473,6 +13473,253 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   });
 }
 </script>
+<style id="seamart-pos-pc-workspace-v1">
+/* Desktop POS: balanced three-column workspace with readable catalog and usable cart */
+@media screen and (min-width:1101px) and (pointer:fine){
+  #view:has(#odooPosLayout){
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+  }
+  #view .odoo-pos-head{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:18px!important;
+    margin:0 0 14px!important;
+    padding:0 2px 12px!important;
+    border-bottom:1px solid #e2eee7!important;
+  }
+  #view .odoo-pos-head h1{
+    margin:0 0 4px!important;
+    color:#075b36!important;
+    font-size:25px!important;
+    line-height:1.2!important;
+  }
+  #view .odoo-pos-head .sub{font-size:13px!important}
+  #view .odoo-pos-layout{
+    display:grid!important;
+    grid-template-columns:clamp(135px,13vw,175px) minmax(0,1fr) clamp(340px,28vw,400px)!important;
+    grid-template-rows:minmax(470px,calc(100vh - 190px))!important;
+    align-items:stretch!important;
+    gap:14px!important;
+    width:100%!important;
+    min-width:0!important;
+    height:auto!important;
+    min-height:470px!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  #view .odoo-category-panel{
+    grid-column:1!important;
+    grid-row:1!important;
+    position:sticky!important;
+    top:72px!important;
+    align-self:stretch!important;
+    width:100%!important;
+    min-width:0!important;
+    height:calc(100vh - 190px)!important;
+    min-height:470px!important;
+    max-height:calc(100vh - 190px)!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    padding:12px!important;
+    border:1px solid #e2eee7!important;
+    border-radius:14px!important;
+    background:#fff!important;
+    scrollbar-gutter:stable!important;
+  }
+  #view .odoo-category-heading{
+    position:sticky!important;
+    top:0!important;
+    z-index:2!important;
+    padding:8px!important;
+    margin:0 0 9px!important;
+    background:#f5faf7!important;
+    border-radius:9px!important;
+  }
+  #view .odoo-catalog-panel{
+    grid-column:2!important;
+    grid-row:1!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-self:stretch!important;
+    width:100%!important;
+    min-width:0!important;
+    height:calc(100vh - 190px)!important;
+    min-height:470px!important;
+    max-height:calc(100vh - 190px)!important;
+    overflow:hidden!important;
+    padding:14px!important;
+    border:1px solid #e2eee7!important;
+    border-radius:14px!important;
+    background:#fff!important;
+  }
+  #view .odoo-catalog-panel>.seamart-reference-banner,
+  #view .odoo-catalog-panel>.seamart-catalog-actions,
+  #view .odoo-catalog-panel>.odoo-catalog-top{
+    flex:0 0 auto!important;
+    width:100%!important;
+    min-width:0!important;
+  }
+  #view .odoo-catalog-panel>.odoo-catalog-top{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(240px,1.2fr) auto!important;
+    align-items:center!important;
+    gap:12px!important;
+    margin:0 0 12px!important;
+  }
+  #view .odoo-catalog-panel .seamart-catalog-barcode{
+    width:100%!important;
+    min-width:0!important;
+  }
+  #view .odoo-catalog-panel #posproducts{
+    display:block!important;
+    flex:1 1 0!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    height:auto!important;
+    max-height:none!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+    scrollbar-gutter:stable!important;
+    padding:2px 5px 14px 1px!important;
+  }
+  #view #posproducts .pos-featured,
+  #view #posproducts .pos-all-products{
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    box-sizing:border-box!important;
+  }
+  #view #posproducts .pos-featured-grid,
+  #view #posproducts .pos-products-grid{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:11px!important;
+    width:100%!important;
+    min-width:0!important;
+  }
+  #view #posproducts .odoo-product{
+    width:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    padding:10px!important;
+    border-radius:11px!important;
+    box-sizing:border-box!important;
+  }
+  #view #posproducts .odoo-product-image{
+    height:clamp(88px,10vh,118px)!important;
+    margin-bottom:9px!important;
+  }
+  #view #posproducts .odoo-product-name{
+    min-height:34px!important;
+    font-size:12px!important;
+    line-height:1.4!important;
+    overflow-wrap:anywhere!important;
+  }
+  #view #posproducts .odoo-product-meta{font-size:10px!important}
+  #view #posproducts .odoo-product-price{font-size:14px!important}
+  #view .odoo-order-panel{
+    grid-column:3!important;
+    grid-row:1!important;
+    position:sticky!important;
+    top:72px!important;
+    align-self:stretch!important;
+    display:flex!important;
+    flex-direction:column!important;
+    width:100%!important;
+    min-width:0!important;
+    height:calc(100vh - 190px)!important;
+    min-height:470px!important;
+    max-height:calc(100vh - 190px)!important;
+    overflow:hidden!important;
+    border:1px solid #dcebe2!important;
+    border-radius:14px!important;
+    background:#fff!important;
+    box-shadow:0 5px 18px rgba(8,90,53,.07)!important;
+  }
+  #view .odoo-order-panel>.odoo-order-head{
+    flex:0 0 auto!important;
+    display:flex!important;
+    align-items:center!important;
+    gap:10px!important;
+    min-height:56px!important;
+    padding:12px 14px!important;
+  }
+  #view .odoo-order-panel>.odoo-order-head h3{
+    font-size:16px!important;
+    white-space:nowrap!important;
+  }
+  #view .odoo-order-panel>.odoo-order-body{
+    display:flex!important;
+    flex:1 1 0!important;
+    flex-direction:column!important;
+    min-width:0!important;
+    min-height:0!important;
+    height:0!important;
+    max-height:none!important;
+    gap:8px!important;
+    padding:10px 12px!important;
+    overflow:hidden!important;
+  }
+  #view .odoo-order-panel #cartlines{
+    flex:1 1 0!important;
+    min-width:0!important;
+    min-height:90px!important;
+    height:auto!important;
+    max-height:none!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+    scrollbar-gutter:stable!important;
+  }
+  #view .odoo-order-panel .seamart-cart-total-footer{
+    flex:0 0 auto!important;
+    width:100%!important;
+  }
+  #view .odoo-order-panel #cartScreenKeyboard{
+    flex:0 0 auto!important;
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    margin-top:4px!important;
+    box-sizing:border-box!important;
+  }
+  #view .odoo-order-panel #checkoutBtn{
+    min-height:46px!important;
+    height:46px!important;
+    border-radius:9px!important;
+    font-size:16px!important;
+    font-weight:800!important;
+  }
+}
+@media screen and (min-width:1450px) and (pointer:fine){
+  #view .odoo-pos-layout{
+    grid-template-columns:175px minmax(0,1fr) 410px!important;
+    gap:16px!important;
+  }
+  #view #posproducts .pos-featured-grid,
+  #view #posproducts .pos-products-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  }
+}
+@media screen and (min-width:1101px) and (max-height:760px) and (pointer:fine){
+  #view .odoo-pos-layout,
+  #view .odoo-category-panel,
+  #view .odoo-catalog-panel,
+  #view .odoo-order-panel{
+    min-height:400px!important;
+    height:calc(100vh - 165px)!important;
+    max-height:calc(100vh - 165px)!important;
+  }
+  #view #posproducts .odoo-product-image{height:82px!important}
+  #view .odoo-order-panel>.odoo-order-head{min-height:48px!important;padding:9px 12px!important}
+  #view .odoo-order-panel>.odoo-order-body{gap:5px!important;padding:7px 9px!important}
+}
+</style>
 </body>
 <style id="seamart-pc-payment-summary-three-column">
 /* Desktop: align Total, Uang Diterima and Kembalian as three equal payment cards. */
