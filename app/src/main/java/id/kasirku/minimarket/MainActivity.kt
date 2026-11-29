@@ -58,6 +58,36 @@ class MainActivity : ComponentActivity() {
                         CookieManagerCompat.enable(this)
                         addJavascriptInterface(WebPrintBridge(this@MainActivity, this), "SeaMartAndroid")
                         webViewClient = object : WebViewClient() {
+                            override fun onReceivedError(
+                                view: WebView,
+                                request: android.webkit.WebResourceRequest,
+                                error: android.webkit.WebResourceError
+                            ) {
+                                super.onReceivedError(view, request, error)
+                                if (!request.isForMainFrame) return
+                                canGoBack = false
+                                view.loadDataWithBaseURL(
+                                    POS_URL,
+                                    """
+                                    <!doctype html>
+                                    <html lang="id">
+                                    <meta name="viewport" content="width=device-width,initial-scale=1">
+                                    <meta charset="utf-8">
+                                    <body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#f3f7f6;font-family:Arial,sans-serif;color:#183b32">
+                                      <main style="max-width:360px;margin:24px;padding:28px;background:white;border-radius:18px;text-align:center;box-shadow:0 8px 30px #1232">
+                                        <h2 style="margin:0 0 12px">SeaMart POS</h2>
+                                        <p style="line-height:1.5">Halaman belum dapat dimuat. Periksa koneksi internet, lalu coba lagi.</p>
+                                        <button onclick="location.href='https://seamartstore.id/'" style="border:0;border-radius:10px;padding:13px 22px;background:#006964;color:white;font-size:16px;font-weight:bold">Coba Lagi</button>
+                                      </main>
+                                    </body>
+                                    </html>
+                                    """.trimIndent(),
+                                    "text/html",
+                                    "UTF-8",
+                                    null
+                                )
+                            }
+
                             override fun onPageFinished(view: WebView, url: String) {
                                 canGoBack = view.canGoBack()
                                 view.evaluateJavascript(
