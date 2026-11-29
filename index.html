@@ -3701,6 +3701,38 @@ window.addEventListener('error', function(e) {
   }
 }
 </style>
+
+<style id="seamart-mobile-global-scroll-fix">
+/* Mobile: allow every application page (dashboard, reports, stock and POS) to scroll. */
+@media (max-width: 760px) {
+  html, body {
+    display:block !important; position:static !important;
+    width:100% !important; height:auto !important; min-height:100% !important;
+    max-height:none !important; overflow-x:hidden !important; overflow-y:auto !important;
+    overscroll-behavior-y:auto !important; -webkit-overflow-scrolling:touch !important;
+  }
+  body { margin:0 !important; }
+  body .app {
+    display:block !important; position:relative !important;
+    width:100% !important; height:auto !important; min-height:100vh !important;
+    max-height:none !important; overflow:visible !important;
+  }
+  body .main, body .content, body #view {
+    display:block !important; position:relative !important;
+    width:100% !important; height:auto !important; min-height:0 !important;
+    max-height:none !important; overflow:visible !important;
+    overflow-y:visible !important; contain:none !important;
+  }
+  body .content {
+    min-height:calc(100vh - 56px) !important;
+    padding-bottom:calc(110px + env(safe-area-inset-bottom,0px)) !important;
+  }
+  body .topbar { position:sticky !important; top:0 !important; }
+  body .app > .sidebar { position:relative !important; }
+  body .modalback, body .mobile-cart-backdrop,
+  body .odoo-order-panel#odooOrderPanel { position:fixed !important; }
+}
+</style>
 </head>
 <body>
 <div class="app">
