@@ -3220,6 +3220,64 @@ body.seamart-pos-fullscreen #odooPosLayout #cartScreenKeyboard.is-dragging{opaci
 }
 @media(min-width:1101px){#smPaymentKeypad{display:none!important}}
 
+ 
+/* SeaMart checkout flow: clear two-step payment journey */
+.sm-flow-backdrop{position:fixed!important;inset:0!important;z-index:2147483001!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:16px!important;background:rgba(13,28,39,.58)!important;backdrop-filter:blur(3px)}
+.sm-flow-modal{width:min(100%,520px)!important;max-height:min(92dvh,820px)!important;overflow-y:auto!important;margin:auto!important;padding:24px!important;border-radius:20px!important;background:#fff!important;box-shadow:0 24px 70px rgba(10,30,50,.25)!important}
+.sm-flow-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.sm-flow-eyebrow{display:block;color:#2474a8;font-size:11px;font-weight:800;letter-spacing:.09em;margin-bottom:8px}
+.sm-flow-top h2{margin:0!important;color:#18334a;font-size:24px!important;line-height:1.2}
+.sm-flow-top p{margin:7px 0 0;color:#6b7c89;font-size:13px}
+.sm-flow-close{width:38px;height:38px;border:1px solid #dbe5ec;border-radius:11px;background:#f7fafc;color:#31536c;font-size:25px;line-height:1}
+.sm-flow-total{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0;padding:16px 18px;border:1px solid #dce9f1;border-radius:14px;background:#f3f8fc;color:#5b7182;font-size:13px}
+.sm-flow-total strong{font-size:25px;color:#173f5b;white-space:nowrap}
+.sm-flow-options{display:grid;gap:12px}
+.sm-flow-option{display:flex;align-items:center;gap:14px;width:100%;padding:17px;border:1.5px solid #dce5eb;border-radius:14px;background:#fff;text-align:left;color:#20394d}
+.sm-flow-option.active{border-color:#247db5;background:#f0f7fc;box-shadow:0 0 0 2px rgba(36,125,181,.08)}
+.sm-flow-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:#e9f3fa;font-size:24px}
+.sm-flow-option-copy{display:grid;gap:4px;flex:1}
+.sm-flow-option-copy b{font-size:16px}
+.sm-flow-option-copy small{font-size:12px;color:#71818d}
+.sm-flow-radio{display:grid;place-items:center;width:23px;height:23px;border:1.5px solid #c4d2dc;border-radius:50%;color:#fff;font-size:13px;font-weight:900}
+.sm-flow-option.active .sm-flow-radio{background:#247db5;border-color:#247db5}
+.sm-flow-footer{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid #edf1f4}
+.sm-flow-footer button{min-height:46px;padding:0 18px;border-radius:11px;font-weight:800}
+.sm-flow-footer .btn-primary{margin-left:auto}
+.sm-flow-progress{display:flex;gap:6px;margin-top:18px}
+.sm-flow-progress span{height:4px;flex:1;border-radius:9px;background:#dbe6ed}
+.sm-flow-progress span.done{background:#2781b9}
+.sm-flow-cash{margin-top:20px!important}
+.sm-flow-cash-input{display:flex;align-items:center;gap:10px;margin-top:8px;padding:12px 15px;border:1.5px solid #b9d3e3;border-radius:12px;background:#fbfdff}
+.sm-flow-cash-input span{color:#52748b;font-weight:800}
+.sm-flow-cash-input input{width:100%;min-width:0;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;font-size:24px!important;font-weight:800;color:#183b53!important}
+.sm-payment-keypad{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:12px}
+.sm-payment-keypad button{min-height:44px;border:1px solid #dce6ed;border-radius:10px;background:#f4f8fb;color:#23445b;font-size:18px;font-weight:800}
+.sm-payment-keypad button.action{background:#e9f2f8;color:#176da5;font-size:14px}
+.sm-flow-change{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:13px 15px;border-radius:11px;background:#f0f7f3;color:#436453}
+.sm-flow-change strong{color:#176b46;font-size:19px}
+.sm-flow-qris{display:grid;justify-items:center;gap:9px;padding:28px 18px;margin-top:18px;border:1px solid #dce9f1;border-radius:15px;background:#f7fbfe;text-align:center}
+.sm-flow-qris-icon{display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:#e5f1fa;color:#176da5;font-size:30px}
+.sm-flow-qris b{font-size:17px;color:#24445a}
+.sm-flow-qris p{max-width:340px;margin:0;color:#6c7e8b;font-size:13px;line-height:1.5}
+.sm-flow-qris strong{font-size:23px;color:#173f5b}
+body.sm-payment-open{overflow:hidden!important}
+body.sm-payment-open .odoo-order-panel#odooOrderPanel,
+body.sm-payment-open #mobileCartBackdrop,
+body.sm-payment-open .mobile-cart-trigger,
+body.sm-payment-open .mobile-cart-backdrop{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#modalroot{position:relative;z-index:2147483000!important}
+@media(max-width:600px){
+ .sm-flow-backdrop{padding:10px!important;align-items:center!important}
+ .sm-flow-modal{padding:17px!important;border-radius:17px!important;max-height:calc(100dvh - 20px)!important;width:100%!important}
+ .sm-flow-top h2{font-size:21px!important}
+ .sm-flow-total{margin:16px 0;padding:13px 14px}
+ .sm-flow-total strong{font-size:22px}
+ .sm-flow-option{padding:13px}
+ .sm-flow-footer button{flex:1;padding:0 10px}
+ .sm-flow-footer .btn-primary{margin-left:0}
+ .sm-payment-keypad button{min-height:42px}
+}
+
 </style>
 <script>
 window.__seamartRuntimeError = '';
@@ -5139,7 +5197,7 @@ function updateProductSelectionCount(){const n=selectedVisibleProductIds().lengt
 async function bulkSetProductActive(active){const ids=selectedVisibleProductIds();if(!ids.length)return alert('Pilih minimal satu barang terlebih dahulu.');if(!confirm((active?'Aktifkan ':'Nonaktifkan ')+ids.length+' barang yang dipilih?'))return;const changed=[];ids.forEach(id=>{const p=db.products.find(x=>String(x.id)===String(id));if(p){p.active=!!active;changed.push(p)}});save();filterProducts();if(window.seamartSupabase&&window.seamartStoreId){let failed=0;const errors=[];for(const p of changed){try{await syncOneProduct(p,new Map())}catch(e){failed++;if(errors.length<5)errors.push((p.nama||p.kode||'Barang')+': '+(e?.message||String(e))+(e?.code?' [kode '+e.code+']':''));}}if(failed){console.error('SeaMart bulk product sync failed:',errors);alert(changed.length+' barang diperbarui di perangkat, '+failed+' gagal tersinkron ke cloud.\n\nDetail error:\n'+errors.join('\n')+'\n\nKirim foto pesan ini ke Min agar penyebabnya bisa diperbaiki.');}else alert(changed.length+' barang berhasil '+(active?'diaktifkan':'dinonaktifkan')+' dan dikirim ke cloud.')}else alert(changed.length+' barang diperbarui di perangkat ini. Login cloud diperlukan agar status ikut ke HP/perangkat lain.')}
 function toggleProductActive(id){const p=db.products.find(x=>String(x.id)===String(id));if(!p)return;p.active=p.active===false?true:false;save();filterProducts();syncOneProduct(p,new Map()).catch(e=>alert('Status tersimpan lokal, tetapi belum tersinkron ke cloud: '+e.message))}
 async function saveProduct(id){let nama=document.getElementById('f_nama')?.value.trim();if(!nama)return alert('Nama produk wajib diisi.');recalcProductPrices();const val=k=>Number(document.getElementById(k)?.value||0);const text=k=>(document.getElementById(k)?.value||'').trim();const tax=1+val('f_ppn_jual')/100,cost=val('f_harga_beli')*(1+val('f_ppn_beli')/100);let h1=Math.round(val('f_sell_incl1')),h2=Math.round(val('f_sell_incl2')),h3=Math.round(val('f_sell_incl3'));const base1=tax>0?h1/tax:h1,base2=tax>0?h2/tax:h2,base3=tax>0?h3/tax:h3;let p={id,nama,kode:text('f_kode')||text('f_kode_tab'),barcode:text('f_barcode')||text('f_barcode_tab'),kategori:text('f_kategori')||'Umum',harga:h1,harga_beli:val('f_harga_beli'),ppn_beli:val('f_ppn_beli'),ppn_jual:val('f_ppn_jual'),tipe_margin:'manual_inclusive',margin_1:cost>0?(base1-cost)/cost*100:0,margin_2:cost>0?(base2-cost)/cost*100:0,margin_3:cost>0?(base3-cost)/cost*100:0,harga_jual_1:h1,harga_jual_2:h2,harga_jual_3:h3,harga_jual_1_sebelum_ppn:Math.round(base1),harga_jual_2_sebelum_ppn:Math.round(base2),harga_jual_3_sebelum_ppn:Math.round(base3),stok:val('f_stok'),active:document.getElementById('f_active')?.checked!==false,foto:window.pendingProductPhoto||db.products.find(x=>x.id===id)?.foto||''};window.pendingProductPhoto=null;let i=db.products.findIndex(x=>x.id===id);if(i<0)db.products.push(p);else db.products[i]=p;save();closeModal();products();if(!window.seamartSupabase||!window.seamartStoreId){alert('Barang tersimpan di perangkat ini saja. Login cloud diperlukan untuk sinkronisasi ke perangkat lain.');return;}try{await syncOneProduct(p);p._clearFoto=false;save();alert('Berhasil! Harga Jual 1, 2, dan 3 sudah dikonfirmasi tersimpan di SeaMart Cloud.');}catch(e){console.error('SeaMart product sync verification failed:',e);alert('PERINGATAN: Data hanya tersimpan di perangkat ini dan BELUM terkonfirmasi di cloud.\\n\\n'+(e.message||String(e))+'\\n\\nJangan sinkronkan master seluruh barang. Kirim screenshot pesan ini ke Min.')}}
-function closeModal(){document.getElementById('modalroot').innerHTML='';document.body.classList.remove('sm-payment-open')}
+function closeModal(){document.getElementById('modalroot').innerHTML='';document.body.classList.remove('sm-payment-open');document.body.classList.remove('seamart-cart-open')}
 function normalizeProductIdentifier(value){let s=String(value??'').trim();if(/^\d+\.0+$/.test(s))s=s.replace(/\.0+$/,'');return s;}
 function parseCSV(text){let rows=[],row=[],v='',q=false;for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'&&q&&text[i+1]==='"'){v+='"';i++}else if(c==='"')q=!q;else if(c===','&&!q){row.push(v);v=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&text[i+1]==='\n')i++;row.push(v);if(row.some(x=>x.trim()))rows.push(row);row=[];v=''}else v+=c}row.push(v);if(row.some(x=>x.trim()))rows.push(row);return rows}
 window.seamartReplaceMode=false;
@@ -5209,46 +5267,60 @@ function checkout(){
  if(!cart.length)return alert('Keranjang masih kosong.');
  const total=cart.reduce((n,x)=>n+(db.products.find(p=>p.id===x.id)?.harga||0)*x.qty,0);
  const current=document.getElementById('paymethod')?.value||'Tunai';
- document.getElementById('modalroot').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal sm-payment-modal">
- <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><button class="btn-light" onclick="closeModal()">Batal</button><strong style="font-size:20px;color:#173d2a">${rupiah(total)}</strong><span class="pill">Pembayaran</span></div>
- <h2 style="text-align:center;margin:15px 0 5px">Pilih Metode Pembayaran</h2>
- <div class="sm-payment-options">
- <button type="button" id="chooseCash" class="sm-payment-option ${current==='Tunai'?'active':''}" onclick="selectPaymentMethod('Tunai')"><span>💵</span><b>Tunai</b><small>Uang cash</small></button>
- <button type="button" id="chooseQris" class="sm-payment-option ${current==='QRIS'?'active':''}" onclick="selectPaymentMethod('QRIS')"><span>▦</span><b>QRIS</b><small>Pembayaran QR</small></button>
- </div>
- <div id="smCashFields" class="sm-cash-entry" style="display:${current==='Tunai'?'block':'none'};margin-top:14px">
- <label for="smCashReceived" class="sm-cash-label">UANG DITERIMA DARI PELANGGAN</label>
- <div class="sm-cash-input-wrap"><span>Rp</span><input id="smCashReceived" class="field" type="text" inputmode="none" autocomplete="off" readonly aria-label="Uang diterima" ${current==='QRIS'?'disabled':''} placeholder="Gunakan numpad pembayaran" oninput="updatePaymentModalChange()">
- <div id="smPaymentKeypad" class="sm-payment-keypad" aria-label="Numpad pembayaran">
-  <button type="button" onclick="paymentModalKey('1')">1</button><button type="button" onclick="paymentModalKey('2')">2</button><button type="button" onclick="paymentModalKey('3')">3</button><button type="button" class="action" onclick="paymentModalKey('back')">⌫</button>
-  <button type="button" onclick="paymentModalKey('4')">4</button><button type="button" onclick="paymentModalKey('5')">5</button><button type="button" onclick="paymentModalKey('6')">6</button><button type="button" class="action" onclick="paymentModalKey('clear')">C</button>
-  <button type="button" onclick="paymentModalKey('7')">7</button><button type="button" onclick="paymentModalKey('8')">8</button><button type="button" onclick="paymentModalKey('9')">9</button><button type="button" class="action" onclick="paymentModalKey('000')">000</button>
-  <button type="button" class="action" onclick="paymentModalKey('clear')">Hapus</button><button type="button" onclick="paymentModalKey('0')">0</button><button type="button" class="action" onclick="paymentModalKey('back')">⌫</button><span></span>
- </div></div>
- <div class="sm-cash-quick"><button type="button" onclick="setCashReceived(window.smPaymentTotal)">Uang pas</button><button type="button" onclick="setCashReceived(window.smPaymentTotal+5000)">+5.000</button><button type="button" onclick="setCashReceived(window.smPaymentTotal+10000)">+10.000</button><button type="button" onclick="setCashReceived(window.smPaymentTotal+20000)">+20.000</button><button type="button" onclick="setCashReceived(window.smPaymentTotal+50000)">+50.000</button></div>
- <div class="sm-cash-summary"><span>Kembalian</span><b id="smCashChange">Rp 0</b></div>
- <div id="smCashValidation" class="sm-cash-validation" role="status">Masukkan nominal uang yang diterima.</div>
- </div>
- <div id="smQrisInfo" class="notice" style="display:${current==='QRIS'?'block':'none'};margin-top:14px">Pastikan pembayaran QRIS pelanggan sudah berhasil sebelum menekan tombol Konfirmasi.</div>
- <div class="actions"><button class="btn-primary" style="width:100%;min-height:48px" onclick="confirmPayment()">Konfirmasi Pembayaran · ${rupiah(total)}</button></div>
- </div></div>`;
  window.smSelectedPayment=current;
  window.smPaymentTotal=total;
+ document.body.classList.remove('seamart-cart-open');
  document.body.classList.add('sm-payment-open');
- const cashInput=document.getElementById('smCashReceived');if(cashInput){cashInput.readOnly=true;cashInput.blur();}
  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
- updatePaymentModalChange();
+ renderPaymentStep(1);
 }
+function renderPaymentStep(step){
+ const total=window.smPaymentTotal||0;
+ const method=window.smSelectedPayment||'Tunai';
+ const root=document.getElementById('modalroot');
+ if(!root)return;
+ if(step===1){
+  root.innerHTML=`<div class="modalback sm-flow-backdrop" role="presentation"><section class="modal sm-payment-modal sm-flow-modal" role="dialog" aria-modal="true" aria-labelledby="smFlowTitle">
+   <div class="sm-flow-top"><div><span class="sm-flow-eyebrow">CHECKOUT · LANGKAH 1 DARI 2</span><h2 id="smFlowTitle">Pilih pembayaran</h2><p>Pilih cara pelanggan membayar transaksi ini.</p></div><button type="button" class="sm-flow-close" onclick="closeModal()" aria-label="Tutup">×</button></div>
+   <div class="sm-flow-total"><span>Total yang harus dibayar</span><strong>${rupiah(total)}</strong></div>
+   <div class="sm-flow-options">
+    <button type="button" id="chooseCash" class="sm-flow-option ${method==='Tunai'?'active':''}" onclick="selectPaymentMethod('Tunai')"><span class="sm-flow-icon">💵</span><span class="sm-flow-option-copy"><b>Tunai</b><small>Uang cash dari pelanggan</small></span><span class="sm-flow-radio">${method==='Tunai'?'✓':''}</span></button>
+    <button type="button" id="chooseQris" class="sm-flow-option ${method==='QRIS'?'active':''}" onclick="selectPaymentMethod('QRIS')"><span class="sm-flow-icon">▦</span><span class="sm-flow-option-copy"><b>QRIS</b><small>Pembayaran menggunakan kode QR</small></span><span class="sm-flow-radio">${method==='QRIS'?'✓':''}</span></button>
+   </div>
+   <div class="sm-flow-footer"><button type="button" class="btn-light" onclick="closeModal()">Batal</button><button type="button" class="btn-primary" onclick="goPaymentDetails()">Lanjutkan <span aria-hidden="true">→</span></button></div>
+  </section></div>`;
+  return;
+ }
+ const cash=method==='Tunai';
+ root.innerHTML=`<div class="modalback sm-flow-backdrop" role="presentation"><section class="modal sm-payment-modal sm-flow-modal sm-flow-detail" role="dialog" aria-modal="true" aria-labelledby="smFlowTitle">
+  <div class="sm-flow-top"><div><span class="sm-flow-eyebrow">CHECKOUT · LANGKAH 2 DARI 2</span><h2 id="smFlowTitle">Pembayaran ${cash?'Tunai':'QRIS'}</h2><p>${cash?'Masukkan nominal uang yang diterima.':'Pastikan pembayaran QRIS sudah berhasil.'}</p></div><button type="button" class="sm-flow-close" onclick="closeModal()" aria-label="Tutup">×</button></div>
+  <div class="sm-flow-progress"><span class="done"></span><span class="done"></span></div>
+  <div class="sm-flow-total"><span>Total transaksi</span><strong>${rupiah(total)}</strong></div>
+  ${cash?`<div class="sm-cash-entry sm-flow-cash">
+    <label for="smCashReceived" class="sm-cash-label">UANG DITERIMA</label>
+    <div class="sm-flow-cash-input"><span>Rp</span><input id="smCashReceived" class="field" type="text" inputmode="none" autocomplete="off" readonly aria-label="Uang diterima" placeholder="Masukkan nominal dengan numpad"></div>
+    <div id="smPaymentKeypad" class="sm-payment-keypad" aria-label="Numpad pembayaran">
+     <button type="button" onclick="paymentModalKey('1')">1</button><button type="button" onclick="paymentModalKey('2')">2</button><button type="button" onclick="paymentModalKey('3')">3</button><button type="button" class="action" onclick="paymentModalKey('back')">⌫</button>
+     <button type="button" onclick="paymentModalKey('4')">4</button><button type="button" onclick="paymentModalKey('5')">5</button><button type="button" onclick="paymentModalKey('6')">6</button><button type="button" class="action" onclick="paymentModalKey('clear')">C</button>
+     <button type="button" onclick="paymentModalKey('7')">7</button><button type="button" onclick="paymentModalKey('8')">8</button><button type="button" onclick="paymentModalKey('9')">9</button><button type="button" class="action" onclick="paymentModalKey('000')">000</button>
+     <button type="button" class="action" onclick="paymentModalKey('clear')">Hapus</button><button type="button" onclick="paymentModalKey('0')">0</button><button type="button" class="action" onclick="paymentModalKey('back')">⌫</button><span></span>
+    </div>
+    <div class="sm-cash-quick"><button type="button" onclick="setCashReceived(window.smPaymentTotal)">Uang pas</button><button type="button" onclick="setCashReceived(window.smPaymentTotal+5000)">+5.000</button><button type="button" onclick="setCashReceived(window.smPaymentTotal+10000)">+10.000</button><button type="button" onclick="setCashReceived(window.smPaymentTotal+20000)">+20.000</button></div>
+    <div class="sm-flow-change"><span>Kembalian</span><strong id="smCashChange">Rp 0</strong></div>
+    <div id="smCashValidation" class="sm-cash-validation" role="status">Masukkan nominal uang yang diterima.</div>
+   </div>`:`<div class="sm-flow-qris"><div class="sm-flow-qris-icon">▦</div><b>Verifikasi pembayaran QRIS</b><p>Periksa aplikasi atau mesin pembayaran. Lanjutkan hanya setelah status pembayaran pelanggan berhasil.</p><strong>${rupiah(total)}</strong></div>`}
+  <div class="sm-flow-footer"><button type="button" class="btn-light" onclick="backPaymentMethods()">← Kembali</button><button type="button" class="btn-primary" onclick="confirmPayment()">Konfirmasi pembayaran</button></div>
+ </section></div>`;
+ if(cash){const input=document.getElementById('smCashReceived');if(input){input.readOnly=true;input.blur();}updatePaymentModalChange();}
+}
+function goPaymentDetails(){renderPaymentStep(2);}
+function backPaymentMethods(){renderPaymentStep(1);}
 function selectPaymentMethod(method){
  window.smSelectedPayment=method;
  const paySelect=document.getElementById('paymethod');if(paySelect)paySelect.value=method;
- document.getElementById('chooseCash').classList.toggle('active',method==='Tunai');
- document.getElementById('chooseQris').classList.toggle('active',method==='QRIS');
- const cashInput=document.getElementById('smCashReceived');if(cashInput)cashInput.disabled=method!=='Tunai';
- const cashFields=document.getElementById('smCashFields');
- if(cashFields){cashFields.hidden=method!=='Tunai';cashFields.style.setProperty('display',method==='Tunai'?'block':'none','important');}
- const qrisInfo=document.getElementById('smQrisInfo');if(qrisInfo){qrisInfo.hidden=method!=='QRIS';qrisInfo.style.setProperty('display',method==='QRIS'?'block':'none','important');}
- if(cashInput){cashInput.disabled=method!=='Tunai';cashInput.readOnly=method!=='Tunai';cashInput.value=method==='QRIS'?'':cashInput.value;}
+ const cash=document.getElementById('chooseCash'),qris=document.getElementById('chooseQris');
+ if(cash){cash.classList.toggle('active',method==='Tunai');const mark=cash.querySelector('.sm-flow-radio');if(mark)mark.textContent=method==='Tunai'?'✓':'';}
+ if(qris){qris.classList.toggle('active',method==='QRIS');const mark=qris.querySelector('.sm-flow-radio');if(mark)mark.textContent=method==='QRIS'?'✓':'';}
 }
 function paymentModalKey(key){
  const input=document.getElementById('smCashReceived');if(!input||input.disabled)return;
