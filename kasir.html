@@ -6042,44 +6042,7 @@ async function printReceiptNow(id,isCopy=false){
     const logoAt=paperHtml.indexOf(logoSrc);
     if(logoAt>=0)paperHtml=paperHtml.slice(0,logoAt)+'data:image/png;base64,'+thermalLogoBase64+paperHtml.slice(logoAt+logoSrc.length);
     const printHtml='<!doctype html><html><head><meta charset="utf-8"><title>Cetak Struk</title><style>@page{size:58mm auto;margin:2mm}*{box-sizing:border-box}html,body{width:100%;margin:0;padding:0}body{font:13px/1.45 Arial,sans-serif;font-weight:600;letter-spacing:.12px;color:#000;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}.paper{width:100%;max-width:54mm;margin:0 auto;padding:0 1mm;overflow:visible}.sm-receipt-brand{display:block;width:100%;max-width:100%;margin:0 auto 3mm;text-align:center;overflow:visible}.sm-receipt-brand img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;margin:0 auto}.sm-receipt-brand svg{display:block;width:100%;height:auto;max-width:100%}.sm-receipt-paper img{max-width:100%;height:auto;object-fit:contain}.sm-receipt-detail,.sm-receipt-total{display:flex;justify-content:space-between;gap:4px;margin:7px 0}.sm-receipt-item{margin:9px 0}.sm-receipt-name{font-weight:800;overflow-wrap:anywhere;color:#000}.sm-receipt-detail{font-weight:600;color:#000}.sm-receipt-total{font-weight:900;color:#000}.sm-receipt-thanks{text-align:center}hr{border:0;border-top:1px dashed #777}</style></head><body><article class="paper">'+copy+(paper?paperHtml:"")+'</article>
-<style id="seamart-pos-clean-layout-v1">
-/* Hilangkan tombol numpad, tombol keranjang mengambang, dan tombol kosongkan di header keranjang */
-#cartKeyboardToggle,
-#cartScreenKeyboard,
-.pos-mobile-cart-trigger,
-.mobile-cart-trigger,
-.ref-cart-clear{display:none!important}
 
-/* Katalog desktop empat kolom dan menyesuaikan lebar layar */
-@media screen and (min-width:1101px){
-  #posproducts .odoo-products-grid,
-  #posproducts .pos-products-grid,
-  #posproducts .pos-featured-grid,
-  #posproducts>.odoo-products-grid,
-  #posproducts>.pos-products-grid,
-  #posproducts>.pos-featured-grid{
-    display:grid!important;
-    grid-template-columns:repeat(4,minmax(0,1fr))!important;
-    width:100%!important;
-    min-width:0!important;
-  }
-  #posproducts .odoo-product{min-width:0!important;width:100%!important}
-}
-
-/* Header kasir bernuansa Odoo */
-#odooPosLayout .odoo-pos-head{
-  background:#714b67!important;
-  color:#fff!important;
-  border-color:#714b67!important;
-  border-radius:8px!important;
-  padding:12px 16px!important;
-}
-#odooPosLayout .odoo-pos-head h1,
-#odooPosLayout .odoo-pos-head h2,
-#odooPosLayout .odoo-pos-head h3,
-#odooPosLayout .odoo-pos-head .muted,
-#odooPosLayout .odoo-pos-head .sub{color:#fff!important}
-</style>
 
 </body></html>';
    w.document.open();w.document.write(printHtml);w.document.close();w.focus();w.print();const b=document.getElementById('smPrintAgainBtn');if(b){b.textContent='Cetak Lagi';b.dataset.copy='1';}return;
@@ -8604,4 +8567,16 @@ html,body{min-height:100%;overflow-x:hidden}
  .sm-flow-footer{position:static!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important;gap:8px!important;width:100%!important;margin-top:12px!important}
  .sm-flow-footer button{width:100%!important;min-width:0!important;min-height:46px!important;white-space:normal!important}
 }
+
+/* SeaMart POS layout adjustments */
+#cartKeyboardToggle,#cartScreenKeyboard,.pos-mobile-cart-trigger,.mobile-cart-trigger,.ref-cart-clear{display:none!important}
+@media screen and (min-width:1101px){
+ #posproducts .odoo-products-grid,#posproducts .pos-products-grid,#posproducts .pos-featured-grid,
+ #posproducts>.odoo-products-grid,#posproducts>.pos-products-grid,#posproducts>.pos-featured-grid{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;width:100%!important;min-width:0!important
+ }
+ #posproducts .odoo-product{min-width:0!important;width:100%!important}
+}
+#odooPosLayout .odoo-pos-head{background:#714b67!important;color:#fff!important;border-color:#714b67!important;border-radius:8px!important;padding:12px 16px!important}
+#odooPosLayout .odoo-pos-head h1,#odooPosLayout .odoo-pos-head h2,#odooPosLayout .odoo-pos-head h3,#odooPosLayout .odoo-pos-head .muted,#odooPosLayout .odoo-pos-head .sub{color:#fff!important}
 </style>
