@@ -4375,57 +4375,7 @@ window.addEventListener('error', function(e) {
 </style>
 
 
-<style id="seamart-odoo-white-category-list-v3">
-/* Odoo-like clean white category names; product cards and PC remain unchanged. */
-@media screen and (max-width:700px){
- body.seamart-pos-fullscreen #view #odooPosLayout .seamart-category-filter{
-  position:relative!important;display:block!important;width:100%!important;
-  min-width:0!important;z-index:120!important;
- }
- body.seamart-pos-fullscreen #view #odooPosLayout .seamart-category-trigger{
-  display:flex!important;align-items:center!important;justify-content:space-between!important;
-  width:100%!important;height:40px!important;min-height:40px!important;
-  padding:0 12px!important;border:1px solid #d9e2ec!important;border-radius:9px!important;
-  background:#fff!important;color:#263746!important;font-size:13px!important;
-  font-weight:600!important;box-shadow:0 1px 3px rgba(20,40,60,.05)!important;
- }
- body.seamart-pos-fullscreen #view #odooPosLayout .seamart-category-menu{
-  position:absolute!important;top:calc(100% + 5px)!important;left:0!important;right:0!important;
-  display:flex!important;flex-direction:column!important;align-items:stretch!important;
-  gap:0!important;width:100%!important;max-width:100%!important;
-  max-height:45vh!important;overflow-y:auto!important;overscroll-behavior:contain!important;
-  padding:5px!important;background:#fff!important;color:#263746!important;
-  border:1px solid #d9e2ec!important;border-radius:11px!important;
-  box-shadow:0 8px 22px rgba(20,39,65,.14)!important;z-index:99999!important;
- }
- body.seamart-pos-fullscreen #view #odooPosLayout .seamart-category-menu[hidden]{
-  display:none!important;
- }
- body.seamart-pos-fullscreen #view #odooPosLayout .seamart-category-option{
-  display:flex!important;align-items:center!important;justify-content:space-between!important;
-  flex:0 0 auto!important;width:100%!important;min-width:0!important;
-  min-height:39px!important;height:auto!important;margin:0!important;padding:8px 10px!important;
-  border:0!important;border-bottom:1px solid #edf0f4!important;border-radius:0!important;
-  background:#fff!important;color:#344256!important;text-align:left!important;
-  white-space:normal!important;font-size:13px!important;font-weight:500!important;
-  line-height:1.25!important;box-shadow:none!important;
- }
- body.seamart-pos-fullscreen #view #odooPosLayout .seamart-category-option:last-child{
-  border-bottom:0!important;
- }
- body.seamart-pos-fullscreen #view #odooPosLayout .seamart-category-option.active{
-  background:#eaf3ff!important;color:#1767b1!important;font-weight:700!important;
-  border-radius:6px!important;
- }
- body.seamart-pos-fullscreen #view #odooPosLayout .seamart-category-radio{
-  flex:0 0 auto!important;margin-left:10px!important;color:#8b98a7!important;
-  font-size:12px!important;
- }
- body.seamart-pos-fullscreen #view #odooPosLayout .seamart-category-option.active .seamart-category-radio{
-  color:#1767b1!important;
- }
-}
-</style>
+
 
 </head>
 <body>
@@ -10135,4 +10085,47 @@ html,body{min-height:100%;overflow-x:hidden}
   }
 }
 
+</style>
+
+<style id="seamart-mobile-category-white-odoo-v4">
+/* Actual rendered category panel on phones: clean white Odoo-like category tiles. */
+@media screen and (max-width:700px){
+  #view #odooPosLayout #odooCategoryPanel{
+    display:block!important;position:relative!important;order:2!important;
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    height:auto!important;min-height:0!important;max-height:none!important;
+    margin:0 0 10px!important;padding:9px!important;box-sizing:border-box!important;
+    overflow:visible!important;background:#fff!important;
+    border:1px solid #e1e7ee!important;border-radius:11px!important;
+    box-shadow:0 1px 4px rgba(25,45,70,.05)!important;
+  }
+  #view #odooPosLayout #odooCategoryPanel .odoo-category-heading{display:none!important}
+  #view #odooPosLayout #odooCategoryPanel #poscategories{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-auto-flow:row!important;align-items:stretch!important;justify-content:stretch!important;
+    gap:6px!important;width:100%!important;min-width:0!important;max-width:100%!important;
+    height:auto!important;min-height:0!important;max-height:none!important;
+    margin:0!important;padding:0!important;overflow:visible!important;
+    white-space:normal!important;box-sizing:border-box!important;
+  }
+  #view #odooPosLayout #odooCategoryPanel #poscategories .pos-category-row{
+    display:block!important;flex:none!important;width:100%!important;min-width:0!important;
+    max-width:100%!important;height:auto!important;margin:0!important;padding:0!important;
+  }
+  #view #odooPosLayout #odooCategoryPanel #poscategories .odoo-cat{
+    display:flex!important;flex-direction:row!important;align-items:center!important;
+    justify-content:flex-start!important;gap:6px!important;width:100%!important;
+    min-width:0!important;max-width:100%!important;height:auto!important;min-height:40px!important;
+    margin:0!important;padding:7px 9px!important;box-sizing:border-box!important;
+    white-space:normal!important;text-align:left!important;overflow-wrap:anywhere!important;
+    border:1px solid #e7ebf0!important;border-radius:8px!important;
+    background:#fff!important;color:#344256!important;box-shadow:none!important;
+    font-size:12px!important;font-weight:600!important;line-height:1.25!important;
+  }
+  #view #odooPosLayout #odooCategoryPanel #poscategories .odoo-cat.active{
+    background:#edf5ff!important;border:1px solid #9fc7ec!important;
+    color:#155b99!important;font-weight:700!important;
+  }
+  #view #odooPosLayout #odooCategoryPanel #poscategories .odoo-cat-icon{display:none!important}
+}
 </style>
