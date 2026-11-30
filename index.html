@@ -5606,7 +5606,119 @@ async function printReceiptNow(id,isCopy=false){
     const logoSrc='data:image/jpeg;base64,'+logoBase64;
     const logoAt=paperHtml.indexOf(logoSrc);
     if(logoAt>=0)paperHtml=paperHtml.slice(0,logoAt)+'data:image/png;base64,'+thermalLogoBase64+paperHtml.slice(logoAt+logoSrc.length);
-   const printHtml='<!doctype html><html><head><meta charset="utf-8"><title>Cetak Struk</title><style>@page{size:58mm auto;margin:2mm}*{box-sizing:border-box}html,body{width:100%;margin:0;padding:0}body{font:13px/1.45 Arial,sans-serif;font-weight:600;letter-spacing:.12px;color:#000;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}.paper{width:100%;max-width:54mm;margin:0 auto;padding:0 1mm;overflow:visible}.sm-receipt-brand{display:block;width:100%;max-width:100%;margin:0 auto 3mm;text-align:center;overflow:visible}.sm-receipt-brand img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;margin:0 auto}.sm-receipt-brand svg{display:block;width:100%;height:auto;max-width:100%}.sm-receipt-paper img{max-width:100%;height:auto;object-fit:contain}.sm-receipt-detail,.sm-receipt-total{display:flex;justify-content:space-between;gap:4px;margin:7px 0}.sm-receipt-item{margin:9px 0}.sm-receipt-name{font-weight:800;overflow-wrap:anywhere;color:#000}.sm-receipt-detail{font-weight:600;color:#000}.sm-receipt-total{font-weight:900;color:#000}.sm-receipt-thanks{text-align:center}hr{border:0;border-top:1px dashed #777}</style></head><body><article class="paper">'+copy+(paper?paperHtml:'')+'</article></body></html>';
+   const printHtml='<!doctype html><html><head><meta charset="utf-8"><title>Cetak Struk</title><style>@page{size:58mm auto;margin:2mm}*{box-sizing:border-box}html,body{width:100%;margin:0;padding:0}body{font:13px/1.45 Arial,sans-serif;font-weight:600;letter-spacing:.12px;color:#000;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}.paper{width:100%;max-width:54mm;margin:0 auto;padding:0 1mm;overflow:visible}.sm-receipt-brand{display:block;width:100%;max-width:100%;margin:0 auto 3mm;text-align:center;overflow:visible}.sm-receipt-brand img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;margin:0 auto}.sm-receipt-brand svg{display:block;width:100%;height:auto;max-width:100%}.sm-receipt-paper img{max-width:100%;height:auto;object-fit:contain}.sm-receipt-detail,.sm-receipt-total{display:flex;justify-content:space-between;gap:4px;margin:7px 0}.sm-receipt-item{margin:9px 0}.sm-receipt-name{font-weight:800;overflow-wrap:anywhere;color:#000}.sm-receipt-detail{font-weight:600;color:#000}.sm-receipt-total{font-weight:900;color:#000}.sm-receipt-thanks{text-align:center}hr{border:0;border-top:1px dashed #777}</style></head><body><article class="paper">'+copy+(paper?paperHtml:'')+'</article>
+<style id="seamart-mobile-cashier-layout-v2">
+/* Narrow-phone-only corrections. Desktop POS and non-POS modules are intentionally untouched. */
+@media screen and (max-width:760px){
+ body:has(#odooPosLayout) #view:has(#odooPosLayout),
+ body:has(#odooPosLayout) .content:has(#odooPosLayout){
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  padding-left:10px!important;padding-right:10px!important;
+  padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))!important;
+ }
+ body:has(#odooPosLayout) #odooPosLayout{
+  display:flex!important;flex-direction:column!important;gap:10px!important;
+  width:100%!important;min-width:0!important;
+ }
+ body:has(#odooPosLayout) #posproducts .pos-products-grid,
+ body:has(#odooPosLayout) #posproducts .pos-featured-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:9px!important;width:100%!important;min-width:0!important;
+ }
+ body:has(#odooPosLayout) #posproducts .odoo-product{
+  display:flex!important;flex-direction:column!important;min-width:0!important;
+  width:100%!important;max-width:100%!important;overflow:hidden!important;
+ }
+ body:has(#odooPosLayout) #posproducts .odoo-product-image{
+  width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;
+  aspect-ratio:1.35/1!important;overflow:hidden!important;
+ }
+ body:has(#odooPosLayout) #posproducts .odoo-product-image img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;
+ }
+ body:has(#odooPosLayout) #posproducts .product-qty-control{
+  display:grid!important;grid-template-columns:34px minmax(0,1fr) 34px!important;
+  align-items:center!important;gap:5px!important;width:100%!important;min-width:0!important;
+ }
+ body:has(#odooPosLayout) #posproducts .product-qty-control button{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:34px!important;min-width:34px!important;max-width:34px!important;
+  height:34px!important;min-height:34px!important;padding:0!important;
+ }
+ body:has(#odooPosLayout) #posproducts .product-qty-control .qty-value{
+  display:grid!important;place-items:center!important;width:100%!important;min-width:0!important;
+ }
+ body:has(#odooPosLayout) .pos-mobile-cart-trigger#posMobileCartTrigger{
+  display:flex!important;position:fixed!important;left:auto!important;right:14px!important;
+  top:auto!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;
+  z-index:10000!important;width:62px!important;min-width:62px!important;max-width:62px!important;
+  height:62px!important;min-height:62px!important;max-height:62px!important;
+  margin:0!important;padding:0!important;border:3px solid #fff!important;border-radius:50%!important;
+  align-items:center!important;justify-content:center!important;gap:0!important;
+  background:linear-gradient(145deg,#0879e8,#0646ad)!important;color:#fff!important;
+  box-shadow:0 7px 22px #064da955!important;
+ }
+ body:has(#odooPosLayout) #posMobileCartTrigger .pos-cart-icon{
+  display:block!important;font-size:27px!important;line-height:1!important;
+  filter:grayscale(1) brightness(0) invert(1)!important;
+ }
+ body:has(#odooPosLayout) #posMobileCartTrigger>b{
+  position:absolute!important;top:-5px!important;right:-5px!important;
+  display:grid!important;place-items:center!important;min-width:23px!important;height:23px!important;
+  padding:0 4px!important;border:2px solid #fff!important;border-radius:50%!important;
+  background:#e53232!important;color:#fff!important;font-size:11px!important;
+ }
+ body:has(#odooPosLayout) #posMobileCartTrigger>strong,
+ body:has(#odooPosLayout) #posMobileCartTrigger .pos-mobile-cart-total{display:none!important}
+ body.seamart-cart-open:has(#odooPosLayout) #posMobileCartTrigger,
+ body.sm-payment-open:has(#odooPosLayout) #posMobileCartTrigger{display:none!important}
+ body:has(#odooPosLayout) #mobileCartBackdrop{
+  display:none;position:fixed!important;inset:0!important;z-index:10001!important;
+  background:rgba(10,24,38,.48)!important;
+ }
+ body.seamart-cart-open:has(#odooPosLayout) #mobileCartBackdrop{display:block!important}
+ body:has(#odooPosLayout) #odooOrderPanel.odoo-order-panel{
+  display:none;position:fixed!important;left:10px!important;right:10px!important;
+  top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
+  z-index:10002!important;width:auto!important;max-width:560px!important;
+  max-height:78dvh!important;margin:0 auto!important;overflow-x:hidden!important;
+  overflow-y:auto!important;overscroll-behavior:contain!important;
+  border-radius:16px!important;box-shadow:0 16px 48px #102b4050!important;
+ }
+ body.seamart-cart-open:has(#odooPosLayout) #odooOrderPanel.odoo-order-panel{
+  display:block!important;
+ }
+ body.sm-payment-open:has(#odooPosLayout) #odooOrderPanel,
+ body.sm-payment-open:has(#odooPosLayout) #mobileCartBackdrop{display:none!important}
+ body.sm-payment-open:has(#odooPosLayout){overflow:hidden!important}
+ body:has(#odooPosLayout) #modalroot{position:relative!important;z-index:2147483000!important}
+ body:has(#odooPosLayout) #modalroot .modalback,
+ body:has(#odooPosLayout) .sm-flow-backdrop{
+  position:fixed!important;inset:0!important;z-index:2147483001!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:10px!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+ }
+ body:has(#odooPosLayout) #modalroot .sm-payment-modal,
+ body:has(#odooPosLayout) #modalroot .sm-flow-modal{
+  width:min(520px,calc(100vw - 20px))!important;max-width:calc(100vw - 20px)!important;
+  max-height:calc(100dvh - 20px)!important;min-width:0!important;
+  margin:auto!important;overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+ }
+}
+@media screen and (max-width:370px){
+ body:has(#odooPosLayout) #posproducts .product-qty-control{
+  grid-template-columns:31px minmax(0,1fr) 31px!important;gap:4px!important;
+ }
+ body:has(#odooPosLayout) #posproducts .product-qty-control button{
+  width:31px!important;min-width:31px!important;max-width:31px!important;
+  height:32px!important;min-height:32px!important;
+ }
+}
+</style>
+
+</body></html>';
    w.document.open();w.document.write(printHtml);w.document.close();w.focus();w.print();const b=document.getElementById('smPrintAgainBtn');if(b){b.textContent='Cetak Lagi';b.dataset.copy='1';}return;
   }
   if(choice==='windows'){
