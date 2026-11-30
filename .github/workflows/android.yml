@@ -15,10 +15,12 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
+      - name: Set SeaMart Android version
+        run: echo "SEAMART_VERSION_NAME=1.0.${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
       - name: Build debug APK
         run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ github.ref_name == 'main' && 'KasirKu-Minimarket-APK' || 'SeaMart-POS-Baru-APK' }}
+          name: SeaMart-Android-v1.0.${{ github.run_number }}-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
