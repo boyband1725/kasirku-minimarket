@@ -8336,6 +8336,48 @@ html,body{min-height:100%;overflow-x:hidden}
 }
 </style>
 
+
+<style id="seamart-mobile-catalog-width-repair-v2">
+/* Correct mobile product catalog: the product-list wrapper is a section container,
+   not the two-column product grid. Keep desktop rules untouched. */
+@media screen and (max-width:900px){
+  #odooPosLayout{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;min-width:0!important}
+  #odooPosLayout>.odoo-catalog-panel{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+  #odooPosLayout #posproducts{
+    display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+    box-sizing:border-box!important;overflow:visible!important
+  }
+  #odooPosLayout #posproducts>*{
+    display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+    box-sizing:border-box!important;margin-left:0!important;margin-right:0!important
+  }
+  #odooPosLayout #posproducts .pos-featured-grid,
+  #odooPosLayout #posproducts .pos-products-grid,
+  #odooPosLayout #posproducts .odoo-products-grid,
+  #odooPosLayout #posproducts .productgrid{
+    display:grid!important;width:100%!important;max-width:100%!important;min-width:0!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;
+    box-sizing:border-box!important
+  }
+  #odooPosLayout #posproducts .odoo-product{
+    display:flex!important;flex-direction:column!important;width:100%!important;max-width:100%!important;
+    min-width:0!important;box-sizing:border-box!important;overflow:hidden!important
+  }
+  #odooPosLayout #posproducts .odoo-product-image{width:100%!important;height:86px!important;min-width:0!important}
+  #odooPosLayout #posproducts .odoo-product-name,
+  #odooPosLayout #posproducts .odoo-product-meta,
+  #odooPosLayout #posproducts .odoo-product-price{max-width:100%!important;min-width:0!important;overflow-wrap:anywhere!important}
+  #odooPosLayout #posproducts .product-qty-control{
+    display:grid!important;grid-template-columns:minmax(30px,1fr) minmax(20px,.7fr) minmax(30px,1fr)!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;gap:5px!important;box-sizing:border-box!important
+  }
+  #odooPosLayout #posproducts .product-qty-control button{
+    width:100%!important;min-width:0!important;max-width:100%!important;height:38px!important;min-height:38px!important;
+    padding:0!important;box-sizing:border-box!important
+  }
+  #odooPosLayout #posproducts .product-qty-control .qty-value{min-width:0!important;text-align:center!important}
+}
+</style>
 </body></html>
 
 <style id="seamart-reference-pc-final">
