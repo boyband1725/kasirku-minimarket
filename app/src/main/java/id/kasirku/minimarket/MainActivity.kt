@@ -5,6 +5,7 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.view.WindowManager
 import android.graphics.Color
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -24,6 +25,9 @@ class MainActivity : ComponentActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Let the WebView viewport resize when the Android keyboard opens.
+        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
 
         // Keep the WebView below the Android status bar and above the navigation bar.
         // This prevents the MYstore header/content from being drawn underneath system icons.
@@ -57,7 +61,10 @@ class MainActivity : ComponentActivity() {
         webView.clipToPadding = true
         ViewCompat.setOnApplyWindowInsetsListener(webView) { view, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+            // Keep the WebView content above the keyboard, not just the navigation bar.
+            val bottomInset = maxOf(systemBars.bottom, ime.bottom)
+            view.setPadding(systemBars.left, systemBars.top, systemBars.right, bottomInset)
             insets
         }
         webView.isHorizontalScrollBarEnabled = false
