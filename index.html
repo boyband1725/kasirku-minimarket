@@ -6265,6 +6265,11 @@ showLogin();
  window.addEventListener('resize',placeSeaMartRefresh);
 })();
 restoreSeaMartSession();
+
+// Explicitly expose cashier-shift handlers for Android WebView inline onclick attributes.
+if (typeof toggleCashierShift === 'function') window.toggleCashierShift = toggleCashierShift;
+if (typeof confirmOpenCashierShift === 'function') window.confirmOpenCashierShift = confirmOpenCashierShift;
+if (typeof closeCashierShift === 'function') window.closeCashierShift = closeCashierShift;
 </script>
 <script>
 /* SeaMart universal search clear */
