@@ -8839,6 +8839,34 @@ html,body{min-height:100%;overflow-x:hidden}
 }
 </style>
 
+
+<!-- SeaMart startup modal/login safety guard -->
+<script>
+(function(){
+  function enforceLoginFirst(){
+    var modal=document.getElementById('modalroot');
+    var login=document.getElementById('loginroot');
+    if(!modal||!login)return;
+    if(typeof currentUser==='undefined'||!currentUser){
+      if(modal.childNodes.length)modal.replaceChildren();
+      var app=document.querySelector('.app');
+      if(app)app.style.display='none';
+      if(!login.innerHTML.trim()&&typeof showLogin==='function')showLogin();
+      login.style.setProperty('display','block','important');
+      login.style.setProperty('visibility','visible','important');
+      login.style.setProperty('opacity','1','important');
+      login.style.setProperty('z-index','99999','important');
+    }
+  }
+  enforceLoginFirst();
+  var modal=document.getElementById('modalroot');
+  if(modal&&window.MutationObserver){
+    new MutationObserver(enforceLoginFirst).observe(modal,{childList:true,subtree:true});
+  }
+  window.addEventListener('pageshow',enforceLoginFirst);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)enforceLoginFirst();});
+})();
+</script>
 </body></html>
 
 <style id="seamart-reference-pc-final">
