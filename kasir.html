@@ -6121,23 +6121,7 @@ async function printReceiptNow(id,isCopy=false){
     const logoSrc='data:image/jpeg;base64,'+logoBase64;
     const logoAt=paperHtml.indexOf(logoSrc);
     if(logoAt>=0)paperHtml=paperHtml.slice(0,logoAt)+'data:image/png;base64,'+thermalLogoBase64+paperHtml.slice(logoAt+logoSrc.length);
-    const printHtml='<!doctype html><html><head><meta charset="utf-8"><title>Cetak Struk</title><style>@page{size:58mm auto;margin:2mm}*{box-sizing:border-box}html,body{width:100%;margin:0;padding:0}body{font:13px/1.45 Arial,sans-serif;font-weight:600;letter-spacing:.12px;color:#000;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}.paper{width:100%;max-width:54mm;margin:0 auto;padding:0 1mm;overflow:visible}.sm-receipt-brand{display:block;width:100%;max-width:100%;margin:0 auto 3mm;text-align:center;overflow:visible}.sm-receipt-brand img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;margin:0 auto}.sm-receipt-brand svg{display:block;width:100%;height:auto;max-width:100%}.sm-receipt-paper img{max-width:100%;height:auto;object-fit:contain}.sm-receipt-detail,.sm-receipt-total{display:flex;justify-content:space-between;gap:4px;margin:7px 0}.sm-receipt-item{margin:9px 0}.sm-receipt-name{font-weight:800;overflow-wrap:anywhere;color:#000}.sm-receipt-detail{font-weight:600;color:#000}.sm-receipt-total{font-weight:900;color:#000}.sm-receipt-thanks{text-align:center}hr{border:0;border-top:1px dashed #777}</style></head><body><article class="paper">'+copy+(paper?paperHtml:"")+'</article>
-<style id="seamart-version-indicator-v1">
-#seamartVersionIndicator{position:fixed;left:8px;bottom:7px;z-index:99990;padding:4px 8px;border:1px solid rgba(35,105,150,.18);border-radius:7px;background:rgba(255,255,255,.88);color:#607487;font:600 10px/1.2 system-ui,sans-serif;box-shadow:0 2px 8px rgba(20,50,80,.06);pointer-events:none;backdrop-filter:blur(5px)}
-@media(max-width:700px){#seamartVersionIndicator{left:7px;bottom:5px;font-size:9px;padding:3px 6px;opacity:.86}}
-</style>
-<div id="seamartVersionIndicator" aria-label="Versi aplikasi">SeaMart Web · memuat versi…</div>
-<script id="seamart-version-indicator-v1-script">
-(function(){
- var el=document.getElementById('seamartVersionIndicator');
- if(!el)return;
- fetch('/version.json?ts='+Date.now(),{cache:'no-store'})
-  .then(function(r){if(!r.ok)throw new Error('version metadata unavailable');return r.json();})
-  .then(function(v){var p=new URLSearchParams(window.location.search);var androidVersion=p.get('seamartAppVersion');var isAndroid=p.get('seamartPlatform')==='android'&&androidVersion;el.textContent=(isAndroid?'SeaMart Android · v'+androidVersion:'SeaMart Web · v'+(v.version||'1.0.0'));el.title=(isAndroid?'Versi APK Android':'Versi website')+' · Build '+(v.build||'-')+' · '+(v.updatedAt||'');})
-  .catch(function(){el.textContent='SeaMart Web · versi belum tersedia';});
-})();
-</script>
-</body></html>';
+    const printHtml='<!doctype html><html><head><meta charset="utf-8"><title>Cetak Struk</title><style>@page{size:58mm auto;margin:2mm}*{box-sizing:border-box}html,body{width:100%;margin:0;padding:0}body{font:13px/1.45 Arial,sans-serif;font-weight:600;letter-spacing:.12px;color:#000;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}.paper{width:100%;max-width:54mm;margin:0 auto;padding:0 1mm;overflow:visible}.sm-receipt-brand{display:block;width:100%;max-width:100%;margin:0 auto 3mm;text-align:center;overflow:visible}.sm-receipt-brand img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;margin:0 auto}.sm-receipt-brand svg{display:block;width:100%;height:auto;max-width:100%}.sm-receipt-paper img{max-width:100%;height:auto;object-fit:contain}.sm-receipt-detail,.sm-receipt-total{display:flex;justify-content:space-between;gap:4px;margin:7px 0}.sm-receipt-item{margin:9px 0}.sm-receipt-name{font-weight:800;overflow-wrap:anywhere;color:#000}.sm-receipt-detail{font-weight:600;color:#000}.sm-receipt-total{font-weight:900;color:#000}.sm-receipt-thanks{text-align:center}hr{border:0;border-top:1px dashed #777}</style></head><body><article class="paper">'+copy+(paper?paperHtml:"")+'</article></body></html>';
    w.document.open();w.document.write(printHtml);w.document.close();w.focus();w.print();const b=document.getElementById('smPrintAgainBtn');if(b){b.textContent='Cetak Lagi';b.dataset.copy='1';}return;
   }
   if(choice==='windows'){
