@@ -4333,6 +4333,47 @@ window.addEventListener('error', function(e) {
 }
 
 </style>
+
+<style id="seamart-mobile-product-filter-compact-v2">
+/* Mobile product filter only: compact dropdown; catalog remains in normal flow. */
+@media screen and (max-width:700px){
+  #view #odooPosLayout .odoo-catalog-panel{
+    display:block!important;width:100%!important;min-width:0!important;
+    height:auto!important;min-height:0!important;margin:0!important;
+    padding:8px 10px 12px!important;box-sizing:border-box!important;
+    background:#fff!important;border-radius:12px!important;overflow:visible!important;
+  }
+  #view #odooPosLayout .odoo-catalog-top{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    gap:7px!important;width:100%!important;height:auto!important;min-height:0!important;
+    margin:0 0 8px!important;padding:0!important;box-sizing:border-box!important;
+  }
+  #view #odooPosLayout .seamart-catalog-barcode{
+    display:flex!important;order:0!important;flex:0 0 auto!important;
+    width:100%!important;min-width:0!important;height:46px!important;
+    min-height:46px!important;margin:0!important;box-sizing:border-box!important;
+  }
+  #view #odooPosLayout .seamart-category-filter{
+    display:block!important;position:relative!important;order:1!important;
+    flex:0 0 auto!important;width:100%!important;min-width:0!important;
+    height:auto!important;margin:0!important;z-index:40!important;
+  }
+  #view #odooPosLayout .seamart-category-trigger{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    width:100%!important;height:38px!important;min-height:38px!important;
+    margin:0!important;padding:0 12px!important;box-sizing:border-box!important;
+    border:1px solid #d7e0e9!important;border-radius:9px!important;
+    background:#fff!important;color:#344256!important;font-size:12px!important;
+    font-weight:600!important;line-height:1!important;box-shadow:none!important;
+  }
+  #view #odooPosLayout .seamart-category-menu{
+    position:absolute!important;top:calc(100% + 4px)!important;left:0!important;
+    width:100%!important;max-width:100%!important;max-height:42vh!important;
+    overflow-y:auto!important;z-index:99999!important;background:#fff!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="app">
@@ -6142,75 +6183,7 @@ function printPurchaseInvoice(inv){
  if(!w)return alert('Izinkan pop-up browser untuk mencetak faktur.');
  const rows=(inv.items||[]).map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.name)+'</td><td>'+x.qty+'</td><td>'+formatMoveAmount(x.cost)+'</td><td>'+formatMoveAmount(x.qty*x.cost)+'</td></tr>').join('');
  const html='<!doctype html><html><head><meta charset="utf-8"><title>Faktur Pembelian</title><style>body{font:14px Arial;padding:28px}h1{text-align:center;color:#087443}table{width:100%;border-collapse:collapse;margin-top:24px}th,td{border:1px solid #bbb;padding:9px}.total{text-align:right;font-size:20px;font-weight:bold;margin-top:20px}</style>
-<style id="seamart-mobile-product-filter-compact-v2">
-/* Correct only the phone product filter row. Keep product catalog visible below it. */
-@media screen and (max-width:700px){
-  body.seamart-pos-fullscreen #view #odooPosLayout .odoo-catalog-panel,
-  #view #odooPosLayout .odoo-catalog-panel{
-    display:block!important;order:1!important;width:100%!important;
-    min-width:0!important;min-height:0!important;height:auto!important;
-    margin:0!important;padding:8px 10px 12px!important;box-sizing:border-box!important;
-    background:#fff!important;border-radius:12px!important;overflow:visible!important;
-  }
-  body.seamart-pos-fullscreen #view #odooPosLayout .odoo-catalog-top,
-  #view #odooPosLayout .odoo-catalog-top{
-    display:flex!important;flex-direction:column!important;align-items:stretch!important;
-    gap:7px!important;width:100%!important;height:auto!important;min-height:0!important;
-    margin:0 0 8px!important;padding:0!important;box-sizing:border-box!important;
-  }
-  body.seamart-pos-fullscreen #view #odooPosLayout .seamart-catalog-barcode,
-  #view #odooPosLayout .seamart-catalog-barcode{
-    display:flex!important;order:0!important;flex:0 0 auto!important;
-    width:100%!important;min-width:0!important;max-width:100%!important;
-    height:46px!important;min-height:46px!important;margin:0!important;
-    box-sizing:border-box!important;
-  }
-  body.seamart-pos-fullscreen #view #odooPosLayout .seamart-category-filter,
-  #view #odooPosLayout .seamart-category-filter{
-    display:block!important;position:relative!important;order:1!important;
-    flex:0 0 auto!important;width:100%!important;min-width:0!important;
-    height:auto!important;margin:0!important;z-index:40!important;
-  }
-  body.seamart-pos-fullscreen #view #odooPosLayout .seamart-category-trigger,
-  #view #odooPosLayout .seamart-category-trigger{
-    display:flex!important;align-items:center!important;justify-content:space-between!important;
-    width:100%!important;height:38px!important;min-height:38px!important;
-    margin:0!important;padding:0 12px!important;box-sizing:border-box!important;
-    border:1px solid #d7e0e9!important;border-radius:9px!important;
-    background:#fff!important;color:#344256!important;
-    font-size:12px!important;font-weight:600!important;line-height:1!important;
-    box-shadow:none!important;
-  }
-  body.seamart-pos-fullscreen #view #odooPosLayout .seamart-category-menu,
-  #view #odooPosLayout .seamart-category-menu{
-    position:absolute!important;top:calc(100% + 4px)!important;left:0!important;
-    width:100%!important;max-width:100%!important;max-height:42vh!important;
-    overflow-y:auto!important;z-index:99999!important;background:#fff!important;
-  }
-  body.seamart-pos-fullscreen #view #odooPosLayout .ref-category-select,
-  #view #odooPosLayout .ref-category-select{display:none!important}
-  body.seamart-pos-fullscreen #view #odooPosLayout #pos-category-title,
-  body.seamart-pos-fullscreen #view #odooPosLayout .odoo-count,
-  #view #odooPosLayout #pos-category-title,
-  #view #odooPosLayout .odoo-count{display:none!important}
-  body.seamart-pos-fullscreen #view #odooPosLayout #posproducts,
-  #view #odooPosLayout #posproducts{
-    display:block!important;visibility:visible!important;opacity:1!important;
-    position:relative!important;order:2!important;width:100%!important;
-    min-width:0!important;height:auto!important;min-height:120px!important;
-    margin:0!important;padding:0!important;overflow:visible!important;
-  }
-  body.seamart-pos-fullscreen #view #odooPosLayout #posproducts .pos-featured-grid,
-  body.seamart-pos-fullscreen #view #odooPosLayout #posproducts .pos-products-grid,
-  body.seamart-pos-fullscreen #view #odooPosLayout #posproducts .odoo-products-grid,
-  #view #odooPosLayout #posproducts .pos-featured-grid,
-  #view #odooPosLayout #posproducts .pos-products-grid,
-  #view #odooPosLayout #posproducts .odoo-products-grid{
-    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    gap:9px!important;width:100%!important;
-  }
-}
-</style>
+
 
 </head><body><h1>SEAMART</h1><h2>FAKTUR PEMBELIAN</h2>No. Faktur: '+esc(inv.number)+'<br>Tanggal: '+esc(inv.date)+'<br>Supplier: <b>'+esc(inv.supplier)+'</b><table><thead><tr><th>No</th><th>Barang</th><th>Qty</th><th>Harga Beli</th><th>Subtotal</th></tr></thead><tbody>'+rows+'</tbody></table><div class="total">TOTAL: '+formatMoveAmount(inv.total)+'</div><p>Catatan: '+esc(inv.note||'-')+'</p><br><br>Supplier, ____________________<br><br><br>Penerima, ____________________</body></html>';
   w.document.open();w.document.write(html);w.document.close();
