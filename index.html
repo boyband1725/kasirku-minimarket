@@ -4219,7 +4219,21 @@ async function restoreSeaMartSession(){
  const sb=getSeaMartAuthClient();
  try{
   const {data,error}=await sb.auth.getSession();if(error)throw error;
-  if(data.session?.user){window.seamartStartupUser=data.session.user;await finishSeaMartLogin(data.session.user);}
+  if(data.session?.user){
+   window.seamartStartupUser=data.session.user;
+   await finishSeaMartLogin(data.session.user);
+  }else{
+   // Android WebView may start without a persisted Supabase session.
+   // Never leave the POS shell visible with an empty content area.
+   window.seamartStartupUser=null;
+   window.seamartSupabase=sb;
+   window.seamartStoreId=null;
+   window.seamartUserId=null;
+   currentUser=null;
+   const app=document.querySelector('.app');
+   if(app)app.style.display='none';
+   showLogin();
+  }
  }catch(e){
   console.warn('Pemulihan sesi SeaMart gagal:',e);
   if(window.seamartStartupUser){
