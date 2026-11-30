@@ -27,6 +27,7 @@ private const val POS_URL = "https://seamartstore.id/"
 
 class MainActivity : ComponentActivity() {
     private var webView: WebView? = null
+    private var mainFrameRetryCount: Int = 0
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -78,6 +79,19 @@ class MainActivity : ComponentActivity() {
                                 if (!request.isForMainFrame) return
                                 canGoBack = false
                                 Log.e("SeaMartWebView", "Main frame error: ${error.errorCode} ${error.description}")
+                                // DNS and temporary network failures can be transient on Android WebView.
+                                // Retry the real POS URL before replacing the page with an error screen.
+                                if (this@MainActivity.mainFrameRetryCount < 3) {
+                                    this@MainActivity.mainFrameRetryCount += 1
+                                    val attempt = this@MainActivity.mainFrameRetryCount
+                                    val delayMs = 1500L * attempt
+                                    Log.w("SeaMartWebView", "Retrying POS URL, attempt $attempt in ${delayMs}ms")
+                                    view.postDelayed({
+                                        if (!isFinishing && !isDestroyed) view.loadUrl(POS_URL)
+                                    }, delayMs)
+                                    return
+                                }
+                                this@MainActivity.mainFrameRetryCount = 0
                                 view.loadDataWithBaseURL(
                                     POS_URL,
                                     """<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#f3f7f6;font:16px Arial;color:#183b32"><main style="max-width:360px;margin:24px;padding:28px;background:white;border-radius:18px;text-align:center"><h2>SeaMart POS</h2><p>Halaman gagal dimuat: ${error.description}</p><button onclick="location.href='https://seamartstore.id/'" style="padding:13px 22px;background:#006964;color:white;border:0;border-radius:10px">Coba Lagi</button></main></body></html>""",
