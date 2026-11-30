@@ -5825,7 +5825,7 @@ if(seamartStickyShell&&seamartCatalogToolbar&&window.matchMedia('(max-width:700p
  if(window.ResizeObserver){new ResizeObserver(syncSeamartHeaderSpace).observe(seamartStickyShell)}
  if(window.visualViewport)window.visualViewport.addEventListener('resize',syncSeamartHeaderSpace,{passive:true});
 }window.posCategoriesHidden=localStorage.getItem('seamart_pos_categories_hidden')==='1';document.getElementById('odooPosLayout').classList.toggle('categories-hidden',window.posCategoriesHidden);document.getElementById('odooCategoryPanel').classList.toggle('categories-collapsed',window.posCategoriesHidden);updatePosCategoryToggle();renderPosProducts();renderCart();startPosClock();let search=document.getElementById('possearch');search.oninput=()=>renderPosProducts();let scanner=document.getElementById('posbarcode'),productSearch=document.getElementById('possearch');scanner.oninput=()=>{if(productSearch){productSearch.value=scanner.value;renderPosProducts()}};scanner.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const raw=e.target.value.trim(),norm=normalizePosSearchValue(raw);if(!norm)return;const active=db.products.filter(x=>x.active!==false);let p=active.find(x=>String(x.barcode||'').trim()===raw||String(x.kode||'').trim()===raw);if(!p){const exact=active.filter(x=>normalizePosSearchValue(x.nama)===norm);if(exact.length===1)p=exact[0]}if(p){addCart(p.id);e.target.value='';if(productSearch)productSearch.value='';renderPosProducts();scanner.focus()}else{if(productSearch)productSearch.value=raw;renderPosProducts();const matches=active.filter(x=>normalizePosSearchValue([x.nama,x.kode,x.barcode].join(' ')).includes(norm));if(!matches.length){alert('Produk dengan nama, kode, atau barcode tersebut tidak ditemukan.');e.target.select()}else{const first=document.querySelector('#posproducts .odoo-product');if(first)first.focus()}}}};}let posClockTimer=null;function startPosClock(){if(posClockTimer)clearInterval(posClockTimer);const tick=()=>{const now=new Date(),time=document.getElementById('posClockTime'),date=document.getElementById('posClockDate'),zone='Asia/Jakarta',fmt=(opts)=>new Intl.DateTimeFormat('id-ID',{timeZone:zone,...opts}).format(now),clock=fmt({hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}),day=fmt({weekday:'short',day:'2-digit',month:'short',year:'numeric'}),stamp=day+' • '+clock+' WIB';if(time)time.textContent=clock;if(date)date.textContent=stamp;document.querySelectorAll('.sagara-ticker-clock').forEach(el=>el.textContent=stamp)};tick();posClockTimer=setInterval(tick,1000);}
-function updatePosCategoryToggle(){const b=document.getElementById('togglePosCategories');const panel=document.getElementById('odooCategoryPanel');if(b)b.textContent=panel&&panel.classList.contains('categories-collapsed')?'+':'−';}
+function updatePosCategoryToggle(){const b=document.getElementById('togglePosCategories');const panel=document.getElementById('odooCategoryPanel');const hidden=!!(panel&&panel.classList.contains('categories-collapsed'));if(b){b.textContent=hidden?'Tampilkan':'Sembunyikan';b.setAttribute('aria-expanded',hidden?'false':'true');b.setAttribute('title',hidden?'Tampilkan kategori produk':'Sembunyikan kategori produk');}}
 function togglePosCategories(){const panel=document.getElementById('odooCategoryPanel');if(!panel)return;panel.classList.toggle('categories-collapsed');localStorage.setItem('seamart_pos_categories_hidden',panel.classList.contains('categories-collapsed')?'1':'0');updatePosCategoryToggle();}
 function normalizePosSearchValue(v){const raw=String(v??'').toLocaleLowerCase('id-ID').trim();return raw.replace(/\d+/g,n=>n.replace(/^0+(?=\d)/,''));}
 function renderDesktopQuickProducts(){const el=document.getElementById('desktopQuickProducts');if(!el)return;const list=db.products.filter(p=>p.active!==false).slice(0,8);el.innerHTML=list.map(p=>'<button type="button" class="desktop-quick-item" onclick="addCart('+JSON.stringify(String(p.id))+')"><b>'+esc(p.nama||'Produk')+'</b><span>'+rupiah(p.harga)+'</span></button>').join('');}
@@ -10116,6 +10116,29 @@ html,body{min-height:100%;overflow-x:hidden}
  body #view #odooPosLayout #odooCategoryPanel:not(.categories-collapsed) #poscategories{
   display:flex!important;flex-direction:column!important;max-height:38vh!important;
   overflow-y:auto!important;
+ }
+}
+</style>
+
+<style id="seamart-category-toggle-visible-v15">
+@media screen and (max-width:700px){
+ body #view #odooPosLayout #odooCategoryPanel .odoo-category-heading{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:8px!important;
+ }
+ body #view #odooPosLayout #odooCategoryPanel #togglePosCategories{
+  display:inline-flex!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;z-index:5!important;flex:0 0 auto!important;
+  align-items:center!important;justify-content:center!important;
+  width:auto!important;min-width:86px!important;height:32px!important;min-height:32px!important;
+  margin:0!important;padding:0 10px!important;overflow:visible!important;
+  border:1px solid #cbddeb!important;border-radius:7px!important;
+  background:#f3f8fc!important;color:#17649e!important;
+  font-size:11px!important;font-weight:700!important;line-height:1!important;
+  white-space:nowrap!important;cursor:pointer!important;
+ }
+ body #view #odooPosLayout #odooCategoryPanel.categories-collapsed #togglePosCategories{
+  background:#eaf3fc!important;border-color:#9fc5e8!important;
  }
 }
 </style>
