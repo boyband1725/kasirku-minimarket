@@ -6279,27 +6279,27 @@ async function saveMove(){
    catch(e){syncError=e?.message||String(e);break}
   }
  }
- // Refresh the stock view first, then show the confirmation so it remains the top dialog.
  stock();
  const syncMessage=syncError
-  ? 'Sinkronisasi cloud gagal: '+esc(syncError)
+  ? 'Sinkronisasi cloud gagal: '+String(syncError)
   : window.seamartSupabase&&window.seamartStoreId
    ? 'Stok dikirim ke cloud. Faktur tersimpan lokal.'
    : 'Tersimpan di perangkat ini; akun cloud belum terhubung.';
- document.getElementById('modalroot').innerHTML=`
- <div class="modalback">
-  <div class="modal" style="width:min(620px,100%)">
-   <h2>Faktur Pembelian Tersimpan</h2>
-   <p>Supplier: <b>${esc(inv.supplier)}</b></p>
-   <p>No. Faktur: <b>${esc(inv.number)}</b></p>
-   <div class="totalrow grand"><span>Total Pembelian</span><strong>${formatMoveAmount(inv.total)}</strong></div>
-   <p class="muted">${syncMessage}</p>
-   <div class="actions">
-    <button class="btn-light" onclick="closeModal();stock()">Selesai</button>
-    <button class="btn-primary" onclick="printPurchaseInvoice(window.lastPurchaseInvoice)">Cetak Faktur</button>
-   </div>
-  </div>
- </div>`;
+ // Use static markup and textContent so template placeholders can never appear literally.
+ document.getElementById('modalroot').innerHTML=
+  '<div class="modalback"><div class="modal" style="width:min(620px,100%)">'+
+  '<h2>Faktur Pembelian Tersimpan</h2>'+
+  '<p>Supplier: <b id="purchaseSavedSupplier"></b></p>'+
+  '<p>No. Faktur: <b id="purchaseSavedNumber"></b></p>'+
+  '<div class="totalrow grand"><span>Total Pembelian</span><strong id="purchaseSavedTotal"></strong></div>'+
+  '<p class="muted" id="purchaseSavedSync"></p>'+
+  '<div class="actions"><button class="btn-light" onclick="closeModal();stock()">Selesai</button>'+
+  '<button class="btn-primary" onclick="printPurchaseInvoice(window.lastPurchaseInvoice)">Cetak Faktur</button></div>'+
+  '</div></div>';
+ document.getElementById('purchaseSavedSupplier').textContent=inv.supplier||'-';
+ document.getElementById('purchaseSavedNumber').textContent=inv.number||'-';
+ document.getElementById('purchaseSavedTotal').textContent='Rp'+formatMoveAmount(inv.total);
+ document.getElementById('purchaseSavedSync').textContent=syncMessage;
 }
 function sales(){let total=db.sales.reduce((a,s)=>a+Number(s.total||0),0),map={};db.sales.forEach(s=>(s.items||[]).forEach(i=>{map[i.nama]=(map[i.nama]||0)+Number(i.qty||0)}));document.getElementById('view').innerHTML=`<div class="pagehead"><div><h1>Laporan Penjualan</h1><div class="sub">Rekap transaksi dan penjualan per barang.</div></div><div class="toolbar"><button class="btn-light" onclick="exportSales()">⇩ Ekspor CSV</button><button class="btn-danger" onclick="showClearSalesConfirm()">⌫ Hapus Riwayat</button></div></div><div class="notice">Gunakan tombol Ubah untuk memperbaiki total atau metode pembayaran. Hapus Riwayat akan menghapus semua transaksi dan mengembalikan stok barang yang terjual.</div><div class="cards"><div class="stat"><div class="stat-top">Total Transaksi</div><strong>${db.sales.length}</strong></div><div class="stat"><div class="stat-top">Total Penjualan</div><strong>${rupiah(total)}</strong></div><div class="stat"><div class="stat-top">Tunai</div><strong>${db.sales.filter(s=>s.pay==='Tunai').length}</strong></div><div class="stat"><div class="stat-top">QRIS</div><strong>${db.sales.filter(s=>s.pay==='QRIS').length}</strong></div></div><div class="grid2"><div class="panel"><div class="pagehead" style="margin-bottom:12px"><h3>Riwayat Transaksi</h3><button class="btn-danger" onclick="showClearSalesConfirm()">⌫ Hapus Semua</button></div>${salesTable(db.sales.slice().reverse())}</div><div class="panel"><h3>Penjualan per Barang</h3>${Object.keys(map).length?'<div class="tablewrap"><table><thead><tr><th>Barang</th><th>Terjual</th></tr></thead><tbody>'+Object.entries(map).map(([n,q])=>`<tr><td>${esc(n)}</td><td>${q}</td></tr>`).join('')+'</tbody></table></div>':'<div class="empty">Belum ada penjualan.</div>'}</div></div>`}
 function exportSales(){let rows=[['transaksi','waktu','produk','qty','harga','subtotal','total','pembayaran']];db.sales.forEach(s=>s.items.forEach(i=>rows.push([s.id,s.time,i.nama,i.qty,i.harga,i.subtotal,s.total,s.pay])));download('seamart-laporan-penjualan.csv',rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n'))}
