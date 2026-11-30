@@ -3,6 +3,7 @@ package id.kasirku.minimarket
 import android.annotation.SuppressLint
 import android.net.Uri
 import android.os.Bundle
+import android.view.WindowManager
 import android.webkit.CookieManager
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
@@ -38,6 +39,9 @@ class MainActivity : ComponentActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Resize the Android WebView area when the soft keyboard opens.
+        // This keeps login fields and the submit button reachable on phones.
+        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         setContent {
             var webView by remember { mutableStateOf<WebView?>(null) }
             var isLoading by remember { mutableStateOf(true) }
