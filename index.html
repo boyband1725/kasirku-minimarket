@@ -4027,6 +4027,8 @@ async function refreshSeaMartNow(){
  }catch(e){console.error('Refresh SeaMart gagal pada tahap '+refreshPhase+':',e);if(status)status.textContent='Gagal: '+refreshPhase;const message=e?.message||String(e);if(refreshPhase==='mengambil master barang'&&/Supabase|fetch|network/i.test(message)){alert('Refresh belum berhasil mengambil master barang dari cloud.\\n\\nPeriksa koneksi internet dan akses Supabase, kemudian tekan Refresh lagi. Data lokal, foto, dan transaksi tidak dihapus.');}else{const detail=(e&&e.stack)?String(e.stack).split('\\n').slice(0,5).join('\\n'):message;alert('Refresh gagal pada tahap: '+refreshPhase+'\\n'+message+'\\n\\nDetail: '+detail);}}
  finally{window.seamartRefreshBusy=false;if(button){button.disabled=false;button.textContent='↻ Refresh';}}
 }
+// Explicit global exports are required by inline onclick handlers in Android WebView.
+window.refreshSeaMartNow = refreshSeaMartNow;
 async function refreshSeaMartCloudStock(){
  const sb=window.seamartSupabase,store=window.seamartStoreId;
  if(!sb||!store)return 0;
