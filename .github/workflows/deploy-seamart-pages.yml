@@ -9,6 +9,7 @@ on:
       - 'kasir.html'
       - 'toko.html'
       - 'shop.html'
+      - 'CNAME'
       - 'assets/**'
       - 'supabase/**'
       - '.github/workflows/deploy-seamart-pages.yml'
