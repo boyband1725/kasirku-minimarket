@@ -16,7 +16,10 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
       - name: Set SeaMart Android version
-        run: echo "SEAMART_VERSION_NAME=1.0.${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
+        run: |
+          PATCH=$((GITHUB_RUN_NUMBER - 1200))
+          if [ "$PATCH" -lt 1 ]; then PATCH=1; fi
+          echo "SEAMART_VERSION_NAME=1.0.$PATCH" >> "$GITHUB_ENV"
       - name: Build debug APK
         run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
