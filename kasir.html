@@ -9589,3 +9589,58 @@ html,body{min-height:100%;overflow-x:hidden}
  }
 }
 </style>
+
+<style id="seamart-mobile-menu-search-reorder-v7">
+@media screen and (max-width:700px){
+ body.seamart-pos-fullscreen #view>.seamart-mobile-sticky-shell{
+  position:fixed!important;top:0!important;left:0!important;right:0!important;
+  width:100%!important;z-index:9999!important;
+  display:flex!important;flex-direction:column!important;
+  box-sizing:border-box!important;background:#f3f7fc!important;
+  padding:8px 0 10px!important;margin:0!important;
+  box-shadow:0 4px 12px rgba(20,50,75,.08)!important;
+ }
+ body.seamart-pos-fullscreen #view>.seamart-mobile-sticky-shell .ref-pos-nav{
+  width:100%!important;min-height:64px!important;height:auto!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:8px!important;padding:8px 14px!important;box-sizing:border-box!important;
+  background:#fff!important;color:#18334d!important;
+ }
+ body.seamart-pos-fullscreen #view>.seamart-mobile-sticky-shell .ref-pos-links{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  gap:8px!important;width:100%!important;overflow-x:auto!important;
+ }
+ body.seamart-pos-fullscreen #view>.seamart-mobile-sticky-shell .ref-pos-links button:nth-child(2),
+ body.seamart-pos-fullscreen #view>.seamart-mobile-sticky-shell .ref-pos-links button:nth-child(4),
+ body.seamart-pos-fullscreen #view>.seamart-mobile-sticky-shell .ref-pos-links button:nth-child(5){
+  display:none!important;
+ }
+ body.seamart-pos-fullscreen #view>.seamart-mobile-sticky-shell .ref-pos-links button{
+  flex:0 0 auto!important;min-width:112px!important;
+ }
+ body.seamart-pos-fullscreen #view>.seamart-mobile-sticky-shell .odoo-catalog-top{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:8px!important;width:100%!important;box-sizing:border-box!important;
+  margin:8px 0 0!important;padding:0 14px!important;background:#f3f7fc!important;
+ }
+ body.seamart-pos-fullscreen #view>.seamart-mobile-sticky-shell .odoo-catalog-top #pos-category-title,
+ body.seamart-pos-fullscreen #view>.seamart-mobile-sticky-shell .odoo-catalog-top .odoo-count,
+ body.seamart-pos-fullscreen #view>.seamart-mobile-sticky-shell .odoo-catalog-top #posCategorySelect{
+  display:none!important;
+ }
+ body.seamart-pos-fullscreen #view>.seamart-mobile-sticky-shell .odoo-catalog-top .seamart-catalog-barcode{
+  display:flex!important;order:1!important;width:100%!important;min-height:48px!important;
+  box-sizing:border-box!important;margin:0!important;
+ }
+ body.seamart-pos-fullscreen #view>.seamart-mobile-sticky-shell .odoo-catalog-top .seamart-category-filter{
+  display:flex!important;order:2!important;width:100%!important;min-width:0!important;
+  box-sizing:border-box!important;margin:0!important;
+ }
+ body.seamart-pos-fullscreen #view>.seamart-mobile-sticky-shell .odoo-catalog-top .seamart-category-trigger{
+  width:100%!important;min-height:44px!important;
+ }
+ body.seamart-pos-fullscreen #view{
+  padding-top:300px!important;
+ }
+}
+</style>
