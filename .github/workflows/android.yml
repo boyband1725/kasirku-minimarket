@@ -18,7 +18,7 @@ jobs:
       - name: Set SeaMart Android version
         id: version
         run: |
-          PATCH=$((GITHUB_RUN_NUMBER - 1200))
+          PATCH=$((GITHUB_RUN_NUMBER - 1203))
           if [ "$PATCH" -lt 1 ]; then PATCH=1; fi
           VERSION="1.0.$PATCH"
           echo "SEAMART_VERSION_NAME=$VERSION" >> "$GITHUB_ENV"
