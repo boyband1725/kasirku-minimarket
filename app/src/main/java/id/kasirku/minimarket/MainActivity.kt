@@ -12,6 +12,7 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Toast
 import android.graphics.Color
+import android.view.View
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.activity.ComponentActivity
@@ -46,6 +47,8 @@ class MainActivity : ComponentActivity() {
                 factory = { context ->
                     WebView(context).apply {
                         webView = this
+                        setBackgroundColor(Color.rgb(245, 247, 249))
+                        setLayerType(View.LAYER_TYPE_HARDWARE, null)
                         settings.javaScriptEnabled = true
                         settings.domStorageEnabled = true
                         settings.databaseEnabled = true
@@ -56,6 +59,11 @@ class MainActivity : ComponentActivity() {
                         settings.loadWithOverviewMode = true
                         settings.builtInZoomControls = false
                         settings.displayZoomControls = false
+                        settings.allowFileAccess = false
+                        settings.allowContentAccess = true
+                        settings.cacheMode = android.webkit.WebSettings.LOAD_DEFAULT
+                        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) settings.safeBrowsingEnabled = true
+                        settings.userAgentString = settings.userAgentString.replace(\"; wv\", \"\").replace(\"Version/4.0 \", \"\")
                         android.webkit.CookieManager.getInstance().setAcceptCookie(true)
                         android.webkit.CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                         addJavascriptInterface(WebPrintBridge(this@MainActivity, this), "SeaMartAndroid")
@@ -85,42 +93,33 @@ class MainActivity : ComponentActivity() {
                             override fun onPageFinished(view: WebView, url: String) {
                                 canGoBack = view.canGoBack()
                                 Log.i("SeaMartWebView", "Page finished: $url")
+                                android.webkit.CookieManager.getInstance().flush()
                                 view.evaluateJavascript(
                                     """(function(){
-                                      if(window.__smAndroidRecoveryInstalled)return;
-                                      window.__smAndroidRecoveryInstalled=true;
+                                      if(window.__smAndroidDiagnosticsV3)return;
+                                      window.__smAndroidDiagnosticsV3=true;
                                       window.print=function(){if(window.SeaMartAndroid)window.SeaMartAndroid.printPage();};
-                                      var lastError='Belum ada error JavaScript yang tertangkap';
-                                      window.addEventListener('error',function(e){lastError=(e.message||'JavaScript error')+' @ '+(e.filename||'')+':'+(e.lineno||0);});
-                                      window.addEventListener('unhandledrejection',function(e){lastError='Promise: '+String(e.reason&&e.reason.message||e.reason||'unknown');});
-                                      function state(){
-                                        var v=document.getElementById('view'),l=document.getElementById('loginroot'),a=document.querySelector('.app');
-                                        return {url:location.href,ready:document.readyState,viewExists:!!v,viewText:v?(v.innerText||'').trim().slice(0,300):'',viewHtmlLength:v?(v.innerHTML||'').length:-1,loginText:l?(l.innerText||'').trim().slice(0,300):'',loginHtmlLength:l?(l.innerHTML||'').length:-1,appDisplay:a?getComputedStyle(a).display:'missing',showLogin:typeof window.showLogin,page:typeof window.page,error:lastError};
+                                      var lastError='none';
+                                      window.addEventListener('error',function(e){lastError=(e.message||'JS error')+' '+(e.filename||'')+':'+(e.lineno||0);});
+                                      window.addEventListener('unhandledrejection',function(e){lastError='Promise rejection: '+String(e.reason&&e.reason.message||e.reason||'unknown');});
+                                      function snapshot(){
+                                        var v=document.getElementById('view'),l=document.getElementById('loginroot'),a=document.querySelector('.app'),b=document.body;
+                                        return {url:location.href,ready:document.readyState,ua:navigator.userAgent,bodyText:(b&&b.innerText||'').trim().slice(0,350),viewExists:!!v,viewText:(v&&v.innerText||'').trim().slice(0,350),viewHtmlLength:v?(v.innerHTML||'').length:-1,viewDisplay:v?getComputedStyle(v).display:'missing',viewVisibility:v?getComputedStyle(v).visibility:'missing',loginExists:!!l,loginText:(l&&l.innerText||'').trim().slice(0,200),appDisplay:a?getComputedStyle(a).display:'missing',pageFunction:typeof window.page,loginFunction:typeof window.showLogin,error:lastError};
                                       }
-                                      function showDiagnostic(info){
+                                      function showReport(s){
                                         var p=document.getElementById('sm-android-diagnostic-panel');
                                         if(!p){p=document.createElement('section');p.id='sm-android-diagnostic-panel';document.body.appendChild(p);}
-                                        p.style.cssText='position:fixed;z-index:2147483647;inset:78px 10px 10px;overflow:auto;background:#fff;color:#173b46;border:2px solid #0b9b82;border-radius:16px;padding:16px;font:13px/1.5 Arial,sans-serif;box-shadow:0 8px 30px #003c3c35';
-                                        p.innerHTML='<h2>SeaMart POS belum tampil</h2><p>Pemulihan otomatis tidak menemukan halaman login atau konten dashboard.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f8f6;padding:10px;border-radius:8px"></pre><button id="sm-retry" style="width:100%;padding:13px;background:#087b70;color:white;border:0;border-radius:9px">Muat Ulang SeaMart</button>';
-                                        p.querySelector('pre').textContent=JSON.stringify(info,null,2);
+                                        p.style.cssText='position:fixed!important;z-index:2147483647!important;inset:12px!important;display:block!important;visibility:visible!important;opacity:1!important;overflow:auto!important;background:#fff!important;color:#173b46!important;border:3px solid #0b9b82!important;border-radius:16px!important;padding:16px!important;font:13px/1.5 Arial,sans-serif!important;box-shadow:0 8px 30px #003c3c55!important';
+                                        p.innerHTML='<h2>SeaMart POS — Diagnostik Android</h2><p>WebView membuka situs, tetapi konten POS tidak terdeteksi. Kirim screenshot panel ini.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f8f6;padding:10px;border-radius:8px"></pre><button id="sm-retry" style="width:100%;padding:13px;background:#087b70;color:white;border:0;border-radius:9px">Muat Ulang</button>';
+                                        p.querySelector('pre').textContent=JSON.stringify(s,null,2);
                                         p.querySelector('#sm-retry').onclick=function(){location.reload();};
                                       }
                                       setTimeout(function(){
-                                        var s=state(),login=document.getElementById('loginroot'),v=document.getElementById('view');
-                                        var loginVisible=!!(login&&(login.innerText||'').trim());
-                                        var contentVisible=!!(v&&(v.innerText||'').trim());
-                                        if(loginVisible||contentVisible)return;
-                                        // Recovery: if the app shell rendered but initialization did not show a login form,
-                                        // force the existing SeaMart login UI instead of leaving a blank workspace.
-                                        if(typeof window.showLogin==='function'){
-                                          try{window.showLogin();}catch(e){lastError='showLogin failed: '+(e.message||e);}
-                                        }
-                                        setTimeout(function(){
-                                          var l=document.getElementById('loginroot'),loginNow=!!(l&&(l.innerText||'').trim());
-                                          var v2=document.getElementById('view'),contentNow=!!(v2&&(v2.innerText||'').trim());
-                                          if(!loginNow&&!contentNow)showDiagnostic(state());
-                                        },1200);
-                                      },3500);
+                                        var s=snapshot(),v=document.getElementById('view'),l=document.getElementById('loginroot');
+                                        var viewText=(v&&v.innerText||'').trim(),loginText=(l&&l.innerText||'').trim();
+                                        if(viewText.length>0||loginText.length>0)return;
+                                        showReport(s);
+                                      },6000);
                                     })();""",
                                     null
                                 )
