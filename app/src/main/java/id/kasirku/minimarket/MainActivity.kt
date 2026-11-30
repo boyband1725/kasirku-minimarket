@@ -48,6 +48,8 @@ class MainActivity : ComponentActivity() {
             loadsImagesAutomatically = true
             loadWithOverviewMode = true
             useWideViewPort = true
+            // Always fetch the latest cashier page so web fixes also appear in the Android app.
+            cacheMode = android.webkit.WebSettings.LOAD_NO_CACHE
             builtInZoomControls = false
             displayZoomControls = false
         }
