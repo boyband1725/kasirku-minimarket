@@ -127,11 +127,13 @@ class MainActivity : ComponentActivity() {
                             }
 
                             webView = this
-                            if (savedInstanceState == null) {
-                                loadUrl(ADMIN_URL)
-                            } else {
-                                loadUrl(ADMIN_URL)
-                            }
+                            val appVersion = packageManager.getPackageInfo(packageName, 0).versionName ?: "1.0.0"
+                            val launchUrl = Uri.parse(ADMIN_URL).buildUpon()
+                                .appendQueryParameter("seamartPlatform", "android")
+                                .appendQueryParameter("seamartAppVersion", appVersion)
+                                .build()
+                                .toString()
+                            loadUrl(launchUrl)
                         }
                     },
                     update = { webView = it }
