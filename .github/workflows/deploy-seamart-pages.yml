@@ -34,6 +34,29 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Diagnose inline JavaScript syntax (non-blocking)
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import re, pathlib, subprocess, tempfile, sys
+          html = pathlib.Path('kasir.html').read_text(encoding='utf-8')
+          scripts = re.findall(r'<script\\b([^>]*)>([\\s\\S]*?)</script\\s*>', html, re.I)
+          failed = False
+          for i, (attrs, code) in enumerate(scripts, 1):
+              if re.search(r'\\bsrc\\s*=', attrs, re.I) or not code.strip():
+                  continue
+              path = pathlib.Path(tempfile.gettempdir()) / f'seamart-inline-{i}.js'
+              path.write_text(code, encoding='utf-8')
+              result = subprocess.run(['node', '--check', str(path)], text=True, capture_output=True)
+              if result.returncode:
+                  failed = True
+                  print(f'INLINE SCRIPT {i} attrs={attrs!r}')
+                  print(result.stdout)
+                  print(result.stderr)
+          if not failed:
+              print('All inline JavaScript blocks in kasir.html pass node --check.')
+          sys.exit(1 if failed else 0)
+          PY
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload website
