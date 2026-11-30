@@ -10463,3 +10463,55 @@ html,body{overscroll-behavior-y:none!important;-webkit-overflow-scrolling:touch}
  body .sidebar{overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important}
 }
 </style>
+
+<style id="seamart-master-edit-mobile-v20">
+/* Repair the Master Barang edit dialog on narrow Android screens.
+   Keep all overrides scoped to this dialog; desktop layout is untouched. */
+@media screen and (max-width:760px){
+ #modalroot .odoo-product-back{
+  display:flex!important;align-items:stretch!important;justify-content:center!important;
+  padding:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+ }
+ #modalroot .odoo-product-modal{
+  display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+  height:auto!important;min-height:100dvh!important;max-height:none!important;
+  margin:0!important;padding:0!important;overflow-x:hidden!important;overflow-y:visible!important;
+ }
+ #modalroot .odoo-product-modal,
+ #modalroot .odoo-product-modal *{box-sizing:border-box!important}
+ #modalroot .odoo-product-top{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;gap:12px!important;width:100%!important;min-width:0!important;
+  padding:16px!important;
+ }
+ #modalroot .odoo-product-top>div:first-child{
+  display:block!important;flex:0 0 auto!important;width:100%!important;max-width:100%!important;min-width:0!important;
+ }
+ #modalroot .odoo-product-top h2,
+ #modalroot .odoo-product-sub,
+ #modalroot .odoo-breadcrumb{
+  display:block!important;width:100%!important;max-width:100%!important;
+  white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;
+ }
+ #modalroot .odoo-product-actions{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:flex-end!important;flex-wrap:nowrap!important;gap:8px!important;
+  width:100%!important;min-width:0!important;
+ }
+ #modalroot .odoo-product-actions button{width:auto!important;min-width:92px!important;flex:0 0 auto!important}
+ #modalroot .odoo-product-kpis,
+ #modalroot .odoo-product-section,
+ #modalroot .odoo-product-tabs,
+ #modalroot .odoo-product-tab,
+ #modalroot .odoo-product-footer{
+  display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+ }
+ #modalroot .odoo-product-kpis{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #modalroot .odoo-product-section{padding:14px 16px!important}
+ #modalroot .odoo-form-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;min-width:0!important}
+ #modalroot .odoo-form-grid>label{display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;white-space:normal!important;overflow-wrap:normal!important}
+ #modalroot .odoo-form-grid .field{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important}
+ #modalroot .odoo-product-footer{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;padding:12px 16px!important}
+ #modalroot .odoo-product-footer>div{display:flex!important;flex-direction:row!important;justify-content:flex-end!important;flex-wrap:wrap!important;gap:8px!important}
+}
+</style>
