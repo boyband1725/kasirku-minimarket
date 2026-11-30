@@ -7,9 +7,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.view.WindowManager
 import android.graphics.Color
-import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebView
@@ -29,9 +27,9 @@ class MainActivity : ComponentActivity() {
         // Let the WebView viewport resize when the Android keyboard opens.
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
 
-        // Keep the WebView below the Android status bar and above the navigation bar.
-        // This prevents the MYstore header/content from being drawn underneath system icons.
-        WindowCompat.setDecorFitsSystemWindows(window, false)
+        // Let Android resize the WebView viewport when the soft keyboard appears.
+        // Edge-to-edge mode can prevent adjustResize from shrinking the WebView on some devices.
+        WindowCompat.setDecorFitsSystemWindows(window, true)
         window.statusBarColor = Color.rgb(13, 91, 155)
         window.navigationBarColor = Color.rgb(245, 248, 251)
         WindowCompat.getInsetsController(window, window.decorView).apply {
@@ -59,16 +57,33 @@ class MainActivity : ComponentActivity() {
         }
         webView.isVerticalScrollBarEnabled = true
         webView.clipToPadding = true
-        ViewCompat.setOnApplyWindowInsetsListener(webView) { view, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
-            // Keep the WebView content above the keyboard, not just the navigation bar.
-            val bottomInset = maxOf(systemBars.bottom, ime.bottom)
-            view.setPadding(systemBars.left, systemBars.top, systemBars.right, bottomInset)
-            insets
-        }
+        webView.isFocusable = true
+        webView.isFocusableInTouchMode = true
         webView.isHorizontalScrollBarEnabled = false
-        webView.webViewClient = WebViewClient()
+        webView.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView, url: String) {
+                super.onPageFinished(view, url)
+                // Scroll the active login field above the Android keyboard.
+                val keyboardFix = """
+                    (function() {
+                      if (window.__seaMartKeyboardFix) return;
+                      window.__seaMartKeyboardFix = true;
+                      function reveal(el) {
+                        if (!el || !/INPUT|TEXTAREA|SELECT/.test(el.tagName)) return;
+                        setTimeout(function() {
+                          try { el.scrollIntoView({behavior:'smooth', block:'center', inline:'nearest'}); }
+                          catch (_) { el.scrollIntoView(true); }
+                        }, 180);
+                      }
+                      document.addEventListener('focusin', function(e) { reveal(e.target); }, true);
+                      if (window.visualViewport) {
+                        window.visualViewport.addEventListener('resize', function() { reveal(document.activeElement); });
+                      }
+                    })();
+                """.trimIndent()
+                view.evaluateJavascript(keyboardFix, null)
+            }
+        }
         webView.webChromeClient = object : WebChromeClient() {
             override fun onShowFileChooser(
                 view: WebView,
