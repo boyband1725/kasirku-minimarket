@@ -63,7 +63,7 @@ class MainActivity : ComponentActivity() {
                         settings.allowContentAccess = true
                         settings.cacheMode = android.webkit.WebSettings.LOAD_DEFAULT
                         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) settings.safeBrowsingEnabled = true
-                        settings.userAgentString = settings.userAgentString.replace(\"; wv\", \"\").replace(\"Version/4.0 \", \"\")
+                        settings.userAgentString = settings.userAgentString.replace("; wv", "").replace("Version/4.0 ", "")
                         android.webkit.CookieManager.getInstance().setAcceptCookie(true)
                         android.webkit.CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                         addJavascriptInterface(WebPrintBridge(this@MainActivity, this), "SeaMartAndroid")
