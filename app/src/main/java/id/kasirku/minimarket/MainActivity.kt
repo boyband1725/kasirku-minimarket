@@ -8,6 +8,8 @@ import android.os.Bundle
 import android.view.WindowManager
 import android.graphics.Color
 import androidx.core.view.WindowCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebView
@@ -27,9 +29,9 @@ class MainActivity : ComponentActivity() {
         // Let the WebView viewport resize when the Android keyboard opens.
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
 
-        // Let Android resize the WebView viewport when the soft keyboard appears.
-        // Edge-to-edge mode can prevent adjustResize from shrinking the WebView on some devices.
-        WindowCompat.setDecorFitsSystemWindows(window, true)
+        // Draw edge-to-edge, then apply system-bar/keyboard insets directly to the WebView.
+        // This prevents the page header and bottom catalog from sitting underneath Android bars.
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         window.statusBarColor = Color.rgb(13, 91, 155)
         window.navigationBarColor = Color.rgb(245, 248, 251)
         WindowCompat.getInsetsController(window, window.decorView).apply {
@@ -275,6 +277,23 @@ class MainActivity : ComponentActivity() {
         }
 
         setContentView(webView)
+
+        // Keep the WebView content inside the real usable screen area on Android.
+        // Include display cutouts and the keyboard so the top header/bottom content remain visible.
+        ViewCompat.setOnApplyWindowInsetsListener(webView) { view, insets ->
+            val safeArea = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            val keyboard = insets.getInsets(WindowInsetsCompat.Type.ime())
+            view.setPadding(
+                safeArea.left,
+                safeArea.top,
+                safeArea.right,
+                maxOf(safeArea.bottom, keyboard.bottom)
+            )
+            insets
+        }
+        ViewCompat.requestApplyInsets(webView)
 
         // Buka halaman kasir SeaMart POS, bukan halaman toko online.
         webView.loadUrl("https://seamartstore.id/kasir")
