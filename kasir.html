@@ -10434,3 +10434,32 @@ html,body{overscroll-behavior-y:none!important;-webkit-overflow-scrolling:touch}
  body.seamart-pos-fullscreen .content{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))!important}
 }
 </style>
+
+<style id="seamart-android-scroll-recovery-v19">
+/* Restore native page scrolling on Android phones without changing desktop layout. */
+@media screen and (max-width:900px){
+ html{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important}
+ body,body.seamart-pos-fullscreen{
+  display:block!important;width:100%!important;height:auto!important;
+  min-height:100dvh!important;max-height:none!important;
+  margin:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+  position:relative!important;touch-action:pan-y!important;
+  -webkit-overflow-scrolling:touch!important;overscroll-behavior-y:auto!important;
+ }
+ body .app,body.seamart-pos-fullscreen .app{
+  display:flex!important;flex-direction:column!important;
+  width:100%!important;height:auto!important;min-height:100dvh!important;
+  max-height:none!important;overflow:visible!important;position:relative!important;
+ }
+ body .main,body .content,body #view,
+ body.seamart-pos-fullscreen .main,body.seamart-pos-fullscreen .content,
+ body.seamart-pos-fullscreen #view{
+  display:block!important;width:100%!important;height:auto!important;
+  min-height:0!important;max-height:none!important;
+  overflow:visible!important;position:relative!important;
+  touch-action:pan-y!important;
+ }
+ body .content{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))!important}
+ body .sidebar{overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important}
+}
+</style>
