@@ -4268,6 +4268,41 @@ window.addEventListener('error', function(e) {
 }
 
 </style>
+<style>
+
+/* DESKTOP POS FINAL: Odoo purple header, four products across, remove keypad/cart toggles.
+   Scoped to desktop only; phone and tablet rules are intentionally unchanged. */
+@media screen and (min-width:1101px){
+ #view>.ref-pos-nav,
+ body.seamart-pos-fullscreen #view .ref-pos-nav{
+   background:#714b67!important;color:#fff!important;border:0!important;
+   border-bottom:1px solid #62405a!important;box-shadow:0 2px 8px #38224c20!important;
+ }
+ #view .ref-pos-nav .ref-pos-brand,
+ #view .ref-pos-nav .ref-pos-brand b{color:#fff!important}
+ #view .ref-pos-nav .ref-pos-logo{background:#ffffff20!important;color:#fff!important}
+ #view .ref-pos-nav .ref-pos-links button{color:#f7edf4!important;background:transparent!important}
+ #view .ref-pos-nav .ref-pos-links button.active,
+ #view .ref-pos-nav .ref-pos-links button:hover{background:#ffffff24!important;color:#fff!important}
+ #view .ref-pos-nav .ref-pos-user{color:#fff!important}
+ #odooPosLayout #cartKeyboardToggle,
+ #odooPosLayout .cart-keyboard-toggle,
+ #odooPosLayout #cartScreenKeyboard,
+ #view .mobile-cart-trigger,
+ #odooPosLayout .mobile-cart-close{display:none!important}
+ #odooPosLayout .cart-head-actions{gap:8px!important}
+ #posproducts .pos-featured-grid,
+ #posproducts .pos-products-grid,
+ #posproducts>.pos-products-grid,
+ #posproducts>.pos-featured-grid{
+   display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+   grid-auto-flow:row!important;gap:10px!important;width:100%!important;
+   min-width:0!important;align-content:start!important;
+ }
+ #posproducts .odoo-product{min-width:0!important;width:100%!important}
+}
+
+</style>
 </head>
 <body>
 <div class="app">
