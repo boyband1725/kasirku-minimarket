@@ -7,6 +7,7 @@ on:
     paths:
       - 'index.html'
       - 'kasir.html'
+      - 'kasir.html'
       - 'toko.html'
       - 'shop.html'
       - 'assets/**'
