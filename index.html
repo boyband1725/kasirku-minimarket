@@ -4216,8 +4216,11 @@ async function doLogin(){
  }
 }
 async function restoreSeaMartSession(){
- const sb=getSeaMartAuthClient();
+ let sb=null;
  try{
+  // Keep client initialization inside try: Android WebView may fail to load the
+  // Supabase CDN script. In that case the login screen must still be rendered.
+  sb=getSeaMartAuthClient();
   const {data,error}=await sb.auth.getSession();if(error)throw error;
   if(data.session?.user){
    window.seamartStartupUser=data.session.user;
