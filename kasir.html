@@ -4725,17 +4725,32 @@ async function doLogin(){
  }
 }
 async function restoreSeaMartSession(){
- const sb=getSeaMartAuthClient();
+ // Require an explicit login whenever the POS page is opened or reloaded.
+ // Clear any stale modal so an old purchase form cannot cover the login screen.
+ const modalRoot=document.getElementById('modalroot');
+ if(modalRoot)modalRoot.replaceChildren();
+ currentUser=null;
+ window.seamartSupabase=null;
+ window.seamartStoreId=null;
+ window.seamartUserId=null;
+ window.seamartCashFlowSyncReady=false;
+ const app=document.querySelector('.app');
+ if(app)app.style.display='none';
+ const shiftButton=document.getElementById('shiftAction');
+ if(shiftButton)shiftButton.style.display='none';
+ const sessionLabel=document.getElementById('sessionUser');
+ if(sessionLabel)sessionLabel.textContent='Belum login';
+ showLogin();
+ // Remove only this browser's persisted Supabase session; do not revoke other devices.
  try{
-  const {data,error}=await sb.auth.getSession();if(error)throw error;
-  if(data.session?.user)await finishSeaMartLogin(data.session.user);
+  const sb=getSeaMartAuthClient();
+  await sb.auth.signOut({scope:'local'});
  }catch(e){
-  console.warn('Pemulihan sesi SeaMart gagal:',e);
-  try{await sb.auth.signOut();}catch(signOutError){console.warn('Pembersihan sesi gagal:',signOutError);}
-  window.seamartSupabase=null;window.seamartStoreId=null;window.seamartUserId=null;currentUser=null;showLogin();
-  const status=document.getElementById('cloudLoginError');if(status)status.textContent=e?.message||'Sesi tidak valid. Silakan login kembali.';
+  console.warn('Pembersihan sesi lokal SeaMart:',e?.message||e);
+  // Login screen remains available even if offline or Supabase cannot be reached.
  }
 }
+
 async function logout(){
  if(currentShift()){alert('Sesi kasir masih terbuka. Selesaikan Tutup Kasir terlebih dahulu, lalu tekan Keluar.');closeCashierShift();return;}
  try{
