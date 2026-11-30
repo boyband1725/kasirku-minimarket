@@ -4790,13 +4790,7 @@ document.addEventListener('keydown',function(e){
   e.preventDefault();exitPosToMenu();return;
  }
  if(e.key==='F1'){e.preventDefault();showKeyboardHelp();return}
- if(e.key==='F12'){
-  e.preventDefault();
-  const pending=cart.reduce((n,x)=>n+Number(x.qty||0),0);
-  const message=pending?'Tutup sesi kasir sekarang?\\n\\nMasih ada '+pending+' barang di keranjang. Keranjang tetap dipertahankan dan tidak diproses sebagai penjualan.':'Yakin ingin menutup sesi kasir dan kembali ke Dashboard?';
-  if(window.confirm(message))page('dashboard');
-  return;
- }
+ if(e.key==='F12'){e.preventDefault();if(!modal)checkout();return;}
  if(modal)return;
  if(e.key==='F2'){e.preventDefault();focusPosSearch();return}
  if(e.key==='F3'){e.preventDefault();focusPosSearch();return}
