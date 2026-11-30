@@ -59,6 +59,21 @@ jobs:
           PY
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Generate SeaMart Web version metadata
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime
+          data = {
+            "app": "SeaMart Web",
+            "version": "1.0." + os.environ["GITHUB_RUN_NUMBER"],
+            "build": int(os.environ["GITHUB_RUN_NUMBER"]),
+            "commit": os.environ["GITHUB_SHA"],
+            "updatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat()
+          }
+          with open("version.json", "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+          print("SeaMart Web version:", data["version"])
+          PY
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
