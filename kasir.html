@@ -4304,6 +4304,35 @@ window.addEventListener('error', function(e) {
 }
 
 </style>
+<style>
+
+/* DESKTOP AUTO-FIT: cashier uses the browser's available viewport; F11 is not required */
+@media screen and (min-width:1101px) and (hover:hover) and (pointer:fine){
+ html,body{width:100%!important;max-width:100%!important;min-height:100%!important;height:100%!important}
+ body:has(#odooPosLayout) .app{
+  display:flex!important;width:100%!important;max-width:100%!important;
+  height:100dvh!important;min-height:0!important;max-height:100dvh!important;overflow:hidden!important
+ }
+ body:has(#odooPosLayout) .main{
+  flex:1 1 auto!important;width:0!important;min-width:0!important;
+  height:100dvh!important;min-height:0!important;max-height:100dvh!important;overflow:hidden!important
+ }
+ body:has(#odooPosLayout) .content:has(#odooPosLayout){
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;
+  height:100dvh!important;min-height:0!important;max-height:100dvh!important;
+  margin:0!important;padding:0!important;overflow:hidden!important
+ }
+ body:has(#odooPosLayout) #view:has(#odooPosLayout){
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;
+  height:100%!important;min-height:0!important;max-height:100%!important;
+  margin:0!important;overflow:hidden!important
+ }
+ body:has(#odooPosLayout) #odooPosLayout.odoo-pos-layout{
+  height:calc(100% - 58px)!important;min-height:0!important;max-height:none!important
+ }
+}
+
+</style>
 </head>
 <body>
 <div class="app">
