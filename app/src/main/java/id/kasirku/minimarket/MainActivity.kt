@@ -30,7 +30,6 @@ class MainActivity : ComponentActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Keep Android status and navigation bars outside the WebView content.
         WindowCompat.setDecorFitsSystemWindows(window, true)
         window.statusBarColor = Color.rgb(0, 105, 100)
         window.navigationBarColor = Color.rgb(205, 242, 242)
@@ -38,6 +37,7 @@ class MainActivity : ComponentActivity() {
             isAppearanceLightStatusBars = false
             isAppearanceLightNavigationBars = true
         }
+
         setContent {
             var canGoBack by remember { mutableStateOf(false) }
             BackHandler(enabled = canGoBack) { webView?.goBack() }
@@ -58,6 +58,7 @@ class MainActivity : ComponentActivity() {
                         settings.displayZoomControls = false
                         CookieManagerCompat.enable(this)
                         addJavascriptInterface(WebPrintBridge(this@MainActivity, this), "SeaMartAndroid")
+
                         webViewClient = object : WebViewClient() {
                             override fun onReceivedError(
                                 view: WebView,
@@ -67,6 +68,7 @@ class MainActivity : ComponentActivity() {
                                 super.onReceivedError(view, request, error)
                                 if (!request.isForMainFrame) return
                                 canGoBack = false
+                                Log.e("SeaMartWebView", "Main frame error: ${error.errorCode} ${error.description}")
                                 view.loadDataWithBaseURL(
                                     POS_URL,
                                     """
@@ -89,18 +91,37 @@ class MainActivity : ComponentActivity() {
                                 )
                             }
 
+                            override fun onPageStarted(view: WebView, url: String, favicon: android.graphics.Bitmap?) {
+                                canGoBack = view.canGoBack()
+                                Log.i("SeaMartWebView", "Loading: $url")
+                            }
+
                             override fun onPageFinished(view: WebView, url: String) {
                                 canGoBack = view.canGoBack()
                                 Log.i("SeaMartWebView", "Page finished: $url")
                                 view.evaluateJavascript(
                                     """(function(){
+                                      if(window.__smAndroidDiagInstalled)return;
+                                      window.__smAndroidDiagInstalled=true;
                                       window.print=function(){if(window.SeaMartAndroid){window.SeaMartAndroid.printPage();}};
-                                      function seaMartDiag(){
-                                        var app=document.querySelector('.app');
+                                      var runtimeErrors=[];
+                                      window.addEventListener('error',function(e){
+                                        var msg=(e.message||'JavaScript error')+' @ '+(e.filename||'')+':'+(e.lineno||0);
+                                        runtimeErrors.push(msg);
+                                        window.__seamartRuntimeError=msg;
+                                      });
+                                      window.addEventListener('unhandledrejection',function(e){
+                                        var msg='Promise: '+String(e.reason&&e.reason.message||e.reason||'unknown');
+                                        runtimeErrors.push(msg);
+                                        window.__seamartRuntimeError=msg;
+                                      });
+                                      function diag(){
                                         var view=document.getElementById('view');
                                         var login=document.getElementById('loginroot');
-                                        var menu=document.querySelector('.mobile-menu-btn');
-                                        var info={
+                                        var app=document.querySelector('.app');
+                                        var content=document.querySelector('.content');
+                                        var mainText=(view?view.innerText:'')||(content?content.innerText:'');
+                                        return {
                                           url:location.href,
                                           ready:document.readyState,
                                           menuFunction:typeof window.toggleAppLauncher,
@@ -108,43 +129,38 @@ class MainActivity : ComponentActivity() {
                                           viewFound:!!view,
                                           viewLength:view?view.innerHTML.length:-1,
                                           loginLength:login?login.innerHTML.length:-1,
-                                          runtimeError:window.__seamartRuntimeError||'tidak tercatat'
+                                          appFound:!!app,
+                                          contentFound:!!content,
+                                          visibleTextLength:(mainText||'').trim().length,
+                                          runtimeError:window.__seamartRuntimeError||'Tidak ada error runtime yang tertangkap'
                                         };
-                                        return info;
                                       }
-                                      window.addEventListener('error',function(e){
-                                        window.__seamartRuntimeError=(e.message||'JavaScript error')+' @ '+(e.filename||'')+':'+(e.lineno||0);
-                                      });
-                                      window.addEventListener('unhandledrejection',function(e){
-                                        window.__seamartRuntimeError='Promise: '+String(e.reason&&e.reason.message||e.reason||'unknown');
-                                      });
-                                      window.setTimeout(function(){
-                                        var info=seaMartDiag();
-                                        var app=document.querySelector('.app');
-                                        var view=document.getElementById('view');
+                                      setTimeout(function(){
+                                        var info=diag();
                                         var login=document.getElementById('loginroot');
-                                        var needsHelp=(typeof window.toggleAppLauncher!=='function'||typeof window.page!=='function'||(!login?.innerHTML.trim()&&(!view||!view.innerHTML.trim())));
-                                        if(!needsHelp)return;
+                                        var loginText=(login?login.innerText:'').trim();
+                                        var hasLogin=!!loginText;
+                                        var hasMainContent=info.visibleTextLength>0;
+                                        var functionsReady=info.menuFunction==='function'&&info.pageFunction==='function';
+                                        if(hasLogin||(hasMainContent&&functionsReady))return;
                                         var panel=document.getElementById('sm-android-diagnostic-panel');
                                         if(!panel){
-                                          panel=document.createElement('div');
+                                          panel=document.createElement('section');
                                           panel.id='sm-android-diagnostic-panel';
-                                          panel.style.cssText='position:fixed;z-index:2147483647;left:10px;right:10px;bottom:12px;max-height:42vh;overflow:auto;background:#fff8e8;color:#382b12;border:2px solid #d49b32;border-radius:12px;padding:12px;font:12px/1.45 monospace;box-shadow:0 4px 24px #0004';
+                                          panel.style.cssText='position:fixed;z-index:2147483647;left:12px;right:12px;top:82px;bottom:12px;overflow:auto;background:#fff;color:#173b46;border:2px solid #0b9b82;border-radius:16px;padding:16px;font:13px/1.5 Arial,sans-serif;box-shadow:0 8px 30px #003c3c35';
                                           document.body.appendChild(panel);
                                         }
-                                        panel.innerHTML='<b>DIAGNOSTIK MYstore POS</b><pre id="sm-android-diagnostic-data" style="white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0"></pre><button id="sm-android-diagnostic-reload" style="padding:9px 14px;border:0;border-radius:8px;background:#087b70;color:white">Muat ulang</button>';
+                                        panel.innerHTML='<h2 style="margin:0 0 8px">SeaMart POS belum selesai dimuat</h2><p style="margin:0 0 10px">Aplikasi berhasil membuka halaman, tetapi konten utama belum tampil. Informasi berikut membantu menemukan penyebabnya.</p><pre id="sm-android-diagnostic-data" style="white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f8f6;padding:10px;border-radius:8px"></pre><button id="sm-android-diagnostic-reload" style="width:100%;padding:13px;border:0;border-radius:9px;background:#087b70;color:white;font-weight:bold">Muat Ulang SeaMart</button>';
                                         var data=document.getElementById('sm-android-diagnostic-data');
-                                        if(data)data.textContent=JSON.stringify(seaMartDiag(),null,2);
+                                        if(data)data.textContent=JSON.stringify(diag(),null,2);
                                         document.getElementById('sm-android-diagnostic-reload').onclick=function(){location.reload()};
-                                      },5000);
+                                      },6500);
                                     })();""",
                                     null
                                 )
                             }
-                            override fun onPageStarted(view: WebView, url: String, favicon: android.graphics.Bitmap?) {
-                                canGoBack = view.canGoBack()
-                            }
                         }
+
                         webChromeClient = object : WebChromeClient() {
                             override fun onConsoleMessage(message: android.webkit.ConsoleMessage): Boolean {
                                 val line = "${message.message()} -- ${message.sourceId()}:${message.lineNumber()}"
