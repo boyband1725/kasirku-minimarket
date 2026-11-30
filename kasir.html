@@ -10142,3 +10142,22 @@ html,body{min-height:100%;overflow-x:hidden}
  }
 }
 </style>
+
+<style id="seamart-remove-mobile-all-products-trigger-v16">
+/* Remove the redundant 'Semua Produk' dropdown directly below search on phones.
+   Product search and the separate category panel remain available. */
+@media screen and (max-width:700px){
+ body #view .odoo-catalog-top .seamart-category-filter,
+ body #view .odoo-catalog-top #posCategorySelect{
+  display:none!important;
+  visibility:hidden!important;
+  width:0!important;
+  height:0!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  overflow:hidden!important;
+ }
+}
+</style>
