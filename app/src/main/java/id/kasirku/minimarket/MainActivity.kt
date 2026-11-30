@@ -88,16 +88,8 @@ class MainActivity : ComponentActivity() {
 
         setContentView(webView)
 
-        // HTML dimuat dari aset APK, bukan mengambil halaman website melalui jaringan.
-        // Base URL HTTPS menjaga localStorage bekerja dengan origin yang stabil.
-        val html = assets.open("index.html").bufferedReader(Charsets.UTF_8).use { it.readText() }
-        webView.loadDataWithBaseURL(
-            "https://seamartstore.id/",
-            html,
-            "text/html",
-            "UTF-8",
-            null
-        )
+        // Buka halaman kasir SeaMart POS, bukan halaman toko online.
+        webView.loadUrl("https://seamartstore.id/kasir")
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
