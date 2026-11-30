@@ -9378,46 +9378,46 @@ html,body{min-height:100%;overflow-x:hidden}
 
 
 <style id="sagara-mart-marquee-style-v1">
+/* Compact vertical announcement: isolated above the POS header */
 .sagara-mart-marquee{
- width:100%;height:42px;min-height:42px;display:flex;align-items:center;
- justify-content:center;overflow:hidden;box-sizing:border-box;position:relative;
- z-index:26;background:transparent;color:#173b69;border:0;box-shadow:none;
- border-radius:0;font:500 10px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;
- letter-spacing:.18px;text-align:center;
+ display:block!important;position:relative!important;z-index:1!important;
+ width:100%!important;height:26px!important;min-height:26px!important;
+ max-height:26px!important;margin:0 0 8px!important;padding:0!important;
+ overflow:hidden!important;box-sizing:border-box!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ border-radius:0!important;color:#244665!important;
+ font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;
+ font-size:10px!important;font-weight:500!important;line-height:26px!important;
+ letter-spacing:.15px!important;text-align:center!important;
 }
 .sagara-mart-marquee-track{
- display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
- width:100%;min-width:0;will-change:transform;
- animation:sagaraMartBottomToTop 7.5s ease-in-out infinite;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:flex-start!important;position:absolute!important;
+ left:0!important;top:0!important;width:100%!important;height:104px!important;
+ min-width:0!important;margin:0!important;padding:0!important;
+ will-change:transform;animation:sagaraMartCompactVertical 8s ease-in-out infinite!important;
 }
 .sagara-mart-marquee-track span{
- display:flex;align-items:center;justify-content:center;flex:0 0 42px;
- width:100%;height:42px;min-height:42px;padding:0 8px;box-sizing:border-box;
- white-space:nowrap;text-align:center;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 26px!important;width:100%!important;height:26px!important;
+ min-height:26px!important;margin:0!important;padding:0 6px!important;
+ box-sizing:border-box!important;white-space:nowrap!important;
+ font-size:10px!important;line-height:1!important;font-weight:500!important;
+ text-align:center!important;
 }
-.sagara-mart-marquee-track span:nth-child(3){color:#267b43}
-.sagara-mart-marquee-track span:nth-child(4){color:#173b69}
-@keyframes sagaraMartBottomToTop{
- 0%,8%{transform:translateY(0)}
- 30%,38%{transform:translateY(-42px)}
- 60%,68%{transform:translateY(-84px)}
- 92%,100%{transform:translateY(-126px)}
-}
-@media(max-width:700px){
- .sagara-mart-marquee{height:34px;min-height:34px;font-size:10px}
- .sagara-mart-marquee-track span{height:34px;min-height:34px;flex-basis:34px}
- @keyframes sagaraMartBottomToTop{
-  0%,8%{transform:translateY(0)}
-  30%,38%{transform:translateY(-34px)}
-  60%,68%{transform:translateY(-68px)}
-  92%,100%{transform:translateY(-102px)}
- }
+.sagara-mart-marquee-track span:nth-child(1),
+.sagara-mart-marquee-track span:nth-child(4){color:#244665!important}
+.sagara-mart-marquee-track span:nth-child(2){color:#244665!important}
+.sagara-mart-marquee-track span:nth-child(3){color:#28784a!important}
+@keyframes sagaraMartCompactVertical{
+ 0%,18%{transform:translateY(0)}
+ 25%,43%{transform:translateY(-26px)}
+ 50%,68%{transform:translateY(-52px)}
+ 75%,100%{transform:translateY(-78px)}
 }
 @media(prefers-reduced-motion:reduce){
- .sagara-mart-marquee{height:auto;min-height:34px;padding:6px 0}
- .sagara-mart-marquee-track{animation:none;transform:none;gap:3px}
- .sagara-mart-marquee-track span{height:auto;min-height:0;flex-basis:auto;white-space:normal}
- .sagara-mart-marquee-track span:nth-child(4){display:none}
+ .sagara-mart-marquee-track{animation:none!important;transform:none!important}
+ .sagara-mart-marquee-track span:nth-child(n+2){display:none!important}
 }
 </style>
 
