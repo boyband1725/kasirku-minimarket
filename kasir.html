@@ -8644,39 +8644,46 @@ html,body{min-height:100%;overflow-x:hidden}
  }
 }
 
-/* Restore the older mobile cashier flow: cart panel first, product catalog below.
-   This is mobile-only; desktop layout above 900px remains untouched. */
+/* Mobile cashier restore: independent of fullscreen body class.
+   Scoped only to the POS workspace and only below 901px; desktop remains unchanged. */
 @media screen and (max-width:900px){
  body.seamart-pos-fullscreen{height:auto!important;min-height:100dvh!important;overflow:auto!important}
- body.seamart-pos-fullscreen #view{height:auto!important;min-height:100dvh!important;overflow:visible!important}
- body.seamart-pos-fullscreen .pos-mobile-cart-trigger,
- body.seamart-pos-fullscreen .mobile-cart-backdrop{display:none!important}
- body.seamart-pos-fullscreen .odoo-pos-layout,
- body.seamart-pos-fullscreen #odooPosLayout{
+ body.seamart-pos-fullscreen .app,
+ body.seamart-pos-fullscreen .main,
+ body.seamart-pos-fullscreen .content{height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important}
+ body.seamart-pos-fullscreen #view{height:auto!important;min-height:100dvh!important;overflow:visible!important;display:block!important}
+ #odooPosLayout.odoo-pos-layout,
+ .odoo-pos-layout#odooPosLayout{
   display:flex!important;flex-direction:column!important;align-items:stretch!important;
-  height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
-  gap:10px!important;padding:10px!important
+  width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;gap:10px!important;padding:0!important
  }
- body.seamart-pos-fullscreen #odooOrderPanel,
- body.seamart-pos-fullscreen .odoo-order-panel{
+ #odooPosLayout .pos-mobile-cart-trigger,
+ #odooPosLayout .mobile-cart-backdrop,
+ .pos-mobile-cart-trigger,
+ .mobile-cart-backdrop{display:none!important}
+ #odooPosLayout #odooOrderPanel,
+ #odooPosLayout .odoo-order-panel{
   display:flex!important;position:static!important;inset:auto!important;transform:none!important;
-  order:0!important;width:100%!important;height:auto!important;max-height:none!important;
-  min-height:0!important;overflow:visible!important;border:1px solid #dce6ef!important;
-  border-radius:12px!important;background:#fff!important;box-shadow:0 2px 8px rgba(25,65,105,.06)!important
+  order:0!important;grid-column:auto!important;grid-row:auto!important;
+  width:100%!important;height:auto!important;max-height:none!important;min-height:0!important;
+  overflow:visible!important;border:1px solid #dce6ef!important;border-radius:12px!important;
+  background:#fff!important;box-shadow:0 2px 8px rgba(25,65,105,.06)!important
  }
- body.seamart-pos-fullscreen .odoo-order-head{display:flex!important;position:static!important}
- body.seamart-pos-fullscreen .odoo-order-body{display:flex!important;flex-direction:column!important;min-height:0!important;overflow:visible!important}
- body.seamart-pos-fullscreen .odoo-order-lines{max-height:210px!important;min-height:60px!important;overflow-y:auto!important}
- body.seamart-pos-fullscreen .odoo-catalog-panel{
-  display:flex!important;position:static!important;order:1!important;width:100%!important;
-  height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
+ #odooPosLayout .odoo-order-head{display:flex!important;position:static!important;padding:11px 13px!important}
+ #odooPosLayout .odoo-order-body{display:flex!important;flex-direction:column!important;min-height:0!important;overflow:visible!important;padding:9px 12px!important}
+ #odooPosLayout .odoo-order-lines{max-height:180px!important;min-height:0!important;overflow-y:auto!important}
+ #odooPosLayout .odoo-catalog-panel{
+  display:block!important;position:static!important;order:1!important;grid-column:auto!important;grid-row:auto!important;
+  width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
   padding:10px!important;border:1px solid #dce6ef!important;border-radius:12px!important;
   background:#fff!important;box-shadow:0 2px 8px rgba(25,65,105,.06)!important
  }
- body.seamart-pos-fullscreen .odoo-catalog-top{display:flex!important;flex-wrap:wrap!important;gap:8px!important;height:auto!important;min-height:0!important;flex:0 0 auto!important}
- body.seamart-pos-fullscreen .odoo-catalog-top .seamart-catalog-barcode{flex:1 1 100%!important;width:100%!important}
- body.seamart-pos-fullscreen #posproducts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;overflow:visible!important}
- body.seamart-pos-fullscreen #posproducts .odoo-product{min-width:0!important;width:100%!important}
- body.seamart-pos-fullscreen .mobile-cart-close{display:none!important}
+ #odooPosLayout .odoo-catalog-top{display:flex!important;flex-wrap:wrap!important;gap:8px!important;height:auto!important;min-height:0!important}
+ #odooPosLayout .odoo-catalog-top .seamart-catalog-barcode{flex:1 1 100%!important;width:100%!important}
+ #odooPosLayout #posproducts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;overflow:visible!important}
+ #odooPosLayout #posproducts .odoo-product{min-width:0!important;width:100%!important}
+ #odooPosLayout .mobile-cart-close{display:none!important}
 }
+
 </style>
