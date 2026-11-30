@@ -65,7 +65,7 @@ jobs:
           import json, os, datetime
           data = {
             "app": "SeaMart Web",
-            "version": "1.0." + os.environ["GITHUB_RUN_NUMBER"],
+            "version": "1.0." + str(max(1, int(os.environ["GITHUB_RUN_NUMBER"]) - 720)),
             "build": int(os.environ["GITHUB_RUN_NUMBER"]),
             "commit": os.environ["GITHUB_SHA"],
             "updatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat()
