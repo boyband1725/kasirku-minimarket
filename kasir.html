@@ -8548,3 +8548,20 @@ html,body{min-height:100%;overflow-x:hidden}
  body.seamart-pos-fullscreen #odooPosLayout .odoo-order-lines{max-height:240px!important}
 }
 </style>
+
+
+<style id="seamart-mobile-checkout-no-overlap-v1">
+@media screen and (max-width:900px){
+ #odooPosLayout .odoo-order-panel{position:static!important;display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+ #odooPosLayout .odoo-order-body{display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;overflow:visible!important;gap:8px!important}
+ #odooPosLayout .odoo-order-body>*{position:static!important;float:none!important;transform:none!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+ #odooPosLayout #cartScreenKeyboard,#odooPosLayout #cartKeyboardToggle,#odooPosLayout .cart-keyboard-toggle,#odooPosLayout .mobile-cart-trigger,#odooPosLayout .mobile-cart-close{display:none!important}
+ #odooPosLayout .odoo-order-lines{flex:0 0 auto!important;width:100%!important;min-height:48px!important;max-height:190px!important;overflow-y:auto!important}
+ #odooPosLayout .ref-quick-cash{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;width:100%!important;margin:7px 0!important}
+ #odooPosLayout .ref-quick-cash button{width:100%!important;min-width:0!important;min-height:40px!important;padding:6px 3px!important;white-space:nowrap!important}
+ #odooPosLayout #checkoutBtn{display:block!important;position:relative!important;inset:auto!important;float:none!important;clear:both!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:54px!important;margin:9px 0 0!important;padding:12px 14px!important;transform:none!important;z-index:1!important;white-space:normal!important;line-height:1.25!important}
+ .sm-payment-modal{width:min(100% - 20px,520px)!important;max-width:520px!important;max-height:calc(100dvh - 20px)!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+ .sm-flow-footer{position:static!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important;gap:8px!important;width:100%!important;margin-top:12px!important}
+ .sm-flow-footer button{width:100%!important;min-width:0!important;min-height:46px!important;white-space:normal!important}
+}
+</style>
