@@ -10563,3 +10563,63 @@ html,body{overscroll-behavior-y:none!important;-webkit-overflow-scrolling:touch}
  #modalroot .odoo-product-footer button{min-height:34px!important;padding:6px 11px!important;font-size:11px!important}
 }
 </style>
+
+<style id="seamart-android-login-keyboard-v22">
+/* Android soft-keyboard accommodation: keep password field and submit controls reachable. */
+@media screen and (max-width:760px){
+ #loginroot .seamart-login-screen{
+  position:fixed!important;inset:0!important;top:0!important;bottom:auto!important;
+  height:var(--seamart-vv-height,100dvh)!important;max-height:var(--seamart-vv-height,100dvh)!important;
+  min-height:0!important;display:flex!important;align-items:flex-start!important;justify-content:center!important;
+  padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px))!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;
+ }
+ #loginroot .login-shell{
+  flex:0 0 auto!important;width:min(520px,100%)!important;height:auto!important;
+  min-height:0!important;max-height:none!important;margin:0 auto!important;
+  overflow:visible!important;grid-template-columns:minmax(0,1fr)!important;
+ }
+ #loginroot .login-visual{min-height:0!important;padding:12px 14px!important}
+ #loginroot .login-visual .login-brand{width:min(210px,72%)!important;margin:0 auto 5px!important}
+ #loginroot .login-visual h2{font-size:13px!important;margin:4px 0 6px!important}
+ #loginroot .login-features{display:none!important}
+ #loginroot .login-form-panel{
+  min-height:0!important;max-height:none!important;overflow:visible!important;
+  padding:14px 18px 18px!important;justify-content:flex-start!important;
+ }
+ #loginroot .login-form-heading{margin:0 0 12px!important}
+ #loginroot .login-form-heading h2{font-size:21px!important}
+ #loginroot .login-form-heading p{font-size:12px!important;margin-top:4px!important}
+ #loginroot .login-form-panel label{font-size:12px!important;margin:0 0 10px!important}
+ #loginroot .login-form-panel input.field{height:46px!important;min-height:46px!important;font-size:16px!important}
+ #loginroot .login-forgot{margin:0 0 10px!important}
+ #loginroot .login-actions{gap:8px!important}
+ #loginroot .login-actions button{min-height:46px!important;font-size:15px!important}
+ #loginroot .login-or{margin:10px 0 5px!important}
+ #loginroot .login-footnote{font-size:10px!important}
+}
+</style>
+<script>
+(function(){
+ function syncLoginViewport(){
+  var vv=window.visualViewport;
+  var h=vv&&vv.height?vv.height:window.innerHeight;
+  document.documentElement.style.setProperty('--seamart-vv-height',Math.max(220,h)+'px');
+ }
+ syncLoginViewport();
+ window.addEventListener('resize',syncLoginViewport,{passive:true});
+ if(window.visualViewport){
+  window.visualViewport.addEventListener('resize',syncLoginViewport,{passive:true});
+  window.visualViewport.addEventListener('scroll',syncLoginViewport,{passive:true});
+ }
+ document.addEventListener('focusin',function(ev){
+  var el=ev.target;
+  if(!el||!el.matches||!el.matches('#loginroot input'))return;
+  syncLoginViewport();
+  setTimeout(function(){
+   try{el.scrollIntoView({block:'center',inline:'nearest',behavior:'smooth'});}catch(e){}
+  },180);
+ });
+})();
+</script>
