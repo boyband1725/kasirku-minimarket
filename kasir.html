@@ -8783,3 +8783,43 @@ html,body{min-height:100%;overflow-x:hidden}
  }
 }
 </style>
+
+
+<style id="seamart-mobile-cashier-fab-payment-final">
+/* Final mobile cashier controls: circular cart launcher, never overlaps payment dialog. */
+@media screen and (max-width:900px){
+ body:not(.seamart-cart-open) .pos-mobile-cart-trigger,
+ body:not(.seamart-cart-open) #posMobileCartTrigger{
+  display:flex!important;position:fixed!important;right:16px!important;left:auto!important;
+  top:auto!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;
+  z-index:1200!important;width:66px!important;height:66px!important;
+  min-width:66px!important;min-height:66px!important;max-width:66px!important;max-height:66px!important;
+  padding:8px!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:0!important;border:3px solid #fff!important;border-radius:50%!important;
+  background:#087bce!important;color:#fff!important;box-shadow:0 5px 18px rgba(0,45,100,.28)!important
+ }
+ body .pos-mobile-cart-trigger .pos-cart-icon{display:block!important;font-size:27px!important;line-height:1.05!important}
+ body .pos-mobile-cart-trigger>b{
+  position:absolute!important;top:-5px!important;right:-4px!important;display:grid!important;
+  place-items:center!important;min-width:23px!important;height:23px!important;padding:0 5px!important;
+  border:2px solid #fff!important;border-radius:50%!important;background:#e53935!important;
+  color:#fff!important;font-size:12px!important
+ }
+ body .pos-mobile-cart-trigger>strong,body .pos-mobile-cart-trigger .pos-mobile-cart-total{display:none!important}
+ body.seamart-cart-open .pos-mobile-cart-trigger{display:none!important}
+ /* Payment overlay owns the full viewport and sits above the cart launcher. */
+ body #modalroot{
+  position:fixed!important;inset:0!important;z-index:2147483001!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:12px!important;overflow-y:auto!important;overscroll-behavior:contain!important
+ }
+ body #modalroot .sm-payment-modal{
+  position:relative!important;z-index:2147483002!important;
+  width:min(100%,520px)!important;max-width:520px!important;
+  max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;
+  overscroll-behavior:contain!important;margin:auto!important
+ }
+ body:has(#modalroot .sm-payment-modal) .pos-mobile-cart-trigger{display:none!important}
+ body:has(#modalroot .sm-payment-modal) #modalroot{z-index:2147483005!important}
+}
+</style>
