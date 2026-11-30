@@ -8720,3 +8720,66 @@ html,body{min-height:100%;overflow-x:hidden}
  }
 }
 </style>
+\n
+<style id="seamart-mobile-cart-dialog-separation-v2">
+/* Mobile cashier: circular cart launcher; cart drawer and payment dialog never overlap it. */
+@media screen and (max-width:900px){
+ body.seamart-pos-fullscreen,
+ body.seamart-pos-fullscreen #view{overflow-x:hidden!important}
+ /* Keep the product catalog as the primary screen. */
+ body.seamart-pos-fullscreen #odooPosLayout{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important
+ }
+ body.seamart-pos-fullscreen #odooPosLayout>.odoo-catalog-panel{
+  display:flex!important;order:0!important;position:static!important;width:100%!important;
+  height:auto!important;max-height:none!important;overflow:visible!important
+ }
+ /* Cart panel is a drawer, shown only after tapping the round cart button. */
+ body.seamart-pos-fullscreen #odooOrderPanel{
+  display:none!important;position:fixed!important;left:10px!important;right:10px!important;
+  top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
+  width:auto!important;max-width:none!important;height:auto!important;
+  max-height:min(78dvh,680px)!important;overflow-y:auto!important;overflow-x:hidden!important;
+  z-index:10020!important;margin:0!important;border-radius:16px!important;
+  box-shadow:0 14px 42px rgba(12,35,55,.32)!important
+ }
+ body.seamart-pos-fullscreen.seamart-cart-open #odooOrderPanel{display:flex!important;flex-direction:column!important}
+ body.seamart-pos-fullscreen .mobile-cart-backdrop{
+  display:none!important;position:fixed!important;inset:0!important;
+  background:rgba(12,25,38,.48)!important;z-index:10010!important
+ }
+ body.seamart-pos-fullscreen.seamart-cart-open .mobile-cart-backdrop{display:block!important}
+ /* Round blue launcher; hide while cart drawer is open. */
+ body.seamart-pos-fullscreen #posMobileCartTrigger,
+ body.seamart-pos-fullscreen .pos-mobile-cart-trigger{
+  display:flex!important;position:fixed!important;left:auto!important;right:16px!important;
+  top:auto!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;
+  z-index:10005!important;width:66px!important;height:66px!important;min-width:66px!important;
+  min-height:66px!important;max-width:66px!important;max-height:66px!important;
+  padding:8px!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:0!important;border:3px solid #fff!important;
+  border-radius:50%!important;background:#087bce!important;color:#fff!important;
+  box-shadow:0 5px 18px rgba(0,45,100,.28)!important
+ }
+ body.seamart-pos-fullscreen .pos-mobile-cart-trigger .pos-cart-icon{display:block!important;font-size:27px!important;line-height:1.05!important}
+ body.seamart-pos-fullscreen .pos-mobile-cart-trigger>b{
+  position:absolute!important;top:-5px!important;right:-4px!important;display:grid!important;
+  place-items:center!important;min-width:23px!important;height:23px!important;padding:0 5px!important;
+  border:2px solid #fff!important;border-radius:50%!important;background:#e53935!important;
+  color:#fff!important;font-size:12px!important
+ }
+ body.seamart-pos-fullscreen .pos-mobile-cart-trigger>strong,
+ body.seamart-pos-fullscreen .pos-mobile-cart-trigger .pos-mobile-cart-total{display:none!important}
+ body.seamart-pos-fullscreen.seamart-cart-open .pos-mobile-cart-trigger{display:none!important}
+ /* Payment modal always sits above the cart drawer/backdrop. */
+ body.seamart-pos-fullscreen #modalroot{
+  position:fixed!important;inset:0!important;z-index:2147483001!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:10px!important;overflow-y:auto!important;overscroll-behavior:contain!important
+ }
+ body.seamart-pos-fullscreen #modalroot>*{
+  max-height:calc(100dvh - 20px)!important;overflow-y:auto!important;overscroll-behavior:contain!important
+ }
+}
+</style>
