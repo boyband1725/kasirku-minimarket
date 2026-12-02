@@ -9378,7 +9378,7 @@ html,body{min-height:100%;overflow-x:hidden}
  }
 }
 </style>
-\n
+
 <style id="seamart-mobile-cart-dialog-separation-v2">
 /* Mobile cashier: circular cart launcher; cart drawer and payment dialog never overlap it. */
 @media screen and (max-width:900px){
@@ -10761,6 +10761,29 @@ html,body{overscroll-behavior-y:none!important;-webkit-overflow-scrolling:touch}
  #storeUsersTable th,#storeUsersTable td{padding:7px 4px!important;font-size:10px!important}
  #storeUsersTable td code{font-size:9px!important}
  #view:has(#storeUsersTable) .panel button,#view:has(#storeUsersTable) form button{font-size:12px!important}
+}
+
+/* Final mobile polish for Administrator Pengguna */
+@media(max-width:600px){
+ #view:has(#storeUsersTable) .pagehead{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important}
+ #view:has(#storeUsersTable) .pagehead>button,
+ #view:has(#storeUsersTable) form button,
+ #view:has(#storeUsersTable) .panel>div>button,
+ #storeUsersTable td:last-child button{
+  width:100%!important;min-width:0!important;height:44px!important;min-height:44px!important;
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  margin:4px 0!important;padding:0 10px!important;font-size:13px!important;line-height:1.2!important;
+ }
+ #view:has(#storeUsersTable) form{display:flex!important;flex-direction:column!important;gap:8px!important}
+ #view:has(#storeUsersTable) form .field{width:100%!important;box-sizing:border-box!important;min-height:44px!important}
+ #view:has(#storeUsersTable) .panel>div:first-child{flex-wrap:wrap!important}
+ #storeUsersTable .tablewrap{overflow:hidden!important}
+ #storeUsersTable table{width:100%!important;table-layout:fixed!important}
+ #storeUsersTable th:nth-child(1),#storeUsersTable td:nth-child(1){width:44%!important}
+ #storeUsersTable th:nth-child(2),#storeUsersTable td:nth-child(2){width:25%!important}
+ #storeUsersTable th:nth-child(3),#storeUsersTable td:nth-child(3){width:31%!important}
+ #storeUsersTable td:last-child{padding:6px 4px!important}
+ #storeUsersTable td:last-child button{white-space:normal!important}
 }
 </style>
 <script>
