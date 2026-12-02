@@ -525,6 +525,22 @@ class MainActivity : ComponentActivity() {
                                 color: #0758c7 !important;
                               }
                             }
+                            /* Final Android-only header fit using actual page selectors. */
+                            @media screen and (max-width: 600px) {
+                              header.topbar { display:flex!important; flex-flow:row nowrap!important; align-items:center!important; justify-content:space-between!important; gap:5px!important; width:100%!important; min-width:0!important; height:62px!important; min-height:62px!important; padding:6px 8px!important; overflow:hidden!important; }
+                              header.topbar > .topbar-left { flex:0 0 82px!important; width:82px!important; min-width:0!important; max-width:82px!important; }
+                              header.topbar .mobile-menu-btn { width:100%!important; min-width:0!important; max-width:none!important; height:40px!important; min-height:40px!important; padding:0 5px!important; font-size:11px!important; white-space:nowrap!important; }
+                              header.topbar > .user { display:flex!important; flex:1 1 auto!important; width:auto!important; min-width:0!important; max-width:calc(100% - 87px)!important; justify-content:flex-end!important; align-items:center!important; flex-wrap:nowrap!important; gap:4px!important; overflow:hidden!important; }
+                              header.topbar .user #seamartRefreshStatus, header.topbar .user #sessionUser, header.topbar .user #sessionAvatar, header.topbar .user button[onclick='accountSettings()'], header.topbar .user button[onclick='logout()'] { display:none!important; }
+                              header.topbar .user #seamartRefreshBtn, header.topbar .user #smOrderNotifyBtn, header.topbar .user #mobileCartTrigger { display:inline-flex!important; position:relative!important; flex:0 0 34px!important; width:34px!important; min-width:34px!important; max-width:34px!important; height:40px!important; min-height:40px!important; padding:0!important; margin:0!important; align-items:center!important; justify-content:center!important; border-radius:9px!important; font-size:19px!important; line-height:1!important; white-space:nowrap!important; }
+                              header.topbar .user #seamartRefreshBtn { font-size:0!important; }
+                              header.topbar .user #seamartRefreshBtn:after { content:'↻'; font-size:23px!important; }
+                              header.topbar .user .sm-order-notify-wrap { display:block!important; position:static!important; flex:0 0 34px!important; width:34px!important; min-width:34px!important; }
+                              header.topbar .user #shiftAction { display:inline-flex!important; flex:0 1 66px!important; width:66px!important; min-width:58px!important; max-width:66px!important; height:40px!important; min-height:40px!important; padding:0 3px!important; justify-content:center!important; align-items:center!important; font-size:9px!important; line-height:1.1!important; white-space:normal!important; text-align:center!important; }
+                              header.topbar .user #mobileCartTrigger b { position:absolute!important; top:-3px!important; right:-3px!important; min-width:15px!important; height:15px!important; margin:0!important; padding:0 3px!important; font-size:9px!important; line-height:15px!important; }
+                              #view { padding-bottom:calc(150px + env(safe-area-inset-bottom, 0px))!important; }
+                            }
+                            @media screen and (max-width: 360px) { header.topbar > .topbar-left { flex-basis:68px!important; width:68px!important; max-width:68px!important; } header.topbar > .user { max-width:calc(100% - 73px)!important; } header.topbar .user #shiftAction { flex-basis:56px!important; width:56px!important; min-width:54px!important; max-width:56px!important; font-size:8px!important; } }
                             @media screen and (max-width: 380px) {
                               #cashierPage .product img,
                               #cashierPage .product-image,
