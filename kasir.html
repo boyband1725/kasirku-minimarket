@@ -4410,6 +4410,22 @@ window.addEventListener('error', function(e) {
  #appLauncherBackdrop .launcher-footer{font-size:13px!important}
 }
 </style>
+
+<style id="seamart-blue-white-header-20261203">
+/* Restore SeaMart blue-white header palette */
+.topbar{
+ background:linear-gradient(90deg,#0756ad 0%,#0b73c9 100%)!important;
+ color:#fff!important;
+ border-bottom:1px solid #d8e5f3!important;
+ box-shadow:0 2px 8px rgba(20,55,95,.10)!important;
+}
+.topbar .crumb,.topbar .user{color:#fff!important}
+.topbar .avatar{background:#e6f1ff!important;color:#0756ad!important}
+.topbar .app-launcher-trigger,.topbar .mobile-menu-btn,.topbar .user button{
+ border-color:#dce7f2!important;
+}
+.content{background:#f4f8fd!important}
+</style>
 </head>
 <body>
 <div class="app">
@@ -6276,21 +6292,6 @@ function printPurchaseInvoice(inv){
  if(!w)return alert('Izinkan pop-up browser untuk mencetak faktur.');
  const rows=(inv.items||[]).map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.name)+'</td><td>'+x.qty+'</td><td>'+formatMoveAmount(x.cost)+'</td><td>'+formatMoveAmount(x.qty*x.cost)+'</td></tr>').join('');
  const html='<!doctype html><html><head><meta charset="utf-8"><title>Faktur Pembelian</title><style>body{font:14px Arial;padding:28px}h1{text-align:center;color:#087443}table{width:100%;border-collapse:collapse;margin-top:24px}th,td{border:1px solid #bbb;padding:9px}.total{text-align:right;font-size:20px;font-weight:bold;margin-top:20px}</style>
-<style id="seamart-blue-white-header-20261203">
-/* Restore SeaMart blue-white header palette */
-.topbar{
- background:linear-gradient(90deg,#0756ad 0%,#0b73c9 100%)!important;
- color:#fff!important;
- border-bottom:1px solid #d8e5f3!important;
- box-shadow:0 2px 8px rgba(20,55,95,.10)!important;
-}
-.topbar .crumb,.topbar .user{color:#fff!important}
-.topbar .avatar{background:#e6f1ff!important;color:#0756ad!important}
-.topbar .app-launcher-trigger,.topbar .mobile-menu-btn,.topbar .user button{
- border-color:#dce7f2!important;
-}
-.content{background:#f4f8fd!important}
-</style>
 </head><body><h1>SEAMART</h1><h2>FAKTUR PEMBELIAN</h2>No. Faktur: '+esc(inv.number)+'<br>Tanggal: '+esc(inv.date)+'<br>Supplier: <b>'+esc(inv.supplier)+'</b><table><thead><tr><th>No</th><th>Barang</th><th>Qty</th><th>Harga Beli</th><th>Subtotal</th></tr></thead><tbody>'+rows+'</tbody></table><div class="total">TOTAL: '+formatMoveAmount(inv.total)+'</div><p>Catatan: '+esc(inv.note||'-')+'</p><br><br>Supplier, ____________________<br><br><br>Penerima, ____________________</body></html>';
   w.document.open();w.document.write(html);w.document.close();
  w.onload=()=>w.print();
