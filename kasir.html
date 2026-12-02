@@ -4761,11 +4761,11 @@ async function refreshSeaMartCloudSales(){
  startSeaMartStockRealtime();
  currentUser={username:user.email||user.id,nama:user.user_metadata?.name||user.email||'Pengguna SeaMart',role:member.data.role==='owner'?'admin':'kasir'};
  const app=document.querySelector('.app');if(app)app.style.display='';
- const loginRoot=document.getElementById('loginroot');if(loginRoot){loginRoot.innerHTML='';loginRoot.style.display='none';}
+ const loginRootAfterSync=document.getElementById('loginroot');if(loginRootAfterSync){loginRootAfterSync.innerHTML='';loginRootAfterSync.style.display='none';}
  document.getElementById('sessionUser').textContent=currentUser.nama+' · '+(currentUser.role==='admin'?'Admin':'Kasir');
  document.getElementById('sessionAvatar').textContent=currentUser.nama.slice(0,1).toUpperCase();
  document.querySelectorAll('.nav').forEach(b=>{b.style.display=currentUser.role==='kasir'&&!['kasir'].includes(b.dataset.page)?'none':''});
- const shiftAction=document.getElementById('shiftAction');if(shiftAction)shiftAction.style.display='';updateShiftButton();page(currentUser.role==='kasir'?'kasir':'dashboard');
+ const shiftActionAfterSync=document.getElementById('shiftAction');if(shiftActionAfterSync)shiftActionAfterSync.style.display='';updateShiftButton();page(currentUser.role==='kasir'?'kasir':'dashboard');
 }
 let seamartLoginBusy=false;
 async function doLogin(){
