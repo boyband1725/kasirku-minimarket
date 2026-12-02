@@ -10713,6 +10713,28 @@ html,body{overscroll-behavior-y:none!important;-webkit-overflow-scrolling:touch}
  #loginroot .login-or{margin:10px 0 5px!important}
  #loginroot .login-footnote{font-size:10px!important}
 }
+
+/* Mobile Administrator Pengguna: keep the full table readable */
+#storeUsersTable{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+#storeUsersTable .tablewrap{width:100%;max-width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+#storeUsersTable table{width:100%!important;min-width:0!important;table-layout:fixed!important;white-space:normal!important}
+#storeUsersTable th,#storeUsersTable td{white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;padding:9px 6px!important;font-size:11px!important;vertical-align:middle!important}
+#storeUsersTable th:nth-child(1),#storeUsersTable td:nth-child(1){width:46%!important}
+#storeUsersTable th:nth-child(2),#storeUsersTable td:nth-child(2){width:24%!important}
+#storeUsersTable th:nth-child(3),#storeUsersTable td:nth-child(3){width:30%!important}
+#storeUsersTable td code{white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-all!important;font-size:10px!important}
+#storeUsersTable .field{min-width:0!important;width:100%!important;padding:7px 4px!important;font-size:10px!important}
+#storeUsersTable button{min-width:0!important;padding:6px 5px!important;font-size:10px!important;white-space:normal!important}
+@media(max-width:520px){#storeUsersTable th,#storeUsersTable td{padding:8px 4px!important;font-size:10px!important}#storeUsersTable td code{font-size:9px!important}#storeUsersTable button{display:block!important;width:100%!important;margin:2px 0!important}}
+/* Force cashier shift button to the same blue-white theme, including open state */
+.topbar .user #shiftAction,
+.topbar .user #shiftAction.btn-primary,
+.topbar #shiftAction.btn-primary{
+ background:#0756ad!important;background-image:none!important;color:#fff!important;
+ border:1px solid #0756ad!important;box-shadow:0 2px 7px rgba(7,86,173,.18)!important;
+}
+.topbar .user #shiftAction:hover{background:#06458d!important;background-image:none!important}
+/* Remove accidental literal backslash-n text nodes from rendered pages */
 </style>
 <script>
 (function(){
@@ -10735,5 +10757,18 @@ html,body{overscroll-behavior-y:none!important;-webkit-overflow-scrolling:touch}
    try{el.scrollIntoView({block:'center',inline:'nearest',behavior:'smooth'});}catch(e){}
   },180);
  });
+})();
+</script>
+
+<script>
+(function(){
+ function removeStraySlashN(){
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[],n;
+  while((n=walker.nextNode()))if(n.nodeValue&&n.nodeValue.trim()==='\\\\n')nodes.push(n);
+  nodes.forEach(function(x){x.parentNode&&x.parentNode.removeChild(x)});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeStraySlashN);
+ else removeStraySlashN();
+ new MutationObserver(removeStraySlashN).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
