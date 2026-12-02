@@ -874,6 +874,24 @@ class MainActivity : ComponentActivity() {
                             }
                             @media screen and (max-width: 380px) { .topbar { padding-left:7px!important; padding-right:7px!important; gap:5px!important; } .topbar-left { gap:7px!important; } .topbar-left .mobile-menu-btn { flex-basis:34px!important; width:34px!important; min-width:34px!important; max-width:34px!important; } .topbar .user { gap:4px!important; } .topbar .user #seamartRefreshBtn,.topbar .user #smOrderNotifyBtn,.topbar .user .sm-order-notify-wrap,.topbar .user #mobileCartTrigger { flex-basis:32px!important; width:32px!important; min-width:32px!important; max-width:32px!important; } .topbar .user #shiftAction { flex-basis:66px!important; width:66px!important; min-width:62px!important; max-width:66px!important; font-size:9px!important; } }
                           `;
+
+                            /* Compact Odoo-style menu overlay shared with web menu. */
+                            #appLauncherBackdrop { position:fixed!important; inset:0!important; z-index:9999!important; display:none; align-items:flex-start!important; justify-content:center!important; padding:calc(env(safe-area-inset-top,0px) + 66px) 10px 12px!important; background:rgba(15,23,42,.20)!important; overflow:auto!important; box-sizing:border-box!important; }
+                            #appLauncherBackdrop.open { display:flex!important; }
+                            #appLauncherBackdrop .app-launcher { position:relative!important; top:auto!important; left:auto!important; width:100%!important; max-width:420px!important; max-height:72vh!important; min-height:0!important; margin:0 auto!important; padding:8px 10px!important; border:1px solid #e3e8ef!important; border-radius:13px!important; background:#fff!important; box-shadow:0 12px 30px rgba(15,35,65,.20)!important; overflow-x:hidden!important; overflow-y:auto!important; box-sizing:border-box!important; }
+                            #appLauncherBackdrop .launcher-brand { height:39px!important; display:flex!important; align-items:center!important; gap:9px!important; padding:0 3px 7px!important; border-bottom:1px solid #e8edf3!important; margin:0 0 5px!important; color:#163b70!important; }
+                            #appLauncherBackdrop .launcher-brandmark { width:28px!important; height:28px!important; display:grid!important; place-items:center!important; border-radius:8px!important; background:#e8f2ff!important; color:#0866c6!important; font-size:18px!important; }
+                            #appLauncherBackdrop .launcher-brand strong { font-size:15px!important; letter-spacing:-.3px!important; }
+                            #appLauncherBackdrop .launcher-brand strong span { color:#18a957!important; }
+                            #appLauncherBackdrop .launcher-close { margin-left:auto!important; width:29px!important; height:29px!important; min-width:29px!important; padding:0!important; border:0!important; border-radius:7px!important; background:#f1f5f9!important; color:#475569!important; font-size:21px!important; line-height:1!important; }
+                            #appLauncherBackdrop .launcher-list { display:flex!important; flex-direction:column!important; }
+                            #appLauncherBackdrop .launcher-row { width:100%!important; min-height:36px!important; display:flex!important; align-items:center!important; gap:9px!important; padding:4px 7px!important; border:0!important; border-bottom:1px solid #edf0f4!important; border-radius:0!important; background:#fff!important; color:#26364a!important; text-align:left!important; }
+                            #appLauncherBackdrop .launcher-row:last-child { border-bottom:0!important; }
+                            #appLauncherBackdrop .launcher-row>span { width:25px!important; flex:0 0 25px!important; text-align:center!important; color:#1268bd!important; font-size:17px!important; line-height:1!important; }
+                            #appLauncherBackdrop .launcher-row b { flex:1!important; font-size:12px!important; font-weight:650!important; }
+                            #appLauncherBackdrop .launcher-row i { font-style:normal!important; color:#8995a4!important; font-size:21px!important; line-height:1!important; }
+                            #appLauncherBackdrop .launcher-row:hover,#appLauncherBackdrop .launcher-row.active { background:#edf5ff!important; border-radius:8px!important; color:#0759aa!important; }
+
                           document.head.appendChild(style);
                         })();
                     """.trimIndent()
