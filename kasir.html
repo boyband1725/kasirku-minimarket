@@ -10785,6 +10785,29 @@ html,body{overscroll-behavior-y:none!important;-webkit-overflow-scrolling:touch}
  #storeUsersTable td:last-child{padding:6px 4px!important}
  #storeUsersTable td:last-child button{white-space:normal!important}
 }
+
+/* FINAL FIX: Administrator Pengguna mobile layout */
+#view:has(#storeUsersTable) .pagehead{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important}
+#view:has(#storeUsersTable) .pagehead>button,
+#view:has(#storeUsersTable) .panel button,
+#view:has(#storeUsersTable) form button{
+ width:100%!important;min-width:0!important;height:44px!important;min-height:44px!important;
+ margin:4px 0!important;box-sizing:border-box!important;display:flex!important;
+ align-items:center!important;justify-content:center!important;border-radius:10px!important;
+ font-size:14px!important;line-height:1.2!important;padding:0 12px!important;
+}
+#view:has(#storeUsersTable) .panel>div:first-child{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important}
+#view:has(#storeUsersTable) .panel>div:first-child h3{margin:0!important}
+#storeUsersTable{width:100%!important;max-width:100%!important;overflow:visible!important}
+#storeUsersTable .tablewrap{width:100%!important;max-width:100%!important;overflow:visible!important}
+#storeUsersTable table{width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:collapse!important}
+#storeUsersTable th,#storeUsersTable td{box-sizing:border-box!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;padding:8px 4px!important;font-size:10px!important;vertical-align:middle!important}
+#storeUsersTable th:nth-child(1),#storeUsersTable td:nth-child(1){width:43%!important}
+#storeUsersTable th:nth-child(2),#storeUsersTable td:nth-child(2){width:25%!important}
+#storeUsersTable th:nth-child(3),#storeUsersTable td:nth-child(3){width:32%!important}
+#storeUsersTable td code{white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-all!important;font-size:9px!important}
+#storeUsersTable td:last-child button{width:100%!important;min-width:0!important;height:38px!important;min-height:38px!important;margin:2px 0!important;padding:0 4px!important;font-size:10px!important}
+#storeUsersTable .field{width:100%!important;min-width:0!important;box-sizing:border-box!important;padding:5px 3px!important;font-size:10px!important}
 </style>
 <script>
 (function(){
@@ -10813,12 +10836,19 @@ html,body{overscroll-behavior-y:none!important;-webkit-overflow-scrolling:touch}
 <script>
 (function(){
  function removeStraySlashN(){
+  if(!document.body)return;
   var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[],n;
-  while((n=walker.nextNode()))if(n.nodeValue&&n.nodeValue.trim()===(String.fromCharCode(92)+'n'))nodes.push(n);
+  while((n=walker.nextNode())){
+   if(!n.parentElement||n.parentElement.closest('script,style,textarea,pre,code'))continue;
+   if(n.nodeValue&&n.nodeValue.indexOf(String.fromCharCode(92)+'n')!==-1){
+    n.nodeValue=n.nodeValue.split(String.fromCharCode(92)+'n').join('');
+    if(!n.nodeValue.trim())nodes.push(n);
+   }
+  }
   nodes.forEach(function(x){x.parentNode&&x.parentNode.removeChild(x)});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeStraySlashN);
  else removeStraySlashN();
- new MutationObserver(removeStraySlashN).observe(document.body,{childList:true,subtree:true});
+ new MutationObserver(removeStraySlashN).observe(document.body,{childList:true,subtree:true,characterData:true});
 })();
 </script>
