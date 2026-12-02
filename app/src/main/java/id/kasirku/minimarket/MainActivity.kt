@@ -777,6 +777,66 @@ class MainActivity : ComponentActivity() {
                               .topbar .user #shiftAction { display:inline-flex!important; align-items:center!important; justify-content:center!important; flex:0 1 76px!important; width:76px!important; min-width:68px!important; max-width:76px!important; height:36px!important; min-height:36px!important; padding:0 5px!important; border:1px solid #714b67!important; border-radius:6px!important; background:#714b67!important; color:#fff!important; font-size:10px!important; font-weight:600!important; white-space:nowrap!important; }
                               .topbar .user #mobileCartTrigger b { position:absolute!important; top:-5px!important; right:-5px!important; min-width:15px!important; height:15px!important; margin:0!important; padding:0 3px!important; border-radius:9px!important; background:#dc3545!important; color:#fff!important; font-size:9px!important; line-height:15px!important; }
                             }
+
+                            /* Android-only compact Odoo-style app launcher */
+                            #appLauncherBackdrop {
+                              inset: 124px 0 0 !important;
+                              padding: 0 8px 12px !important;
+                              box-sizing: border-box !important;
+                            }
+                            #appLauncherBackdrop .app-launcher-panel {
+                              width: 100% !important;
+                              max-width: 100% !important;
+                              max-height: 64dvh !important;
+                              margin: 0 auto !important;
+                              padding: 12px 10px 12px !important;
+                              border-radius: 0 0 14px 14px !important;
+                              overflow-x: hidden !important;
+                              overflow-y: auto !important;
+                              box-sizing: border-box !important;
+                            }
+                            #appLauncherBackdrop .launcher-section-title {
+                              margin: 2px 4px 7px !important;
+                              font-size: 10px !important;
+                              line-height: 1.2 !important;
+                              letter-spacing: 1px !important;
+                            }
+                            #appLauncherBackdrop .launcher-grid,
+                            #appLauncherBackdrop .admin-grid {
+                              grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                              gap: 5px 4px !important;
+                            }
+                            #appLauncherBackdrop .launcher-app {
+                              min-width: 0 !important;
+                              min-height: 66px !important;
+                              height: auto !important;
+                              padding: 5px 2px !important;
+                              gap: 4px !important;
+                              font-size: 10px !important;
+                              line-height: 1.15 !important;
+                              font-weight: 650 !important;
+                              overflow-wrap: anywhere !important;
+                            }
+                            #appLauncherBackdrop .launcher-icon {
+                              width: 36px !important;
+                              height: 36px !important;
+                              min-width: 36px !important;
+                              min-height: 36px !important;
+                              border-radius: 10px !important;
+                            }
+                            #appLauncherBackdrop .launcher-icon svg {
+                              width: 23px !important;
+                              height: 23px !important;
+                              stroke-width: 2.2 !important;
+                            }
+                            #appLauncherBackdrop .launcher-divider {
+                              margin: 7px 0 8px !important;
+                            }
+                            #appLauncherBackdrop .launcher-footer {
+                              margin-top: 7px !important;
+                              padding-top: 7px !important;
+                              font-size: 10px !important;
+                            }
                             @media screen and (max-width: 380px) { .topbar { padding-left:7px!important; padding-right:7px!important; gap:5px!important; } .topbar-left { gap:7px!important; } .topbar-left .mobile-menu-btn { flex-basis:34px!important; width:34px!important; min-width:34px!important; max-width:34px!important; } .topbar .user { gap:4px!important; } .topbar .user #seamartRefreshBtn,.topbar .user #smOrderNotifyBtn,.topbar .user .sm-order-notify-wrap,.topbar .user #mobileCartTrigger { flex-basis:32px!important; width:32px!important; min-width:32px!important; max-width:32px!important; } .topbar .user #shiftAction { flex-basis:66px!important; width:66px!important; min-width:62px!important; max-width:66px!important; font-size:9px!important; } }
                           `;
                           document.head.appendChild(style);
