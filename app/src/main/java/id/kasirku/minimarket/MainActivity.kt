@@ -438,6 +438,93 @@ class MainActivity : ComponentActivity() {
                                 -webkit-overflow-scrolling: touch !important;
                               }
                             }
+
+                            /* SeaMart Android dashboard: blue-and-white theme, isolated to APK WebView. */
+                            @media screen and (max-width: 600px) {
+                              .topbar {
+                                background: linear-gradient(110deg, #063b91 0%, #0757c8 58%, #0876df 100%) !important;
+                                color: #fff !important;
+                                border: 0 !important;
+                                box-shadow: 0 5px 18px #0646a52b !important;
+                                min-height: 64px !important;
+                                padding: 8px 10px !important;
+                              }
+                              .topbar .crumb { display: none !important; }
+                              .topbar-left { flex: 0 1 auto !important; gap: 6px !important; }
+                              .topbar-left .mobile-menu-btn {
+                                background: #fff !important;
+                                color: #08469f !important;
+                                border: 0 !important;
+                                min-width: 42px !important;
+                                width: 42px !important;
+                                max-width: 42px !important;
+                                height: 42px !important;
+                                padding: 0 !important;
+                                font-size: 0 !important;
+                                border-radius: 11px !important;
+                              }
+                              .topbar-left .mobile-menu-btn::after {
+                                content: "☰" !important;
+                                font-size: 23px !important;
+                                line-height: 1 !important;
+                              }
+                              .topbar .user { gap: 6px !important; }
+                              .topbar .user #seamartRefreshBtn,
+                              .topbar .user .sm-order-notify-btn {
+                                background: #fff !important;
+                                color: #0752b5 !important;
+                                border: 0 !important;
+                                box-shadow: none !important;
+                              }
+                              .topbar .user #shiftAction {
+                                background: #073f99 !important;
+                                color: #fff !important;
+                                border: 1px solid #ffffff45 !important;
+                              }
+                              #view .pagehead h1 { color: #073f91 !important; }
+                              #view .btn-primary,
+                              #view button.btn-primary,
+                              #view .pagehead .toolbar .btn-primary {
+                                background: #0758c7 !important;
+                                color: #fff !important;
+                                border-color: #0758c7 !important;
+                                box-shadow: 0 4px 12px #0758c72b !important;
+                              }
+                              #view .stat {
+                                background: #fff !important;
+                                border: 1px solid #dce8f8 !important;
+                                box-shadow: 0 4px 14px #0b3d7712 !important;
+                                border-radius: 17px !important;
+                              }
+                              #view .stat strong { color: #073f91 !important; }
+                              #view .stat small { color: #28649f !important; }
+                              #view .pill {
+                                background: #e8f2ff !important;
+                                color: #084da8 !important;
+                              }
+                              #view .panel {
+                                border-color: #dce8f8 !important;
+                                box-shadow: 0 4px 14px #0b3d7712 !important;
+                              }
+                              #view .field:focus {
+                                border-color: #397ed5 !important;
+                                box-shadow: 0 0 0 3px #0758c71c !important;
+                              }
+                              #view .odoo-cat.active {
+                                background: #e8f2ff !important;
+                                color: #0758c7 !important;
+                              }
+                              #view .odoo-product-price,
+                              #view .product-price { color: #0758c7 !important; }
+                              #view .pos-category-toggle {
+                                color: #0758c7 !important;
+                                border-color: #d5e4f8 !important;
+                              }
+                              #view .nav.active {
+                                background: #e8f2ff !important;
+                                color: #0758c7 !important;
+                              }
+                            }
                             @media screen and (max-width: 380px) {
                               #cashierPage .product img,
                               #cashierPage .product-image,
