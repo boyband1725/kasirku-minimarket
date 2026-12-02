@@ -33,7 +33,7 @@ class MainActivity : ComponentActivity() {
         // Draw edge-to-edge, then apply system-bar/keyboard insets directly to the WebView.
         // This prevents the page header and bottom catalog from sitting underneath Android bars.
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        window.statusBarColor = Color.rgb(113, 75, 103) // Odoo-inspired aubergine
+        window.statusBarColor = Color.rgb(13, 71, 161) // Lotte Mart blue
         window.navigationBarColor = Color.rgb(245, 248, 251)
         WindowCompat.getInsetsController(window, window.decorView).apply {
             isAppearanceLightStatusBars = false
@@ -85,6 +85,26 @@ class MainActivity : ComponentActivity() {
                     })();
                 """.trimIndent()
                 view.evaluateJavascript(keyboardFix, null)
+
+                // Make the app launcher dismissible by tapping outside its panel.
+                val launcherDismissFix = """
+                    (function() {
+                      if (window.__seaMartLauncherDismissFix) return;
+                      window.__seaMartLauncherDismissFix = true;
+                      document.addEventListener('click', function(e) {
+                        var backdrop = document.getElementById('appLauncherBackdrop');
+                        if (backdrop && e.target === backdrop) backdrop.classList.add('hidden');
+                      }, true);
+                      document.addEventListener('keydown', function(e) {
+                        if (e.key === 'Escape') {
+                          var backdrop = document.getElementById('appLauncherBackdrop');
+                          if (backdrop) backdrop.classList.add('hidden');
+                        }
+                      }, true);
+                    })();
+                """.trimIndent()
+                view.evaluateJavascript(launcherDismissFix, null)
+
 
                 // Layout khusus APK Android. Website di browser tidak terpengaruh
                 // karena CSS ini hanya disuntikkan ke WebView aplikasi.
@@ -628,67 +648,55 @@ class MainActivity : ComponentActivity() {
                               #cashierPage .product { padding: 7px !important; }
                               #cashierPage .product-name { font-size: 11px !important; }
                             }
-                            /* Compact Android app launcher overlay: smaller panel and app tiles, keep dashboard visible. */
+                            /* Android launcher overlay: compact floating panel, dismissible backdrop. */
                             @media screen and (max-width: 600px) {
                               #appLauncherBackdrop {
-                                inset:64px 0 0!important;
-                                padding:10px 12px 0!important;
+                                position:fixed!important;
+                                inset:calc(env(safe-area-inset-top, 0px) + 64px) 0 0!important;
+                                padding:8px 16px 12px!important;
                                 display:flex!important;
                                 align-items:flex-start!important;
                                 justify-content:center!important;
                                 overflow-y:auto!important;
+                                background:rgba(15,23,42,.22)!important;
                               }
                               #appLauncherBackdrop.hidden { display:none!important; }
                               #appLauncherBackdrop .app-launcher-panel {
-                                width:100%!important;
-                                max-width:520px!important;
-                                max-height:68vh!important;
+                                width:calc(100% - 12px)!important;
+                                max-width:430px!important;
+                                max-height:54vh!important;
                                 margin:0 auto!important;
-                                padding:14px 12px 12px!important;
+                                padding:10px 10px 8px!important;
                                 border:1px solid #e1e5e9!important;
-                                border-radius:12px!important;
-                                box-shadow:0 8px 24px rgba(15,23,42,.16)!important;
+                                border-radius:11px!important;
+                                box-shadow:0 6px 18px rgba(15,23,42,.14)!important;
                                 overflow-y:auto!important;
                               }
                               #appLauncherBackdrop .launcher-section-title {
-                                font-size:11px!important;
-                                margin:0 6px 8px!important;
-                                letter-spacing:.8px!important;
+                                font-size:10px!important; margin:0 5px 5px!important; letter-spacing:.6px!important;
                               }
                               #appLauncherBackdrop .launcher-grid {
-                                grid-template-columns:repeat(3,minmax(0,1fr))!important;
-                                gap:6px!important;
+                                grid-template-columns:repeat(3,minmax(0,1fr))!important; gap:4px!important;
                               }
                               #appLauncherBackdrop .launcher-app {
-                                min-width:0!important;
-                                min-height:82px!important;
-                                gap:5px!important;
-                                padding:6px 3px!important;
-                                border-radius:8px!important;
-                                font-size:11px!important;
-                                line-height:1.2!important;
+                                min-width:0!important; min-height:66px!important; gap:3px!important;
+                                padding:4px 2px!important; border-radius:7px!important;
+                                font-size:10px!important; line-height:1.15!important;
                               }
                               #appLauncherBackdrop .launcher-icon {
-                                width:44px!important;
-                                height:44px!important;
-                                border-radius:11px!important;
+                                width:34px!important; height:34px!important; border-radius:9px!important;
                               }
-                              #appLauncherBackdrop .launcher-icon svg {
-                                width:28px!important;
-                                height:28px!important;
-                              }
+                              #appLauncherBackdrop .launcher-icon svg { width:22px!important; height:22px!important; }
                               #appLauncherBackdrop .app-launcher-panel > :last-child {
-                                margin-top:8px!important;
-                                padding-top:8px!important;
-                                font-size:11px!important;
+                                margin-top:5px!important; padding-top:5px!important; font-size:10px!important;
                               }
                             }
                             @media screen and (max-width: 380px) {
-                              #appLauncherBackdrop { padding-left:8px!important; padding-right:8px!important; }
-                              #appLauncherBackdrop .app-launcher-panel { max-height:64vh!important; padding:12px 9px 10px!important; }
-                              #appLauncherBackdrop .launcher-app { min-height:76px!important; font-size:10px!important; }
-                              #appLauncherBackdrop .launcher-icon { width:40px!important; height:40px!important; }
-                              #appLauncherBackdrop .launcher-icon svg { width:25px!important; height:25px!important; }
+                              #appLauncherBackdrop { padding-left:10px!important; padding-right:10px!important; }
+                              #appLauncherBackdrop .app-launcher-panel { max-height:50vh!important; padding:8px 7px 6px!important; }
+                              #appLauncherBackdrop .launcher-app { min-height:60px!important; font-size:9px!important; }
+                              #appLauncherBackdrop .launcher-icon { width:30px!important; height:30px!important; }
+                              #appLauncherBackdrop .launcher-icon svg { width:20px!important; height:20px!important; }
                             }
 /* Final Odoo toolbar correction: single menu icon, neutral white launcher button, Odoo purple actions. */
                             @media screen and (max-width: 600px) {
@@ -794,9 +802,15 @@ class MainActivity : ComponentActivity() {
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                if (webView.canGoBack()) webView.goBack() else {
-                    isEnabled = false
-                    onBackPressedDispatcher.onBackPressed()
+                // Close the app launcher first; only navigate back when no overlay is open.
+                webView.evaluateJavascript(
+                    "(function(){var b=document.getElementById('appLauncherBackdrop');if(b && !b.classList.contains('hidden') && getComputedStyle(b).display!=='none'){b.classList.add('hidden');return 'closed';}return 'none';})()"
+                ) { result ->
+                    if (result == "\"closed\"") return@evaluateJavascript
+                    if (webView.canGoBack()) webView.goBack() else {
+                        isEnabled = false
+                        onBackPressedDispatcher.onBackPressed()
+                    }
                 }
             }
         })
