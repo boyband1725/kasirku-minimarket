@@ -7368,7 +7368,7 @@ async function saveNewPassword(){
  }catch(e){console.error('Password recovery init:',e);}
 })();
 function updateShiftButton(){const b=document.getElementById('shiftAction');if(!b)return;const sh=currentShift();b.textContent=sh?'Tutup Kasir':'Buka Kasir';b.classList.toggle('btn-primary',!!sh);b.classList.toggle('btn-light',!sh);b.title=sh?'Sesi dibuka '+sh.openedAt:'Mulai sesi kasir';}
-function toggleCashierShift(){
+function openCashierShiftForm(){
  if(!currentUser)return showLogin();
  if(currentShift())return closeCashierShift();
  const username=currentUser.username||'';
@@ -13471,6 +13471,63 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('./service-worker.js', {scope: './'})
       .catch(error => console.warn('SeaMart PWA service worker:', error));
   });
+}
+</script>
+
+<style id="seamart-active-cashier-blue-v1">
+:root{--sm-cashier-blue:#0756a5;--sm-cashier-blue-line:#d7e7f7}
+#shiftAction{background:#0756a5!important;color:#fff!important;border:1px solid #0756a5!important}
+.sm-active-shift-modal{width:min(680px,100%)!important;max-width:680px!important;padding:0!important;overflow:hidden!important;border:1px solid var(--sm-cashier-blue-line)!important;border-radius:22px!important}
+.sm-active-shift-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;background:linear-gradient(120deg,#0756a5,#126bc6);color:#fff}
+.sm-active-shift-head h2{margin:0!important;font-size:clamp(18px,3vw,25px)!important;color:#fff!important}
+.sm-active-shift-close{width:36px;height:36px;padding:0!important;border:1px solid #ffffff55!important;background:#ffffff18!important;color:#fff!important;font-size:24px!important}
+.sm-active-shift-body{padding:20px;background:#fff}
+.sm-active-shift-info{padding:17px;border:1px solid #e0eaf6;border-radius:17px;background:linear-gradient(145deg,#fbfdff,#f4f8fe)}
+.sm-active-shift-status{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:30px;background:#e5f8ed;color:#087b43;font-weight:800;margin-bottom:16px}
+.sm-active-shift-dot{width:12px;height:12px;border-radius:50%;background:#16a34a}
+.sm-active-shift-user{display:grid;grid-template-columns:82px minmax(0,1fr);gap:14px;align-items:center}
+.sm-active-shift-avatar{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;background:#dcecff;color:#0756a5;font-size:38px}
+.sm-active-shift-fields{display:grid;grid-template-columns:76px 10px minmax(0,1fr);gap:7px 5px;align-items:center;font-size:clamp(13px,2.5vw,17px);overflow-wrap:anywhere}
+.sm-active-shift-fields b{font-weight:800;color:#172b45}
+.sm-active-shift-times{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid #dbe6f3}
+.sm-active-shift-time{display:flex;align-items:center;gap:10px;min-width:0}
+.sm-active-shift-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:11px;background:#e8f2ff;color:#0756a5;font-size:22px}
+.sm-active-shift-time small{display:block;color:#64748b;font-size:12px}
+.sm-active-shift-time strong{display:block;margin-top:3px;color:#172b45;font-size:clamp(13px,2.4vw,17px)}
+.sm-active-shift-revenue{display:flex;align-items:center;gap:17px;margin-top:16px;padding:18px;border-radius:17px;background:linear-gradient(110deg,#e4f2ff,#d9edff);color:#0756a5}
+.sm-active-shift-revenue-icon{font-size:42px}
+.sm-active-shift-revenue small{display:block;color:#174f86;font-size:14px}
+.sm-active-shift-revenue strong{display:block;margin-top:2px;font-size:clamp(27px,5vw,40px);line-height:1.2;font-weight:900;overflow-wrap:anywhere}
+.sm-active-shift-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.sm-active-shift-actions button{min-height:52px;border-radius:11px!important;font-size:15px!important}
+.sm-active-shift-history{background:#fff!important;border:1px solid #5b9ce2!important;color:#0756a5!important}
+.sm-active-shift-closeout{background:#0756a5!important;color:#fff!important}
+.sm-shift-history-table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}
+.sm-shift-history-table th{background:#e8f2ff;color:#174f86;padding:11px;text-align:left}
+.sm-shift-history-table td{padding:11px;border-bottom:1px solid #e9eef5}
+@media(max-width:520px){.sm-active-shift-body{padding:13px}.sm-active-shift-info{padding:12px}.sm-active-shift-user{grid-template-columns:54px minmax(0,1fr);gap:10px}.sm-active-shift-avatar{width:54px;height:54px;font-size:27px}.sm-active-shift-fields{grid-template-columns:52px 8px minmax(0,1fr);font-size:12px;gap:6px 3px}.sm-active-shift-times{gap:8px}.sm-active-shift-icon{width:34px;height:34px;flex-basis:34px;font-size:18px}.sm-active-shift-time{gap:7px}.sm-active-shift-time small{font-size:10px}.sm-active-shift-time strong{font-size:12px}.sm-active-shift-revenue{padding:14px;gap:10px}.sm-active-shift-revenue-icon{font-size:32px}.sm-active-shift-revenue small{font-size:12px}.sm-active-shift-actions{gap:8px}.sm-active-shift-actions button{min-height:46px;font-size:13px!important;padding:9px 7px!important}}
+</style>
+<script id="seamart-active-cashier-blue-v1-js">
+function updateShiftButton(){const b=document.getElementById('shiftAction');if(!b)return;const sh=currentShift();b.textContent='ID Kasir';b.classList.toggle('btn-primary',!!sh);b.classList.toggle('btn-light',!sh);b.title=sh?'Lihat informasi sesi kasir aktif':'Buka sesi kasir';}
+function toggleCashierShift(){if(!currentUser)return showLogin();if(currentShift())return showActiveCashierSession();return openCashierShiftForm();}
+function showActiveCashierSession(){
+ const sh=currentShift();if(!sh)return openCashierShiftForm();
+ const sales=db.sales.filter(x=>x.shiftId===sh.id||(!x.shiftId&&new Date(x.at||x.time).getTime()>=new Date(sh.openedAt).getTime()));
+ const revenue=sales.reduce((sum,x)=>sum+Number(x.total||0),0),opened=new Date(sh.openedAt);
+ const date=opened.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}),time=opened.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+ const role=String(currentUser.role||'kasir').toLowerCase()==='admin'?'Admin':'Kasir';
+ document.getElementById('modalroot').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><section class="modal sm-active-shift-modal" role="dialog" aria-modal="true" aria-label="ID Kasir - Sesi Shift Aktif">
+ <header class="sm-active-shift-head"><h2>♙ &nbsp;ID Kasir – Sesi Shift Aktif</h2><button class="sm-active-shift-close" type="button" aria-label="Tutup" onclick="closeModal()">×</button></header>
+ <div class="sm-active-shift-body"><div class="sm-active-shift-info"><div class="sm-active-shift-status"><span class="sm-active-shift-dot"></span>Shift Sedang Dibuka</div>
+ <div class="sm-active-shift-user"><div class="sm-active-shift-avatar">♙</div><div class="sm-active-shift-fields"><span>ID</span><span>:</span><b>${esc(sh.username||currentUser.username||'-')}</b><span>Nama</span><span>:</span><b>${esc(sh.nama||currentUser.nama||'-')}</b><span>Peran</span><span>:</span><b>${role}</b></div></div>
+ <div class="sm-active-shift-times"><div class="sm-active-shift-time"><span class="sm-active-shift-icon">▦</span><div><small>Tanggal Buka</small><strong>${date}</strong></div></div><div class="sm-active-shift-time"><span class="sm-active-shift-icon">◷</span><div><small>Jam Buka</small><strong>${time} WIB</strong></div></div></div></div>
+ <div class="sm-active-shift-revenue"><span class="sm-active-shift-revenue-icon">▤</span><div><small>Pendapatan Sementara</small><strong>${rupiah(revenue)}</strong></div></div>
+ <div class="sm-active-shift-actions"><button class="sm-active-shift-history" type="button" onclick="showCashierShiftHistory()">☷ &nbsp;Riwayat Kasir</button><button class="sm-active-shift-closeout" type="button" onclick="closeCashierShift()">◉ &nbsp;Tutup Kasir</button></div></div></section></div>`;
+}
+function showCashierShiftHistory(){
+ const rows=(db.shifts||[]).slice().sort((a,b)=>new Date(b.openedAt||0)-new Date(a.openedAt||0));
+ const body=rows.length?rows.map(sh=>{const sales=db.sales.filter(x=>x.shiftId===sh.id||(!x.shiftId&&new Date(x.at||x.time).getTime()>=new Date(sh.openedAt).getTime()&&(!sh.closedAt||new Date(x.at||x.time).getTime()<=new Date(sh.closedAt).getTime())));const total=sh.totalSales!=null?Number(sh.totalSales):sales.reduce((sum,x)=>sum+Number(x.total||0),0);return `<tr><td>${esc(sh.username||'-')}</td><td>${esc(sh.nama||'-')}</td><td>${new Date(sh.openedAt).toLocaleString('id-ID')}</td><td>${sh.closedAt?new Date(sh.closedAt).toLocaleString('id-ID'):'Aktif'}</td><td>${rupiah(total)}</td></tr>`;}).join(''):'<tr><td colspan="5" class="muted" style="text-align:center;padding:24px">Belum ada riwayat sesi kasir.</td></tr>';
+ document.getElementById('modalroot').innerHTML=`<div class="modalback" onclick="if(event.target===this)showActiveCashierSession()"><section class="modal" style="width:min(900px,100%);max-height:88vh;overflow:auto;padding:18px" role="dialog" aria-modal="true"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px"><h2 style="margin:0;color:#0756a5">Riwayat Kasir</h2><button class="btn-light" type="button" onclick="showActiveCashierSession()">Kembali</button></div><div class="tablewrap"><table class="sm-shift-history-table"><thead><tr><th>ID</th><th>Nama</th><th>Tanggal/Jam Buka</th><th>Tanggal/Jam Tutup</th><th>Pendapatan</th></tr></thead><tbody>${body}</tbody></table></div></section></div>`;
 }
 </script>
 </body>
