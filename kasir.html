@@ -10808,6 +10808,31 @@ html,body{overscroll-behavior-y:none!important;-webkit-overflow-scrolling:touch}
 #storeUsersTable td code{white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-all!important;font-size:9px!important}
 #storeUsersTable td:last-child button{width:100%!important;min-width:0!important;height:38px!important;min-height:38px!important;margin:2px 0!important;padding:0 4px!important;font-size:10px!important}
 #storeUsersTable .field{width:100%!important;min-width:0!important;box-sizing:border-box!important;padding:5px 3px!important;font-size:10px!important}
+
+/* Final fix: consistent mobile controls on Administrator Pengguna */
+@media(max-width:600px){
+ #view:has(#storeUsersTable) .pagehead{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important}
+ #view:has(#storeUsersTable) .pagehead>button,
+ #view:has(#storeUsersTable) form button,
+ #view:has(#storeUsersTable) .panel>div:first-child>button{
+  display:flex!important;width:100%!important;min-width:0!important;height:46px!important;min-height:46px!important;
+  box-sizing:border-box!important;align-items:center!important;justify-content:center!important;
+  margin:5px 0!important;padding:0 12px!important;font-size:14px!important;line-height:1.2!important;
+ }
+ #view:has(#storeUsersTable) .panel>div:first-child{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important}
+ #view:has(#storeUsersTable) .panel>div:first-child h3{margin:0!important}
+ #storeUsersTable .tablewrap{width:100%!important;max-width:100%!important;overflow:hidden!important}
+ #storeUsersTable table{width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:collapse!important}
+ #storeUsersTable th,#storeUsersTable td{box-sizing:border-box!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;padding:7px 4px!important;font-size:10px!important}
+ #storeUsersTable th:nth-child(1),#storeUsersTable td:nth-child(1){width:44%!important}
+ #storeUsersTable th:nth-child(2),#storeUsersTable td:nth-child(2){width:25%!important}
+ #storeUsersTable th:nth-child(3),#storeUsersTable td:nth-child(3){width:31%!important}
+ #storeUsersTable td code{white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-all!important;font-size:9px!important}
+ #storeUsersTable td:last-child{display:flex!important;flex-direction:column!important;gap:5px!important}
+ #storeUsersTable td:last-child button{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;height:42px!important;min-height:42px!important;margin:0!important;padding:0 5px!important;font-size:11px!important;line-height:1.1!important}
+ #storeUsersTable .field{width:100%!important;min-width:0!important;height:42px!important;min-height:42px!important;box-sizing:border-box!important;font-size:10px!important;padding:5px 3px!important}
+}
+/* Remove stray literal backslash-n wherever it is inserted into page text */
 </style>
 <script>
 (function(){
@@ -10836,19 +10861,16 @@ html,body{overscroll-behavior-y:none!important;-webkit-overflow-scrolling:touch}
 <script>
 (function(){
  function removeStraySlashN(){
-  if(!document.body)return;
-  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[],n;
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
   while((n=walker.nextNode())){
-   if(!n.parentElement||n.parentElement.closest('script,style,textarea,pre,code'))continue;
-   if(n.nodeValue&&n.nodeValue.indexOf(String.fromCharCode(92)+'n')!==-1){
-    n.nodeValue=n.nodeValue.split(String.fromCharCode(92)+'n').join('');
-    if(!n.nodeValue.trim())nodes.push(n);
-   }
+   if(!n.nodeValue)continue;
+   var cleaned=n.nodeValue.replace(/\\\\n/g,'');
+   if(cleaned!==n.nodeValue)n.nodeValue=cleaned;
   }
-  nodes.forEach(function(x){x.parentNode&&x.parentNode.removeChild(x)});
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeStraySlashN);
- else removeStraySlashN();
- new MutationObserver(removeStraySlashN).observe(document.body,{childList:true,subtree:true,characterData:true});
+ function run(){removeStraySlashN();}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);
+ else run();
+ new MutationObserver(run).observe(document.body,{childList:true,subtree:true,characterData:true});
 })();
 </script>
