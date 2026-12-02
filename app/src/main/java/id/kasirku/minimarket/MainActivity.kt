@@ -525,6 +525,22 @@ class MainActivity : ComponentActivity() {
                                 color: #0758c7 !important;
                               }
                             }
+                            /* Android status-bar safe header: keep app controls below system icons. */
+                            @media screen and (max-width: 600px) {
+                              header.topbar {
+                                box-sizing:border-box!important;
+                                height:86px!important;
+                                min-height:86px!important;
+                                padding:26px 8px 6px!important;
+                                overflow:visible!important;
+                              }
+                              header.topbar > .topbar-left { flex:0 0 74px!important; width:74px!important; max-width:74px!important; min-width:0!important; }
+                              header.topbar > .topbar-left > .mobile-menu-btn { width:74px!important; min-width:74px!important; max-width:74px!important; height:38px!important; min-height:38px!important; padding:0 4px!important; font-size:11px!important; }
+                              header.topbar > .user { flex:1 1 0!important; width:0!important; max-width:none!important; min-width:0!important; gap:4px!important; overflow:visible!important; }
+                              header.topbar .user #seamartRefreshBtn, header.topbar .user #smOrderNotifyBtn, header.topbar .user #mobileCartTrigger { flex:0 0 30px!important; width:30px!important; min-width:30px!important; max-width:30px!important; height:38px!important; min-height:38px!important; padding:0!important; }
+                              header.topbar .user .sm-order-notify-wrap { flex:0 0 30px!important; width:30px!important; min-width:30px!important; }
+                              header.topbar .user #shiftAction { flex:0 0 58px!important; width:58px!important; min-width:58px!important; max-width:58px!important; height:38px!important; min-height:38px!important; padding:0 2px!important; font-size:9px!important; }
+                            }
                             /* Final Android-only header fit using actual page selectors. */
                             @media screen and (max-width: 600px) {
                               header.topbar { display:flex!important; flex-flow:row nowrap!important; align-items:center!important; justify-content:space-between!important; gap:5px!important; width:100%!important; min-width:0!important; height:62px!important; min-height:62px!important; padding:6px 8px!important; overflow:hidden!important; }
