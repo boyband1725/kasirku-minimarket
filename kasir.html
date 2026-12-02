@@ -4425,6 +4425,20 @@ window.addEventListener('error', function(e) {
  border-color:#dce7f2!important;
 }
 .content{background:#f4f8fd!important}
+
+/* Final SeaMart blue-white controls: no green cashier action buttons */
+.topbar #shiftAction,
+.topbar button#shiftAction,
+.topbar .user #shiftAction{
+ background:#0756ad!important;
+ background-image:none!important;
+ color:#fff!important;
+ border:1px solid #0756ad!important;
+ box-shadow:0 2px 7px rgba(7,86,173,.18)!important;
+}
+.topbar #shiftAction:hover{background:#06458d!important;color:#fff!important}
+.topbar .user button:not(#shiftAction){background:#fff!important;color:#0756ad!important;border:1px solid #dce7f2!important}
+.launcher-admin-users{cursor:pointer!important;pointer-events:auto!important;position:relative;z-index:2}
 </style>
 </head>
 <body>
@@ -4463,7 +4477,7 @@ window.addEventListener('error', function(e) {
  <button class="launcher-row" onclick="openAppPage('aruskas')"><span>⇄</span><b>Arus Kas</b><i>›</i></button>
  <button class="launcher-row" onclick='openAppPage("pesanan")'><span>♧</span><b>Pesanan Online</b><i>›</i></button>
  <button class="launcher-row" onclick="openAppPage('pengaturan')"><span>⚙</span><b>Pengaturan &amp; Data</b><i>›</i></button>
- <button class="launcher-row launcher-admin-users" onclick="manageStoreUsers()"><span>♙</span><b>Administrator Pengguna</b><i>›</i></button>
+ <button class="launcher-row launcher-admin-users" onclick="window.manageStoreUsers()"><span>♙</span><b>Administrator Pengguna</b><i>›</i></button>
  <button class="launcher-row launcher-logout" onclick="logout()"><span>⇥</span><b>Logout</b><i>›</i></button>
 </nav>
 <div class="launcher-footer">Pilih menu untuk membuka halaman SeaMart</div></section></div>
@@ -4679,7 +4693,7 @@ async function finishSeaMartLogin(user){
  window.seamartSupabase=sb;window.seamartStoreId=member.data.store_id;window.seamartUserId=user.id;window.seamartCashFlowSyncReady=false;ensureSeaMartOrderRealtime(sb,member.data.store_id);
  const loginRoot=document.getElementById('loginroot');if(loginRoot){loginRoot.style.display='block';loginRoot.innerHTML='<div class="login-screen"><div class="login-card" style="max-width:440px"><div class="login-brand" aria-label="Logo SeaMart"><svg viewBox="0 0 250 76" role="img" aria-label="SeaMart"><defs><linearGradient id="seaGlowLogin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6ff43"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs><path d="M154 13 Q190 -5 225 14 Q194 10 168 29 Q178 10 154 13Z" fill="url(#seaGlowLogin)"/><path d="M8 64 Q110 48 239 65 Q160 57 8 73Z" fill="url(#seaGlowLogin)"/><text x="8" y="55" font-size="51" font-weight="800" fill="#087b43">Sea</text><text x="102" y="55" font-size="51" font-weight="800" fill="#075b36">Mart</text></svg></div><h2 style="margin:8px 0 4px">Login berhasil!</h2><p style="color:#64748b;font-size:13px;margin:0">Menyiapkan data toko sebelum masuk kasir</p><div id="seamartSyncProgress"></div></div></div>';}
 // Show the real admin page immediately; do not leave the temporary blank-dashboard fallback visible during cloud sync.
- currentUser={username:user.email||user.id,nama:user.user_metadata?.name||user.email||'Pengguna SeaMart',role:['owner','admin'].includes(String(member.data.role||'').toLowerCase())?'admin':'kasir'};
+ currentUser={username:user.email||user.id,nama:user.user_metadata?.name||user.email||'Pengguna SeaMart',role:['owner','admin','administrator','superadmin','pemilik'].includes(String(member.data.role||'').trim().toLowerCase())?'admin':'kasir'};
  const earlyApp=document.querySelector('.app');if(earlyApp)earlyApp.style.display='';
  const earlyLoginRoot=document.getElementById('loginroot');if(earlyLoginRoot){earlyLoginRoot.innerHTML='';earlyLoginRoot.style.display='none';}
  document.getElementById('sessionUser').textContent=currentUser.nama+' · '+(currentUser.role==='admin'?'Admin':'Kasir');
@@ -6750,6 +6764,7 @@ async function removeStoreMember(id){
  if(error){alert('Gagal menonaktifkan pengguna: '+error.message);return;}
  await loadStoreMembers();alert('Akses pengguna ke toko berhasil dinonaktifkan.');
 }
+window.manageStoreUsers=manageStoreUsers;
 async function accountSettings(){
  if(!currentUser){showLogin();return;}
  const sb=window.seamartSupabase;
