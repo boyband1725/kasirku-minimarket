@@ -6,6 +6,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.WindowManager
+import android.widget.FrameLayout
 import android.graphics.Color
 import androidx.core.view.WindowCompat
 import androidx.core.view.ViewCompat
@@ -31,7 +32,7 @@ class MainActivity : ComponentActivity() {
 
         // Draw edge-to-edge, then apply system-bar/keyboard insets directly to the WebView.
         // This prevents the page header and bottom catalog from sitting underneath Android bars.
-        WindowCompat.setDecorFitsSystemWindows(window, true)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         window.statusBarColor = Color.rgb(13, 91, 155)
         window.navigationBarColor = Color.rgb(245, 248, 251)
         WindowCompat.getInsetsController(window, window.decorView).apply {
@@ -585,9 +586,34 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        setContentView(webView)
-
-        // Android decor now lays the WebView below the status bar and above navigation bar.
+        // Draw edge-to-edge, but inset the WebView container itself so HTML never
+        // renders beneath Android's status bar, cutout, or navigation bar.
+        val root = FrameLayout(this).apply {
+            setBackgroundColor(Color.rgb(245, 248, 251))
+            clipToPadding = true
+            addView(
+                webView,
+                FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT,
+                    FrameLayout.LayoutParams.MATCH_PARENT
+                )
+            )
+        }
+        ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+            view.setPadding(
+                bars.left,
+                bars.top,
+                bars.right,
+                maxOf(bars.bottom, ime.bottom)
+            )
+            insets
+        }
+        setContentView(root)
+        ViewCompat.requestApplyInsets(root)
 
         // Buka halaman kasir SeaMart POS, bukan halaman toko online.
         webView.loadUrl("https://seamartstore.id/kasir")
