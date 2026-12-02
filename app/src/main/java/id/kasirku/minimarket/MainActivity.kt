@@ -628,7 +628,25 @@ class MainActivity : ComponentActivity() {
                               #cashierPage .product { padding: 7px !important; }
                               #cashierPage .product-name { font-size: 11px !important; }
                             }
-                            /* Odoo-inspired Android app bar: clean white navbar, compact controls, subtle divider. */
+                            /* Final Odoo toolbar correction: single menu icon, neutral white launcher button, Odoo purple actions. */
+                            @media screen and (max-width: 600px) {
+                              .topbar-left .mobile-menu-btn {
+                                flex:0 0 auto!important;
+                                width:auto!important; min-width:82px!important; max-width:92px!important;
+                                padding:0 10px!important;
+                                gap:7px!important;
+                                background:#fff!important;
+                                color:#374151!important;
+                                font-size:13px!important;
+                                font-weight:600!important;
+                                white-space:nowrap!important;
+                                border:1px solid #e5e7eb!important;
+                              }
+                              .topbar-left .mobile-menu-btn:before { content:none!important; display:none!important; }
+                              .topbar-left .mobile-menu-btn:after { content:none!important; display:none!important; }
+                              .topbar .user #seamartRefreshBtn:after { color:#714b67!important; }
+                            }
+/* Odoo-inspired Android app bar: clean white navbar, compact controls, subtle divider. */
                             @media screen and (max-width: 600px) {
                               .topbar { display:flex!important; align-items:center!important; justify-content:space-between!important; gap:8px!important; width:100%!important; height:58px!important; min-height:58px!important; padding:6px 10px!important; background:#fff!important; color:#374151!important; border:0!important; border-bottom:1px solid #e5e7eb!important; border-radius:0!important; box-shadow:0 1px 3px rgba(0,0,0,.06)!important; overflow:visible!important; }
                               .topbar-left { display:flex!important; align-items:center!important; flex:1 1 auto!important; min-width:0!important; width:auto!important; max-width:none!important; gap:10px!important; }
