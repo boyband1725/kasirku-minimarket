@@ -6976,6 +6976,39 @@ body:has(#odooPosLayout) #view #odooPosLayout #odooOrderPanel #cartScreenKeyboar
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./seamart-pwa-icon.svg">
 <link rel="apple-touch-icon" href="./seamart-pwa-icon.svg">
+
+<style id="seamart-launcher-final-compact">
+/* Final shared web + Android launcher: slim Odoo-style list, not oversized icon cards. */
+html body #appLauncherBackdrop{position:fixed!important;inset:56px 0 0!important;z-index:2147483000!important;display:none!important;align-items:flex-start!important;justify-content:center!important;padding:8px 10px 12px!important;background:rgba(15,23,42,.22)!important;overflow:auto!important;box-sizing:border-box!important;pointer-events:none!important}
+html body #appLauncherBackdrop.open{display:flex!important;pointer-events:auto!important}
+html body #appLauncherBackdrop .app-launcher{position:relative!important;inset:auto!important;top:auto!important;left:auto!important;width:min(390px,calc(100vw - 20px))!important;max-width:390px!important;max-height:72vh!important;min-height:0!important;margin:0 auto!important;padding:8px 10px!important;border:1px solid #e3e8ef!important;border-radius:12px!important;background:#fff!important;box-shadow:0 12px 28px rgba(15,35,65,.18)!important;overflow-x:hidden!important;overflow-y:auto!important;box-sizing:border-box!important;pointer-events:auto!important}
+html body #appLauncherBackdrop .launcher-brand{height:36px!important;min-height:36px!important;display:flex!important;align-items:center!important;gap:8px!important;padding:0 2px 6px!important;margin:0 0 3px!important;border-bottom:1px solid #e8edf3!important;color:#163b70!important}
+html body #appLauncherBackdrop .launcher-brandmark{width:26px!important;height:26px!important;flex:0 0 26px!important;border-radius:7px!important;font-size:16px!important}
+html body #appLauncherBackdrop .launcher-brand strong{font-size:14px!important}
+html body #appLauncherBackdrop .launcher-close{width:27px!important;height:27px!important;min-width:27px!important;padding:0!important;margin-left:auto!important}
+html body #appLauncherBackdrop .launcher-list{display:flex!important;flex-direction:column!important;gap:0!important}
+html body #appLauncherBackdrop .launcher-row{width:100%!important;min-height:34px!important;height:auto!important;display:flex!important;align-items:center!important;gap:9px!important;padding:4px 7px!important;margin:0!important;border:0!important;border-bottom:1px solid #edf0f4!important;border-radius:0!important;background:#fff!important;color:#26364a!important;text-align:left!important;box-shadow:none!important;pointer-events:auto!important;touch-action:manipulation!important}
+html body #appLauncherBackdrop .launcher-row:last-child{border-bottom:0!important}
+html body #appLauncherBackdrop .launcher-row>span{width:23px!important;flex:0 0 23px!important;text-align:center!important;color:#1268bd!important;font-size:16px!important;line-height:1!important}
+html body #appLauncherBackdrop .launcher-row b{flex:1!important;font-size:12px!important;line-height:1.2!important;font-weight:650!important}
+html body #appLauncherBackdrop .launcher-row i{font-style:normal!important;color:#8995a4!important;font-size:19px!important;line-height:1!important}
+html body #appLauncherBackdrop .launcher-row:hover,html body #appLauncherBackdrop .launcher-row.active{background:#edf5ff!important;border-radius:7px!important;color:#0759aa!important}
+@media(max-width:600px){html body #appLauncherBackdrop{inset:56px 0 0!important;padding:6px 8px 10px!important}html body #appLauncherBackdrop .app-launcher{width:100%!important;max-width:390px!important;max-height:68vh!important;padding:7px 9px!important}html body #appLauncherBackdrop .launcher-row{min-height:33px!important;padding:4px 6px!important}}
+</style>
+<script id="seamart-launcher-final-events">
+(function(){
+ if(window.__seamartLauncherFinalEvents)return;window.__seamartLauncherFinalEvents=true;
+ function close(){var root=document.getElementById('appLauncherBackdrop');if(root){root.classList.remove('open');root.setAttribute('aria-hidden','true')}}
+ document.addEventListener('click',function(e){
+  var root=document.getElementById('appLauncherBackdrop');if(!root||!root.classList.contains('open'))return;
+  if(e.target===root){close();return}
+  var row=e.target.closest('#appLauncherBackdrop .launcher-row');
+  if(row){setTimeout(close,100)}
+ },true);
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()},true);
+})();
+</script>
+
 </head>
 <body>
 <div class="app">
