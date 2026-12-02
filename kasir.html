@@ -6894,10 +6894,27 @@ async function manageStoreUsers(){
 }
 async function loadStoreMembers(){
  const sb=window.seamartSupabase,store=window.seamartStoreId,root=document.getElementById('storeUsersTable');
- if(!root||!sb||!store)return;
+ if(!root)return;
+ if(!sb||!store){root.textContent='Sesi toko belum terhubung. Silakan login ulang.';return;}
  root.textContent='Memuat daftar pengguna…';
- const {data,error}=await sb.from('store_members').select('user_id,role').eq('store_id',store).order('role');
- if(error){root.textContent='Gagal memuat pengguna: '+error.message;return;}
+ let data=null,lastError=null;
+ for(let attempt=1;attempt<=3;attempt++){
+  try{
+   const result=await sb.from('store_members').select('user_id,role').eq('store_id',store).order('role');
+   if(result.error)throw result.error;
+   data=result.data||[];lastError=null;break;
+  }catch(e){
+   lastError=e;
+   if(attempt<3)await new Promise(resolve=>setTimeout(resolve,700*attempt));
+  }
+ }
+ if(lastError){
+  const message=String(lastError.message||lastError);
+  const networkError=/failed to fetch|networkerror|load failed|fetch failed/i.test(message);
+  root.textContent=networkError?'Koneksi ke server Supabase gagal setelah 3 percobaan. Periksa internet HP dan status proyek Supabase.':'Gagal memuat pengguna: '+message;
+  const retry=document.createElement('button');retry.type='button';retry.className='btn-light';retry.textContent='Coba lagi';retry.onclick=loadStoreMembers;root.appendChild(retry);
+  return;
+ }
  const rows=data||[];
  if(!rows.length){root.textContent='Belum ada pengguna terdaftar.';return;}
  root.innerHTML='<div class="tablewrap store-users-wrap"><table class="store-users-table"><thead><tr><th>User ID</th><th>Peran</th><th>Aksi</th></tr></thead><tbody>'+rows.map(m=>'<tr><td data-label="User ID"><code>'+esc(m.user_id)+'</code>'+(m.user_id===window.seamartUserId?' <b>(Anda)</b>':'')+'</td><td data-label="Peran"><select class="field store-member-role" id="memberRole_'+esc(m.user_id)+'" '+(m.role==='owner'||m.user_id===window.seamartUserId?'disabled':'')+'><option value="kasir" '+(m.role==='kasir'?'selected':'')+'>Kasir</option><option value="admin" '+(m.role==='admin'?'selected':'')+'>Administrator</option><option value="owner" '+(m.role==='owner'?'selected':'')+'>Pemilik</option></select></td><td data-label="Aksi"><div class="store-member-actions"><button class="btn-light store-member-save" '+(m.role==='owner'||m.user_id===window.seamartUserId?'disabled':'')+' onclick="updateStoreMemberRole(\''+esc(m.user_id)+'\')">Simpan</button><button class="btn-light store-member-disable" '+(m.role==='owner'||m.user_id===window.seamartUserId?'disabled':'')+' onclick="removeStoreMember(\''+esc(m.user_id)+'\')">Nonaktifkan</button></div></td></tr>').join('')+'</tbody></table></div>'
