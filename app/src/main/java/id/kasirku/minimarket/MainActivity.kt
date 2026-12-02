@@ -648,55 +648,73 @@ class MainActivity : ComponentActivity() {
                               #cashierPage .product { padding: 7px !important; }
                               #cashierPage .product-name { font-size: 11px !important; }
                             }
-                            /* Android launcher overlay: compact floating panel, dismissible backdrop. */
-                            @media screen and (max-width: 600px) {
+                            /* Android launcher: compact floating Odoo-style menu. */
+                            @media screen and (max-width: 850px) {
                               #appLauncherBackdrop {
                                 position:fixed!important;
-                                inset:calc(env(safe-area-inset-top, 0px) + 64px) 0 0!important;
-                                padding:8px 16px 12px!important;
+                                inset:0!important;
+                                z-index:9999!important;
                                 display:flex!important;
                                 align-items:flex-start!important;
                                 justify-content:center!important;
-                                overflow-y:auto!important;
-                                background:rgba(15,23,42,.22)!important;
+                                padding:calc(env(safe-area-inset-top, 0px) + 72px) 12px 12px!important;
+                                overflow:auto!important;
+                                pointer-events:auto!important;
+                                background:rgba(15,23,42,.20)!important;
                               }
                               #appLauncherBackdrop.hidden { display:none!important; }
                               #appLauncherBackdrop .app-launcher-panel {
-                                width:calc(100% - 12px)!important;
-                                max-width:430px!important;
-                                max-height:54vh!important;
+                                box-sizing:border-box!important;
+                                width:100%!important;
+                                max-width:420px!important;
+                                height:auto!important;
+                                max-height:42vh!important;
+                                min-height:0!important;
                                 margin:0 auto!important;
-                                padding:10px 10px 8px!important;
+                                padding:9px 9px 7px!important;
                                 border:1px solid #e1e5e9!important;
-                                border-radius:11px!important;
-                                box-shadow:0 6px 18px rgba(15,23,42,.14)!important;
+                                border-radius:10px!important;
+                                box-shadow:0 5px 16px rgba(15,23,42,.14)!important;
                                 overflow-y:auto!important;
+                                pointer-events:auto!important;
                               }
                               #appLauncherBackdrop .launcher-section-title {
-                                font-size:10px!important; margin:0 5px 5px!important; letter-spacing:.6px!important;
+                                font-size:9px!important;
+                                margin:0 4px 4px!important;
+                                letter-spacing:.6px!important;
                               }
                               #appLauncherBackdrop .launcher-grid {
-                                grid-template-columns:repeat(3,minmax(0,1fr))!important; gap:4px!important;
+                                display:grid!important;
+                                grid-template-columns:repeat(4,minmax(0,1fr))!important;
+                                gap:3px!important;
                               }
                               #appLauncherBackdrop .launcher-app {
-                                min-width:0!important; min-height:66px!important; gap:3px!important;
-                                padding:4px 2px!important; border-radius:7px!important;
-                                font-size:10px!important; line-height:1.15!important;
+                                box-sizing:border-box!important;
+                                min-width:0!important;
+                                min-height:55px!important;
+                                gap:3px!important;
+                                padding:3px 1px!important;
+                                border-radius:6px!important;
+                                font-size:9px!important;
+                                line-height:1.1!important;
                               }
                               #appLauncherBackdrop .launcher-icon {
-                                width:34px!important; height:34px!important; border-radius:9px!important;
+                                width:27px!important;
+                                height:27px!important;
+                                border-radius:7px!important;
                               }
-                              #appLauncherBackdrop .launcher-icon svg { width:22px!important; height:22px!important; }
+                              #appLauncherBackdrop .launcher-icon svg {
+                                width:18px!important;
+                                height:18px!important;
+                              }
+                              #appLauncherBackdrop .launcher-divider {
+                                margin:5px 0!important;
+                              }
                               #appLauncherBackdrop .app-launcher-panel > :last-child {
-                                margin-top:5px!important; padding-top:5px!important; font-size:10px!important;
+                                margin-top:4px!important;
+                                padding-top:4px!important;
+                                font-size:9px!important;
                               }
-                            }
-                            @media screen and (max-width: 380px) {
-                              #appLauncherBackdrop { padding-left:10px!important; padding-right:10px!important; }
-                              #appLauncherBackdrop .app-launcher-panel { max-height:50vh!important; padding:8px 7px 6px!important; }
-                              #appLauncherBackdrop .launcher-app { min-height:60px!important; font-size:9px!important; }
-                              #appLauncherBackdrop .launcher-icon { width:30px!important; height:30px!important; }
-                              #appLauncherBackdrop .launcher-icon svg { width:20px!important; height:20px!important; }
                             }
 /* Final Odoo toolbar correction: single menu icon, neutral white launcher button, Odoo purple actions. */
                             @media screen and (max-width: 600px) {
@@ -771,7 +789,7 @@ class MainActivity : ComponentActivity() {
         // Draw edge-to-edge, but inset the WebView container itself so HTML never
         // renders beneath Android's status bar, cutout, or navigation bar.
         val root = FrameLayout(this).apply {
-            setBackgroundColor(Color.rgb(113, 75, 103)) // Odoo-inspired status bar backdrop
+            setBackgroundColor(Color.rgb(13, 71, 161)) // Lotte Mart blue status bar backdrop
             clipToPadding = true
             addView(
                 webView,
