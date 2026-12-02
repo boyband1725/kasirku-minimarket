@@ -232,6 +232,212 @@ class MainActivity : ComponentActivity() {
                                 -webkit-overflow-scrolling: touch !important;
                               }
                             }
+
+                            /* Dashboard + header khusus APK Android; tidak mengubah website PC/browser. */
+                            @media screen and (max-width: 600px) {
+                              html, body {
+                                min-height: 100% !important;
+                                overflow-x: hidden !important;
+                              }
+                              body { padding-bottom: 0 !important; }
+                              .topbar {
+                                display: flex !important;
+                                flex-wrap: nowrap !important;
+                                align-items: center !important;
+                                justify-content: space-between !important;
+                                gap: 4px !important;
+                                width: 100% !important;
+                                min-width: 0 !important;
+                                min-height: 58px !important;
+                                height: auto !important;
+                                padding: 7px 7px !important;
+                                overflow: visible !important;
+                              }
+                              .topbar-left {
+                                display: flex !important;
+                                flex: 0 1 auto !important;
+                                min-width: 0 !important;
+                                gap: 4px !important;
+                              }
+                              .topbar-left .mobile-menu-btn {
+                                flex: 0 1 auto !important;
+                                width: auto !important;
+                                min-width: 76px !important;
+                                max-width: 104px !important;
+                                height: 40px !important;
+                                min-height: 40px !important;
+                                padding: 0 9px !important;
+                                border-radius: 10px !important;
+                                font-size: 11px !important;
+                                white-space: nowrap !important;
+                              }
+                              .topbar .user {
+                                display: flex !important;
+                                flex: 1 1 auto !important;
+                                min-width: 0 !important;
+                                width: auto !important;
+                                justify-content: flex-end !important;
+                                align-items: center !important;
+                                flex-wrap: nowrap !important;
+                                gap: 4px !important;
+                                overflow: visible !important;
+                              }
+                              .topbar .user #seamartRefreshBtn,
+                              .topbar .user .sm-order-notify-btn,
+                              .topbar .user #shiftAction,
+                              .topbar .user #mobileCartTrigger {
+                                flex: 0 0 38px !important;
+                                width: 38px !important;
+                                min-width: 38px !important;
+                                max-width: 38px !important;
+                                height: 40px !important;
+                                min-height: 40px !important;
+                                padding: 0 !important;
+                                display: inline-flex !important;
+                                align-items: center !important;
+                                justify-content: center !important;
+                                border-radius: 10px !important;
+                                font-size: 0 !important;
+                                line-height: 1 !important;
+                                white-space: nowrap !important;
+                              }
+                              .topbar .user #seamartRefreshBtn::first-letter,
+                              .topbar .user .sm-order-notify-btn span,
+                              .topbar .user #mobileCartTrigger span {
+                                font-size: 19px !important;
+                              }
+                              .topbar .user #shiftAction {
+                                flex-basis: 70px !important;
+                                width: 70px !important;
+                                min-width: 70px !important;
+                                max-width: 70px !important;
+                                padding: 0 4px !important;
+                                font-size: 9px !important;
+                                white-space: normal !important;
+                                text-align: center !important;
+                              }
+                              .topbar .user #mobileCartTrigger b {
+                                position: absolute !important;
+                                top: -4px !important;
+                                right: -3px !important;
+                                min-width: 15px !important;
+                                height: 15px !important;
+                                padding: 0 3px !important;
+                                border-radius: 20px !important;
+                                font-size: 9px !important;
+                                line-height: 15px !important;
+                              }
+                              .topbar .user #mobileCartTrigger { position: relative !important; }
+                              .topbar .user #seamartRefreshStatus,
+                              .topbar .user #sessionUser,
+                              .topbar .user #sessionAvatar,
+                              .topbar .user button[onclick="accountSettings()"],
+                              .topbar .user button[onclick="logout()"] {
+                                display: none !important;
+                              }
+                              main.main {
+                                width: 100% !important;
+                                min-width: 0 !important;
+                                max-width: 100% !important;
+                                padding-bottom: 0 !important;
+                                overflow-x: hidden !important;
+                              }
+                              #view {
+                                width: 100% !important;
+                                min-width: 0 !important;
+                                max-width: 100% !important;
+                                padding: 16px 12px calc(118px + env(safe-area-inset-bottom, 0px)) !important;
+                                overflow: visible !important;
+                              }
+                              #view .pagehead {
+                                display: flex !important;
+                                align-items: flex-start !important;
+                                flex-direction: column !important;
+                                gap: 9px !important;
+                                margin: 0 0 16px !important;
+                                width: 100% !important;
+                              }
+                              #view .pagehead h1 {
+                                font-size: 23px !important;
+                                line-height: 1.2 !important;
+                                overflow-wrap: anywhere !important;
+                              }
+                              #view .pagehead .toolbar {
+                                display: flex !important;
+                                width: 100% !important;
+                                align-items: center !important;
+                                flex-wrap: wrap !important;
+                                gap: 8px !important;
+                                margin: 0 !important;
+                              }
+                              #view .pagehead .toolbar .pill {
+                                max-width: 100% !important;
+                                overflow-wrap: anywhere !important;
+                              }
+                              #view .pagehead .toolbar .btn-primary {
+                                flex: 1 1 150px !important;
+                                min-height: 42px !important;
+                              }
+                              #view .cards {
+                                display: grid !important;
+                                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                                gap: 9px !important;
+                                width: 100% !important;
+                                margin-bottom: 12px !important;
+                              }
+                              #view .stat {
+                                min-width: 0 !important;
+                                min-height: 132px !important;
+                                padding: 13px !important;
+                                border-radius: 18px !important;
+                                overflow: hidden !important;
+                              }
+                              #view .stat-top {
+                                align-items: flex-start !important;
+                                gap: 5px !important;
+                                font-size: 12px !important;
+                                line-height: 1.3 !important;
+                                overflow-wrap: anywhere !important;
+                              }
+                              #view .stat strong {
+                                display: block !important;
+                                margin-top: 10px !important;
+                                font-size: clamp(18px, 5vw, 23px) !important;
+                                line-height: 1.2 !important;
+                                overflow-wrap: anywhere !important;
+                                word-break: break-word !important;
+                              }
+                              #view .stat small {
+                                display: block !important;
+                                margin-top: 6px !important;
+                                font-size: 11px !important;
+                                line-height: 1.3 !important;
+                                overflow-wrap: anywhere !important;
+                              }
+                              #view .grid2 {
+                                display: grid !important;
+                                grid-template-columns: minmax(0, 1fr) !important;
+                                gap: 12px !important;
+                                width: 100% !important;
+                                margin-top: 12px !important;
+                              }
+                              #view .grid2 > .panel {
+                                min-width: 0 !important;
+                                width: 100% !important;
+                                padding: 14px !important;
+                                border-radius: 16px !important;
+                                overflow: hidden !important;
+                              }
+                              #view .grid2 > .panel h3 {
+                                font-size: 15px !important;
+                                line-height: 1.35 !important;
+                              }
+                              #view .tablewrap {
+                                max-width: 100% !important;
+                                overflow-x: auto !important;
+                                -webkit-overflow-scrolling: touch !important;
+                              }
+                            }
                             @media screen and (max-width: 380px) {
                               #cashierPage .product img,
                               #cashierPage .product-image,
