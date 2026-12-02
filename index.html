@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SeaMart POS — Web</title>
 <style>
 :root{--ink:#20252b;--muted:#77808b;--line:#e8ebef;--bg:#f5f7f9;--green:#16845b;--green2:#e8f5ef;--nav:#202a34;--white:#fff;--shadow:0 5px 22px #17212b0b}
@@ -6946,6 +6946,72 @@ body:has(#odooPosLayout) #view #odooPosLayout #odooOrderPanel #cartScreenKeyboar
     height: 48px !important;
     margin: 0 !important;
   }
+}
+</style>
+
+
+<style id="seamart-android-dashboard-safe-layout-v1">
+/* Android phone/tablet only: safe system bars, responsive header and scrollable dashboard.
+   Desktop/PC layout is intentionally untouched. */
+@media screen and (max-width:900px) and (pointer:coarse){
+ html{min-height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+ body{min-height:100vh;min-height:100svh;overflow-x:hidden;overflow-y:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+ body .app{display:block!important;width:100%!important;min-height:100vh!important;min-height:100svh!important;height:auto!important;max-height:none!important;overflow:visible!important}
+ body .main{display:block!important;width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;overflow:visible!important}
+ body .main>.topbar{
+  position:sticky!important;top:env(safe-area-inset-top,0px)!important;z-index:40!important;
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;
+  gap:7px!important;width:100%!important;height:auto!important;min-height:56px!important;
+  padding:7px 10px!important;box-sizing:border-box!important;overflow:visible!important
+ }
+ body .topbar-left{display:flex!important;flex:0 0 auto!important;align-items:center!important;gap:6px!important;min-width:0!important}
+ body .topbar-left .crumb{display:none!important}
+ body .topbar .mobile-menu-btn{display:flex!important;align-items:center!important;justify-content:center!important;min-height:42px!important;padding:8px 12px!important;white-space:nowrap!important}
+ body .topbar>.user{
+  display:flex!important;flex:1 1 220px!important;flex-wrap:wrap!important;align-items:center!important;
+  justify-content:flex-end!important;gap:6px!important;min-width:0!important;width:auto!important;
+  overflow:visible!important
+ }
+ body .topbar .user>#seamartRefreshBtn,
+ body .topbar .user>#smOrderNotifyBtn,
+ body .topbar .user>#shiftAction,
+ body .topbar .user>#mobileCartTrigger{flex:0 0 auto!important;min-width:40px!important;min-height:42px!important;margin:0!important}
+ body .topbar .user>#seamartRefreshStatus,
+ body .topbar .user>#sessionUser,
+ body .topbar .user>button[onclick="accountSettings()"],
+ body .topbar .user>button[onclick="logout()"],
+ body .topbar .user>#sessionAvatar{display:none!important}
+ body .topbar .sm-order-notify-wrap{flex:0 0 auto!important}
+ body .topbar .sm-order-notify-btn{width:44px!important;height:42px!important;padding:6px!important}
+ body .topbar .user>#shiftAction{padding:8px 11px!important;font-size:12px!important;white-space:nowrap!important}
+ body .topbar .user>#mobileCartTrigger{width:44px!important;height:42px!important}
+ body .main>.content{
+  display:block!important;width:100%!important;max-width:none!important;min-width:0!important;
+  height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
+  padding:16px 12px calc(42px + env(safe-area-inset-bottom,0px))!important;
+  margin:0!important;box-sizing:border-box!important
+ }
+ body #view{display:block!important;width:100%!important;min-width:0!important;height:auto!important;overflow:visible!important}
+ body #view>.pagehead{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;width:100%!important}
+ body #view>.pagehead h1{font-size:clamp(23px,6vw,30px)!important;line-height:1.2!important;overflow-wrap:anywhere}
+ body #view>.pagehead .toolbar{display:flex!important;flex-wrap:wrap!important;align-items:center!important;width:100%!important;gap:8px!important}
+ body #view>.pagehead .toolbar>.pill{max-width:100%!important;white-space:normal!important}
+ body #view>.pagehead .toolbar>button{flex:1 1 160px!important;min-height:46px!important}
+ body #view>.cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;width:100%!important}
+ body #view .stat{min-width:0!important;padding:14px!important;overflow-wrap:anywhere!important}
+ body #view .stat strong{font-size:clamp(18px,5vw,24px)!important;line-height:1.25!important;overflow-wrap:anywhere!important}
+ body #view .stat-top{font-size:12px!important;line-height:1.35!important;gap:5px!important}
+ body #view .grid2{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;width:100%!important}
+ body #view .panel{width:100%!important;min-width:0!important;margin:0 0 12px!important;box-sizing:border-box!important}
+ body #view .panel>div[style*="height:190px"]{min-width:0!important;max-width:100%!important;overflow:hidden!important}
+}
+@media screen and (max-width:420px) and (pointer:coarse){
+ body .main>.topbar{padding-left:8px!important;padding-right:8px!important;gap:5px!important}
+ body .topbar .user{flex-basis:180px!important;gap:5px!important}
+ body .topbar .user>#shiftAction{font-size:11px!important;padding:7px 8px!important}
+ body .main>.content{padding-left:10px!important;padding-right:10px!important}
+ body #view>.cards{gap:8px!important}
+ body #view .stat{padding:12px!important}
 }
 </style>
 
