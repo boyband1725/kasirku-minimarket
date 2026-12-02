@@ -2,6 +2,7 @@ name: Build SeaMart POS Baru APK
 on:
   push:
     branches: [seamart-apk-html-baru]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
