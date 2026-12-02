@@ -1,4 +1,5 @@
 name: Deploy SeaMart POS to GitHub Pages
+# Redeploy auto-close administrator menu fix.
 # Redeploy mobile administrator layout and blue cashier button fixes.
 # Trigger deployment after the administrator-menu and blue-header correction.
 
