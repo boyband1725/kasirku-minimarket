@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity() {
 
         // Draw edge-to-edge, then apply system-bar/keyboard insets directly to the WebView.
         // This prevents the page header and bottom catalog from sitting underneath Android bars.
-        WindowCompat.setDecorFitsSystemWindows(window, false)
+        WindowCompat.setDecorFitsSystemWindows(window, true)
         window.statusBarColor = Color.rgb(13, 91, 155)
         window.navigationBarColor = Color.rgb(245, 248, 251)
         WindowCompat.getInsetsController(window, window.decorView).apply {
@@ -525,38 +525,22 @@ class MainActivity : ComponentActivity() {
                                 color: #0758c7 !important;
                               }
                             }
-                            /* Android status-bar safe header: keep app controls below system icons. */
+                            /* Android WebView header layout; native window insets reserve status/navigation bars. */
                             @media screen and (max-width: 600px) {
-                              header.topbar {
-                                box-sizing:border-box!important;
-                                height:86px!important;
-                                min-height:86px!important;
-                                padding:26px 8px 6px!important;
-                                overflow:visible!important;
-                              }
-                              header.topbar > .topbar-left { flex:0 0 74px!important; width:74px!important; max-width:74px!important; min-width:0!important; }
-                              header.topbar > .topbar-left > .mobile-menu-btn { width:74px!important; min-width:74px!important; max-width:74px!important; height:38px!important; min-height:38px!important; padding:0 4px!important; font-size:11px!important; }
-                              header.topbar > .user { flex:1 1 0!important; width:0!important; max-width:none!important; min-width:0!important; gap:4px!important; overflow:visible!important; }
-                              header.topbar .user #seamartRefreshBtn, header.topbar .user #smOrderNotifyBtn, header.topbar .user #mobileCartTrigger { flex:0 0 30px!important; width:30px!important; min-width:30px!important; max-width:30px!important; height:38px!important; min-height:38px!important; padding:0!important; }
-                              header.topbar .user .sm-order-notify-wrap { flex:0 0 30px!important; width:30px!important; min-width:30px!important; }
-                              header.topbar .user #shiftAction { flex:0 0 58px!important; width:58px!important; min-width:58px!important; max-width:58px!important; height:38px!important; min-height:38px!important; padding:0 2px!important; font-size:9px!important; }
+                              .topbar { box-sizing:border-box!important; display:flex!important; flex-flow:row nowrap!important; align-items:center!important; justify-content:space-between!important; gap:5px!important; width:100%!important; min-width:0!important; height:62px!important; min-height:62px!important; padding:6px 8px!important; overflow:hidden!important; }
+                              .topbar-left { flex:0 0 82px!important; width:82px!important; min-width:0!important; max-width:82px!important; }
+                              .topbar-left .mobile-menu-btn { display:inline-flex!important; align-items:center!important; justify-content:center!important; width:82px!important; min-width:82px!important; max-width:82px!important; height:40px!important; min-height:40px!important; padding:0 5px!important; font-size:12px!important; white-space:nowrap!important; }
+                              .topbar-left .mobile-menu-btn:after { content:none!important; display:none!important; }
+                              .topbar .user { display:flex!important; flex:1 1 0!important; width:0!important; min-width:0!important; max-width:none!important; justify-content:flex-end!important; align-items:center!important; flex-wrap:nowrap!important; gap:4px!important; overflow:hidden!important; }
+                              .topbar .user #seamartRefreshStatus, .topbar .user #sessionUser, .topbar .user #sessionAvatar, .topbar .user button[onclick='accountSettings()'], .topbar .user button[onclick='logout()'] { display:none!important; }
+                              .topbar .user #seamartRefreshBtn, .topbar .user #smOrderNotifyBtn, .topbar .user #mobileCartTrigger { display:inline-flex!important; position:relative!important; flex:0 0 34px!important; width:34px!important; min-width:34px!important; max-width:34px!important; height:40px!important; min-height:40px!important; padding:0!important; margin:0!important; align-items:center!important; justify-content:center!important; border-radius:9px!important; font-size:19px!important; line-height:1!important; white-space:nowrap!important; }
+                              .topbar .user #seamartRefreshBtn { font-size:0!important; }
+                              .topbar .user #seamartRefreshBtn:after { content:'↻'; font-size:23px!important; }
+                              .topbar .user .sm-order-notify-wrap { display:block!important; position:static!important; flex:0 0 34px!important; width:34px!important; min-width:34px!important; }
+                              .topbar .user #shiftAction { display:inline-flex!important; flex:0 1 66px!important; width:66px!important; min-width:58px!important; max-width:66px!important; height:40px!important; min-height:40px!important; padding:0 3px!important; justify-content:center!important; align-items:center!important; font-size:9px!important; line-height:1.1!important; white-space:normal!important; text-align:center!important; }
+                              .topbar .user #mobileCartTrigger b { position:absolute!important; top:-3px!important; right:-3px!important; min-width:15px!important; height:15px!important; margin:0!important; padding:0 3px!important; font-size:9px!important; line-height:15px!important; }
                             }
-                            /* Final Android-only header fit using actual page selectors. */
-                            @media screen and (max-width: 600px) {
-                              header.topbar { display:flex!important; flex-flow:row nowrap!important; align-items:center!important; justify-content:space-between!important; gap:5px!important; width:100%!important; min-width:0!important; height:62px!important; min-height:62px!important; padding:6px 8px!important; overflow:hidden!important; }
-                              header.topbar > .topbar-left { flex:0 0 82px!important; width:82px!important; min-width:0!important; max-width:82px!important; }
-                              header.topbar .mobile-menu-btn { width:100%!important; min-width:0!important; max-width:none!important; height:40px!important; min-height:40px!important; padding:0 5px!important; font-size:11px!important; white-space:nowrap!important; }
-                              header.topbar > .user { display:flex!important; flex:1 1 auto!important; width:auto!important; min-width:0!important; max-width:calc(100% - 87px)!important; justify-content:flex-end!important; align-items:center!important; flex-wrap:nowrap!important; gap:4px!important; overflow:hidden!important; }
-                              header.topbar .user #seamartRefreshStatus, header.topbar .user #sessionUser, header.topbar .user #sessionAvatar, header.topbar .user button[onclick='accountSettings()'], header.topbar .user button[onclick='logout()'] { display:none!important; }
-                              header.topbar .user #seamartRefreshBtn, header.topbar .user #smOrderNotifyBtn, header.topbar .user #mobileCartTrigger { display:inline-flex!important; position:relative!important; flex:0 0 34px!important; width:34px!important; min-width:34px!important; max-width:34px!important; height:40px!important; min-height:40px!important; padding:0!important; margin:0!important; align-items:center!important; justify-content:center!important; border-radius:9px!important; font-size:19px!important; line-height:1!important; white-space:nowrap!important; }
-                              header.topbar .user #seamartRefreshBtn { font-size:0!important; }
-                              header.topbar .user #seamartRefreshBtn:after { content:'↻'; font-size:23px!important; }
-                              header.topbar .user .sm-order-notify-wrap { display:block!important; position:static!important; flex:0 0 34px!important; width:34px!important; min-width:34px!important; }
-                              header.topbar .user #shiftAction { display:inline-flex!important; flex:0 1 66px!important; width:66px!important; min-width:58px!important; max-width:66px!important; height:40px!important; min-height:40px!important; padding:0 3px!important; justify-content:center!important; align-items:center!important; font-size:9px!important; line-height:1.1!important; white-space:normal!important; text-align:center!important; }
-                              header.topbar .user #mobileCartTrigger b { position:absolute!important; top:-3px!important; right:-3px!important; min-width:15px!important; height:15px!important; margin:0!important; padding:0 3px!important; font-size:9px!important; line-height:15px!important; }
-                              #view { padding-bottom:calc(150px + env(safe-area-inset-bottom, 0px))!important; }
-                            }
-                            @media screen and (max-width: 360px) { header.topbar > .topbar-left { flex-basis:68px!important; width:68px!important; max-width:68px!important; } header.topbar > .user { max-width:calc(100% - 73px)!important; } header.topbar .user #shiftAction { flex-basis:56px!important; width:56px!important; min-width:54px!important; max-width:56px!important; font-size:8px!important; } }
+                            @media screen and (max-width: 360px) { .topbar-left { flex-basis:70px!important; width:70px!important; max-width:70px!important; } .topbar-left .mobile-menu-btn { width:70px!important; min-width:70px!important; max-width:70px!important; } .topbar .user #shiftAction { flex-basis:54px!important; width:54px!important; min-width:54px!important; max-width:54px!important; font-size:8px!important; } }
                             @media screen and (max-width: 380px) {
                               #cashierPage .product img,
                               #cashierPage .product-image,
@@ -603,22 +587,7 @@ class MainActivity : ComponentActivity() {
 
         setContentView(webView)
 
-        // Keep the WebView content inside the real usable screen area on Android.
-        // Include display cutouts and the keyboard so the top header/bottom content remain visible.
-        ViewCompat.setOnApplyWindowInsetsListener(webView) { view, insets ->
-            val safeArea = insets.getInsets(
-                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
-            )
-            val keyboard = insets.getInsets(WindowInsetsCompat.Type.ime())
-            view.setPadding(
-                safeArea.left,
-                safeArea.top,
-                safeArea.right,
-                maxOf(safeArea.bottom, keyboard.bottom)
-            )
-            insets
-        }
-        ViewCompat.requestApplyInsets(webView)
+        // Android decor now lays the WebView below the status bar and above navigation bar.
 
         // Buka halaman kasir SeaMart POS, bukan halaman toko online.
         webView.loadUrl("https://seamartstore.id/kasir")
