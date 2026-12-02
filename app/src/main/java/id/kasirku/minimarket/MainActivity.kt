@@ -902,6 +902,18 @@ class MainActivity : ComponentActivity() {
                             #appLauncherBackdrop .launcher-row>span { width:23px!important; flex:0 0 23px!important; font-size:16px!important; }
                             #appLauncherBackdrop .launcher-row b { font-size:11.5px!important; }
                             #appLauncherBackdrop .launcher-row i { font-size:18px!important; }
+                            /* Final compact Odoo-style launcher sizing for APK */
+                            #appLauncherBackdrop { inset:56px 0 0!important; padding:7px 10px 10px!important; align-items:flex-start!important; justify-content:flex-start!important; }
+                            #appLauncherBackdrop .app-launcher { position:relative!important; top:8px!important; left:10px!important; width:min(320px,calc(100vw - 20px))!important; max-width:320px!important; max-height:min(66dvh,470px)!important; min-height:0!important; padding:8px 10px 7px!important; border-radius:13px!important; overflow-y:auto!important; }
+                            #appLauncherBackdrop .launcher-brand { height:36px!important; min-height:36px!important; padding:0 2px 5px!important; margin:0 0 3px!important; }
+                            #appLauncherBackdrop .launcher-brandmark { width:26px!important; height:26px!important; flex:0 0 26px!important; font-size:15px!important; }
+                            #appLauncherBackdrop .launcher-brand strong { font-size:14px!important; }
+                            #appLauncherBackdrop .launcher-close { width:27px!important; height:27px!important; min-width:27px!important; min-height:27px!important; font-size:19px!important; }
+                            #appLauncherBackdrop .launcher-row { height:35px!important; min-height:35px!important; padding:3px 6px!important; gap:8px!important; border-radius:0!important; touch-action:manipulation!important; }
+                            #appLauncherBackdrop .launcher-row>span { width:23px!important; flex:0 0 23px!important; font-size:16px!important; }
+                            #appLauncherBackdrop .launcher-row b { font-size:12px!important; font-weight:650!important; }
+                            #appLauncherBackdrop .launcher-row i { font-size:17px!important; }
+                            #appLauncherBackdrop .launcher-list { display:flex!important; flex-direction:column!important; gap:0!important; }
                             body.launcher-open { overflow:hidden!important; }
 
 
