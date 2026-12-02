@@ -13529,6 +13529,10 @@ function showCashierShiftHistory(){
  const body=rows.length?rows.map(sh=>{const sales=db.sales.filter(x=>x.shiftId===sh.id||(!x.shiftId&&new Date(x.at||x.time).getTime()>=new Date(sh.openedAt).getTime()&&(!sh.closedAt||new Date(x.at||x.time).getTime()<=new Date(sh.closedAt).getTime())));const total=sh.totalSales!=null?Number(sh.totalSales):sales.reduce((sum,x)=>sum+Number(x.total||0),0);return `<tr><td>${esc(sh.username||'-')}</td><td>${esc(sh.nama||'-')}</td><td>${new Date(sh.openedAt).toLocaleString('id-ID')}</td><td>${sh.closedAt?new Date(sh.closedAt).toLocaleString('id-ID'):'Aktif'}</td><td>${rupiah(total)}</td></tr>`;}).join(''):'<tr><td colspan="5" class="muted" style="text-align:center;padding:24px">Belum ada riwayat sesi kasir.</td></tr>';
  document.getElementById('modalroot').innerHTML=`<div class="modalback" onclick="if(event.target===this)showActiveCashierSession()"><section class="modal" style="width:min(900px,100%);max-height:88vh;overflow:auto;padding:18px" role="dialog" aria-modal="true"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px"><h2 style="margin:0;color:#0756a5">Riwayat Kasir</h2><button class="btn-light" type="button" onclick="showActiveCashierSession()">Kembali</button></div><div class="tablewrap"><table class="sm-shift-history-table"><thead><tr><th>ID</th><th>Nama</th><th>Tanggal/Jam Buka</th><th>Tanggal/Jam Tutup</th><th>Pendapatan</th></tr></thead><tbody>${body}</tbody></table></div></section></div>`;
 }
+
+// Ensure Android WebView and inline onclick use the updated handler.
+window.toggleCashierShift=toggleCashierShift;
+window.updateShiftButton=updateShiftButton;
 </script>
 </body>
 <style id="seamart-pc-payment-summary-three-column">
