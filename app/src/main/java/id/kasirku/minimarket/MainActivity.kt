@@ -575,6 +575,49 @@ class MainActivity : ComponentActivity() {
                               .topbar .user #mobileCartTrigger b { position:absolute!important; top:-3px!important; right:-3px!important; min-width:15px!important; height:15px!important; margin:0!important; padding:0 3px!important; font-size:9px!important; line-height:15px!important; }
                             }
                             @media screen and (max-width: 360px) { .topbar-left { flex-basis:70px!important; width:70px!important; max-width:70px!important; } .topbar-left .mobile-menu-btn { width:70px!important; min-width:70px!important; max-width:70px!important; } .topbar .user #shiftAction { flex-basis:54px!important; width:54px!important; min-width:54px!important; max-width:54px!important; font-size:8px!important; } }
+                            /* Odoo-inspired Android header: separate from status bar, white toolbar, compact controls. */
+                            @media screen and (max-width: 600px) {
+                              .topbar {
+                                position:relative!important;
+                                margin:9px 10px 8px!important;
+                                width:calc(100% - 20px)!important;
+                                height:54px!important; min-height:54px!important;
+                                padding:6px 9px!important;
+                                border:1px solid #e5e7eb!important;
+                                border-radius:10px!important;
+                                background:#ffffff!important;
+                                color:#374151!important;
+                                box-shadow:0 1px 4px rgba(15,23,42,.08)!important;
+                                overflow:hidden!important;
+                              }
+                              .topbar-left { flex:1 1 auto!important; width:auto!important; min-width:0!important; max-width:none!important; display:flex!important; align-items:center!important; gap:9px!important; }
+                              .topbar-left .mobile-menu-btn {
+                                width:38px!important; min-width:38px!important; max-width:38px!important;
+                                height:38px!important; min-height:38px!important;
+                                padding:0!important; border:1px solid #e5e7eb!important;
+                                border-radius:8px!important; background:#f8fafc!important;
+                                color:#334155!important; font-size:0!important;
+                              }
+                              .topbar-left .mobile-menu-btn:before { content:'☰'; font-size:19px!important; }
+                              .topbar-left .crumb { display:block!important; min-width:0!important; overflow:hidden!important; text-overflow:ellipsis!important; white-space:nowrap!important; color:#334155!important; font-size:14px!important; font-weight:650!important; }
+                              .topbar .user { flex:0 0 auto!important; width:auto!important; min-width:0!important; gap:6px!important; overflow:visible!important; }
+                              .topbar .user #seamartRefreshBtn,.topbar .user #smOrderNotifyBtn,.topbar .user #mobileCartTrigger {
+                                background:#f8fafc!important; color:#334155!important;
+                                border:1px solid #e5e7eb!important; border-radius:8px!important;
+                                height:38px!important; min-height:38px!important;
+                              }
+                              .topbar .user #shiftAction {
+                                background:#714b67!important; color:#fff!important;
+                                border:1px solid #714b67!important; border-radius:8px!important;
+                                height:38px!important; min-height:38px!important;
+                              }
+                            }
+                            @media screen and (max-width: 380px) {
+                              .topbar { margin:8px 7px 7px!important; width:calc(100% - 14px)!important; padding:5px 6px!important; }
+                              .topbar-left { gap:6px!important; }
+                              .topbar-left .crumb { font-size:12px!important; }
+                              .topbar .user { gap:4px!important; }
+                            }
                             @media screen and (max-width: 380px) {
                               #cashierPage .product img,
                               #cashierPage .product-image,
