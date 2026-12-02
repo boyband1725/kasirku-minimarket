@@ -891,6 +891,19 @@ class MainActivity : ComponentActivity() {
                             #appLauncherBackdrop .launcher-row b { flex:1!important; font-size:12px!important; font-weight:650!important; }
                             #appLauncherBackdrop .launcher-row i { color:#718096!important; font-size:20px!important; }
                             #appLauncherBackdrop .launcher-row:hover,#appLauncherBackdrop .launcher-row.active { background:#eaf3ff!important; color:#064f9d!important; }
+                            /* Compact Odoo-style launcher for Android APK */
+                            #appLauncherBackdrop { background:rgba(15,35,65,.22)!important; }
+                            #appLauncherBackdrop .app-launcher { left:10px!important; top:8px!important; width:min(320px,calc(100vw - 20px))!important; max-width:320px!important; max-height:calc(100dvh - 78px)!important; min-height:0!important; padding:8px 10px 7px!important; border-radius:15px!important; }
+                            #appLauncherBackdrop .launcher-brand { height:37px!important; min-height:37px!important; padding:0 2px 6px!important; margin:0 0 4px!important; }
+                            #appLauncherBackdrop .launcher-brandmark { width:27px!important; height:27px!important; flex:0 0 27px!important; font-size:16px!important; }
+                            #appLauncherBackdrop .launcher-brand strong { font-size:14px!important; }
+                            #appLauncherBackdrop .launcher-close { width:28px!important; height:28px!important; min-width:28px!important; min-height:28px!important; font-size:20px!important; }
+                            #appLauncherBackdrop .launcher-row { min-height:37px!important; height:37px!important; gap:8px!important; padding:3px 6px!important; }
+                            #appLauncherBackdrop .launcher-row>span { width:23px!important; flex:0 0 23px!important; font-size:16px!important; }
+                            #appLauncherBackdrop .launcher-row b { font-size:11.5px!important; }
+                            #appLauncherBackdrop .launcher-row i { font-size:18px!important; }
+                            body.launcher-open { overflow:hidden!important; }
+
 
                           document.head.appendChild(style);
                         })();
