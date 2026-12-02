@@ -1,4 +1,5 @@
 name: Deploy SeaMart POS to GitHub Pages
+# Trigger deployment after the administrator-menu and blue-header correction.
 
 on:
   push:
