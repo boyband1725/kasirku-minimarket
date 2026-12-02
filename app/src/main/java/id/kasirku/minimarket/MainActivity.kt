@@ -526,6 +526,39 @@ class MainActivity : ComponentActivity() {
                                 color: #0758c7 !important;
                               }
                             }
+                            /* Final Android-only polish: compact Lotte Mart blue header and edge-to-edge catalog. */
+                            @media screen and (max-width: 600px) {
+                              .topbar { height:64px!important; min-height:64px!important; padding:7px 10px!important; gap:8px!important; background:linear-gradient(105deg,#073b8f 0%,#0756b8 55%,#0877d9 100%)!important; border:0!important; box-shadow:0 3px 12px #063b9125!important; overflow:visible!important; }
+                              .topbar-left { flex:0 0 auto!important; width:auto!important; max-width:none!important; }
+                              .topbar-left .mobile-menu-btn { width:82px!important; min-width:82px!important; max-width:82px!important; height:42px!important; min-height:42px!important; border-radius:11px!important; background:#fff!important; color:#06448f!important; border:0!important; box-shadow:none!important; font-size:14px!important; font-weight:750!important; padding:0 9px!important; gap:6px!important; }
+                              .topbar-left .mobile-menu-btn:after { content:none!important; display:none!important; }
+                              .topbar .user { flex:1 1 auto!important; width:auto!important; min-width:0!important; max-width:none!important; display:flex!important; justify-content:flex-end!important; gap:7px!important; overflow:visible!important; }
+                              .topbar .user #seamartRefreshStatus,.topbar .user #sessionUser,.topbar .user #sessionAvatar,.topbar .user button[onclick='accountSettings()'],.topbar .user button[onclick='logout()'] { display:none!important; }
+                              .topbar .user #seamartRefreshBtn,.topbar .user #smOrderNotifyBtn,.topbar .user .sm-order-notify-wrap { flex:0 0 42px!important; width:42px!important; min-width:42px!important; max-width:42px!important; height:42px!important; min-height:42px!important; padding:0!important; margin:0!important; border:0!important; border-radius:11px!important; background:#fff!important; color:#064b9d!important; box-shadow:none!important; display:inline-flex!important; align-items:center!important; justify-content:center!important; }
+                              .topbar .user #seamartRefreshBtn { font-size:0!important; opacity:1!important; }
+                              .topbar .user #seamartRefreshBtn:after { content:'↻'; font-size:24px!important; color:#064b9d!important; }
+                              .topbar .user #shiftAction { flex:0 0 94px!important; width:94px!important; min-width:94px!important; max-width:94px!important; height:42px!important; min-height:42px!important; padding:0 6px!important; border:1px solid #ffffff55!important; border-radius:11px!important; background:#073f91!important; color:#fff!important; font-size:11px!important; font-weight:700!important; white-space:nowrap!important; }
+                              .topbar .user #mobileCartTrigger { flex:0 0 38px!important; width:38px!important; min-width:38px!important; max-width:38px!important; height:42px!important; min-height:42px!important; border-radius:11px!important; }
+                              #view, #view * { box-sizing:border-box; }
+                              #view .odoo-pos-layout { display:flex!important; flex-direction:column!important; align-items:stretch!important; gap:10px!important; width:100%!important; max-width:100%!important; min-width:0!important; margin:0!important; }
+                              #view .odoo-category-panel,#view .odoo-catalog-panel,#view .odoo-order-panel { width:100%!important; min-width:0!important; max-width:100%!important; margin-left:0!important; margin-right:0!important; }
+                              #view .odoo-catalog-panel { padding:10px!important; overflow:hidden!important; }
+                              #view #posproducts,#view .odoo-products,#view .pos-featured,#view .pos-all-products { width:100%!important; min-width:0!important; max-width:100%!important; }
+                              #view #posproducts .pos-featured-grid,#view #posproducts .pos-products-grid,#view #posproducts .odoo-products { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:9px!important; width:100%!important; min-width:0!important; }
+                              #view #posproducts .odoo-product { width:100%!important; min-width:0!important; max-width:100%!important; padding:8px!important; overflow:hidden!important; border-radius:10px!important; }
+                              #view #posproducts .odoo-product-image { width:100%!important; height:clamp(76px,25vw,112px)!important; min-height:0!important; margin-bottom:7px!important; }
+                              #view #posproducts .odoo-product-name,#view #posproducts .odoo-product b { display:-webkit-box!important; -webkit-line-clamp:2!important; -webkit-box-orient:vertical!important; white-space:normal!important; overflow:hidden!important; overflow-wrap:anywhere!important; font-size:12px!important; line-height:1.3!important; }
+                              #view .content,#view .odoo-pos-layout,#view .odoo-catalog-panel { overflow-x:hidden!important; }
+                            }
+                            @media screen and (max-width: 380px) {
+                              .topbar { padding-left:7px!important; padding-right:7px!important; gap:5px!important; }
+                              .topbar-left .mobile-menu-btn { width:74px!important; min-width:74px!important; max-width:74px!important; }
+                              .topbar .user { gap:5px!important; }
+                              .topbar .user #seamartRefreshBtn,.topbar .user #smOrderNotifyBtn,.topbar .user .sm-order-notify-wrap { flex-basis:38px!important; width:38px!important; min-width:38px!important; max-width:38px!important; }
+                              .topbar .user #shiftAction { flex-basis:84px!important; width:84px!important; min-width:84px!important; max-width:84px!important; font-size:10px!important; }
+                              #view .odoo-catalog-panel { padding:8px!important; }
+                              #view #posproducts .pos-featured-grid,#view #posproducts .pos-products-grid,#view #posproducts .odoo-products { gap:7px!important; }
+                            }
                             /* Android WebView header layout; native window insets reserve status/navigation bars. */
                             @media screen and (max-width: 600px) {
                               .topbar { box-sizing:border-box!important; display:flex!important; flex-flow:row nowrap!important; align-items:center!important; justify-content:space-between!important; gap:5px!important; width:100%!important; min-width:0!important; height:62px!important; min-height:62px!important; padding:6px 8px!important; overflow:hidden!important; }
