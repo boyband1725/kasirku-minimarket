@@ -127,9 +127,9 @@ class MainActivity : ComponentActivity() {
                           }
                         }, true);
 
-                        // Real menu items are .launcher-tile. Their normal openAppPage()
+                        // Real menu items are .launcher-row. Their normal openAppPage()
                         // action runs first; this is a safety close for WebView touch events.
-                        panel.querySelectorAll('.launcher-tile').forEach(function(tile) {
+                        panel.querySelectorAll('.launcher-row').forEach(function(tile) {
                           tile.addEventListener('click', function() {
                             setTimeout(function() {
                               if (typeof window.closeAppLauncher === 'function') window.closeAppLauncher();
@@ -749,7 +749,7 @@ class MainActivity : ComponentActivity() {
                                 grid-template-columns:repeat(4,minmax(0,1fr))!important;
                                 gap:3px!important;
                               }
-                              #appLauncherBackdrop .launcher-tile {
+                              #appLauncherBackdrop .launcher-row {
                                 box-sizing:border-box!important;
                                 min-width:0!important;
                                 min-height:55px!important;
@@ -841,7 +841,7 @@ class MainActivity : ComponentActivity() {
                               grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
                               gap: 5px 4px !important;
                             }
-                            #appLauncherBackdrop .launcher-tile {
+                            #appLauncherBackdrop .launcher-row {
                               min-width: 0 !important;
                               min-height: 66px !important;
                               height: auto !important;
@@ -961,7 +961,7 @@ class MainActivity : ComponentActivity() {
             override fun handleOnBackPressed() {
                 // Close the app launcher first; only navigate back when no overlay is open.
                 webView.evaluateJavascript(
-                    "(function(){var b=document.getElementById('appLauncherBackdrop');if(b && !b.classList.contains('hidden') && getComputedStyle(b).display!=='none'){b.classList.add('hidden');return 'closed';}return 'none';})()"
+                    "(function(){var b=document.getElementById('appLauncherBackdrop');if(b && b.classList.contains('open')){b.classList.remove('open');b.setAttribute('aria-hidden','true');return 'closed';}return 'none';})()"
                 ) { result ->
                     if (result == "\"closed\"") return@evaluateJavascript
                     if (webView.canGoBack()) webView.goBack() else {
