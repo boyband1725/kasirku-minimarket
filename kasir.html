@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="seamart-build" content="20261201-16"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="seamart-build" content="20261203-01"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SeaMart POS — Web</title>
 <style>
 :root{--ink:#20252b;--muted:#77808b;--line:#e8ebef;--bg:#f5f7f9;--green:#16845b;--green2:#e8f5ef;--nav:#202a34;--white:#fff;--shadow:0 5px 22px #17212b0b}
@@ -3621,6 +3621,27 @@ body.seamart-pos-fullscreen .odoo-scan-hint{display:none!important}
  .pos-desktop-shortcuts .shortcut-pay kbd{background:#ffffff25!important;color:#fff!important}
 }
 
+
+/* SeaMart POS — polished blue active cashier information modal */
+.sm-active-shift-backdrop{padding:14px!important;box-sizing:border-box;overflow-y:auto}
+.sm-active-shift-modal{width:min(620px,100%)!important;max-width:620px!important;max-height:calc(100dvh - 28px)!important;padding:0!important;overflow:auto!important;border:1px solid #e4edf7!important;border-radius:24px!important;box-shadow:0 22px 65px #102c4a35!important;background:#fff!important}
+.sm-active-shift-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;background:linear-gradient(115deg,#0756a5,#1472cb);color:#fff}
+.sm-active-shift-brand{display:flex;align-items:center;gap:12px;min-width:0}.sm-active-shift-brandmark{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#ffffff20;font-size:28px;flex:0 0 auto}
+.sm-active-shift-brand strong{display:block;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;opacity:.9}.sm-active-shift-head h2{margin:3px 0 0!important;font-size:clamp(19px,3vw,25px)!important;line-height:1.2;color:#fff!important}
+.sm-active-shift-close{width:42px;height:42px;flex:0 0 42px;padding:0!important;border:1px solid #ffffff66!important;border-radius:12px!important;background:#ffffff18!important;color:#fff!important;font-size:27px!important}
+.sm-active-shift-body{padding:20px;background:#fff}.sm-active-shift-status{display:flex;align-items:center;justify-content:center;gap:10px;width:max-content;max-width:100%;margin:0 auto 16px;padding:10px 18px;border-radius:30px;background:#e4f8ec;color:#087b43;font-weight:800;font-size:14px;letter-spacing:.2px}
+.sm-active-shift-dot{width:11px;height:11px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 4px #16a34a18}
+.sm-active-shift-info{padding:16px;border:1px solid #e0eaf6;border-radius:19px;background:linear-gradient(145deg,#fbfdff,#f4f8fe)}
+.sm-active-shift-user{display:grid;grid-template-columns:78px minmax(0,1fr);gap:15px;align-items:center}.sm-active-shift-avatar{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e5f2ff,#cfe5ff);color:#0756a5;font-size:37px}
+.sm-active-shift-fields{display:grid;grid-template-columns:60px 10px minmax(0,1fr);gap:9px 5px;align-items:start;font-size:15px;color:#475569;overflow-wrap:anywhere;min-width:0}.sm-active-shift-fields b{font-weight:800;color:#172b45;line-height:1.35}
+.sm-active-shift-times{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:17px;padding-top:15px;border-top:1px solid #dbe6f3}.sm-active-shift-time{display:flex;align-items:center;gap:10px;min-width:0;padding:10px;border-radius:13px;background:#edf5ff}
+.sm-active-shift-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:#dcecff;color:#0756a5;font-size:21px}.sm-active-shift-time small{display:block;color:#64748b;font-size:12px}.sm-active-shift-time strong{display:block;margin-top:4px;color:#172b45;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.sm-active-shift-revenue{display:flex;align-items:center;gap:15px;margin-top:15px;padding:17px;border-radius:18px;background:linear-gradient(110deg,#e4f2ff,#d9edff);color:#0756a5}.sm-active-shift-revenue-icon{display:grid;place-items:center;width:54px;height:54px;flex:0 0 54px;border-right:2px solid #9bc8f3;font-size:34px}
+.sm-active-shift-revenue small{display:block;color:#174f86;font-size:13px}.sm-active-shift-revenue strong{display:block;margin-top:3px;font-size:clamp(27px,5vw,38px);line-height:1.15;font-weight:900;overflow-wrap:anywhere}
+.sm-active-shift-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:17px}.sm-active-shift-actions button{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:13px!important;font-size:15px!important;font-weight:750!important}
+.sm-active-shift-history{background:#fff!important;border:1.5px solid #0756a5!important;color:#0756a5!important}.sm-active-shift-dismiss{background:linear-gradient(110deg,#0756a5,#126bc6)!important;border:1px solid #0756a5!important;color:#fff!important;box-shadow:0 7px 16px #0756a52b}
+@media(max-width:520px){.sm-active-shift-backdrop{padding:10px!important}.sm-active-shift-modal{max-height:calc(100dvh - 20px)!important;border-radius:20px!important}.sm-active-shift-head{padding:14px 15px}.sm-active-shift-brandmark{width:40px;height:40px;font-size:23px}.sm-active-shift-brand strong{font-size:11px}.sm-active-shift-head h2{font-size:19px!important}.sm-active-shift-close{width:38px;height:38px;flex-basis:38px}.sm-active-shift-body{padding:14px}.sm-active-shift-status{font-size:12px;padding:9px 14px;margin-bottom:12px}.sm-active-shift-info{padding:12px}.sm-active-shift-user{grid-template-columns:56px minmax(0,1fr);gap:10px}.sm-active-shift-avatar{width:56px;height:56px;font-size:27px}.sm-active-shift-fields{grid-template-columns:42px 8px minmax(0,1fr);font-size:12px;gap:7px 3px}.sm-active-shift-times{gap:8px;margin-top:13px;padding-top:12px}.sm-active-shift-time{padding:8px;gap:7px}.sm-active-shift-icon{width:32px;height:32px;flex-basis:32px;font-size:17px}.sm-active-shift-time small{font-size:10px}.sm-active-shift-time strong{font-size:12px}.sm-active-shift-revenue{padding:13px;gap:10px;margin-top:12px}.sm-active-shift-revenue-icon{width:43px;height:43px;flex-basis:43px;font-size:27px}.sm-active-shift-revenue small{font-size:11px}.sm-active-shift-revenue strong{font-size:clamp(25px,7vw,33px)}.sm-active-shift-actions{gap:8px;margin-top:13px}.sm-active-shift-actions button{min-height:46px;font-size:12px!important;padding:8px 5px!important}}
+@media(max-width:360px){.sm-active-shift-times{grid-template-columns:1fr}.sm-active-shift-time{padding:7px}.sm-active-shift-fields{font-size:11px}}
 </style>
 <script>
 window.__seamartRuntimeError = '';
@@ -6778,13 +6799,21 @@ function showActiveCashierInfo(){
  const userId=sh.userId||sh.username||currentUser.id||'-';
  const userName=sh.nama||currentUser.nama||'-';
  const role=String(currentUser.role||'kasir').toLowerCase()==='admin'?'Administrator':'Kasir';
- document.getElementById('modalroot').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><section class="modal" role="dialog" aria-modal="true" aria-label="Informasi ID Kasir" style="width:min(520px,calc(100vw - 28px));max-width:520px;padding:0;overflow:hidden;border:1px solid #d8e7f6;border-radius:20px;box-shadow:0 22px 70px #0b315033">
- <header style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 20px;background:linear-gradient(120deg,#075b9b,#1976bd);color:#fff"><div><div style="font-size:11px;letter-spacing:1px;font-weight:800;opacity:.85">SEAMART POS</div><h2 style="margin:3px 0 0;color:#fff;font-size:21px">Informasi ID Kasir</h2></div><button type="button" aria-label="Tutup" onclick="closeModal()" style="width:36px;height:36px;border:1px solid #ffffff66;border-radius:10px;background:#ffffff1f;color:#fff;font-size:25px">×</button></header>
- <div style="padding:18px;background:#fff"><div style="padding:16px;border:1px solid #dce9f7;border-radius:15px;background:#f7fbff"><div style="display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:30px;background:#e6f7ed;color:#087b43;font-size:13px;font-weight:800;margin-bottom:15px"><span style="width:9px;height:9px;border-radius:50%;background:#16a34a"></span>SHIFT SEDANG DIBUKA</div>
- <div style="display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:center"><div style="width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:#e0efff;color:#075b9b;font-size:27px">♙</div><div style="display:grid;grid-template-columns:62px 8px minmax(0,1fr);gap:7px 4px;font-size:14px;overflow-wrap:anywhere"><span>ID</span><span>:</span><b>${esc(userId)}</b><span>Nama</span><span>:</span><b>${esc(userName)}</b><span>Peran</span><span>:</span><b>${role}</b></div></div>
- <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px;padding-top:15px;border-top:1px solid #dce7f2"><div style="display:flex;gap:9px;align-items:center;min-width:0"><span style="width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:9px;background:#e8f2ff;color:#075b9b">▦</span><div><small style="display:block;color:#64748b">Tanggal buka</small><b style="font-size:13px">${date}</b></div></div><div style="display:flex;gap:9px;align-items:center;min-width:0"><span style="width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:9px;background:#e8f2ff;color:#075b9b">◷</span><div><small style="display:block;color:#64748b">Jam buka</small><b style="font-size:13px">${time} WIB</b></div></div></div></div>
- <div style="display:flex;align-items:center;gap:13px;margin-top:14px;padding:16px;border-radius:15px;background:linear-gradient(110deg,#e5f2ff,#d9ebff);color:#075b9b"><span style="font-size:34px">▤</span><div><small style="display:block;color:#285b87">Pendapatan sementara · ${sales.length} transaksi</small><strong style="display:block;font-size:clamp(25px,6vw,36px);font-weight:900;line-height:1.2">${money(revenue)}</strong></div></div>
- <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px"><button type="button" class="btn-light" style="min-height:46px;border-color:#7baedb;color:#075b9b;background:#fff" onclick="closeModal();showCashierSessionReport()">☷ Riwayat Kasir</button><button type="button" class="btn-primary" style="min-height:46px;background:#075b9b;border-color:#075b9b" onclick="closeModal()">Tutup</button></div></div></section></div>`;
+ document.getElementById('modalroot').innerHTML=`<div class="modalback sm-active-shift-backdrop" onclick="if(event.target===this)closeModal()"><section class="modal sm-active-shift-modal" role="dialog" aria-modal="true" aria-label="Informasi ID Kasir">
+  <header class="sm-active-shift-head"><div class="sm-active-shift-brand"><span class="sm-active-shift-brandmark">🛒</span><div><strong>SEAMART POS</strong><h2>Informasi ID Kasir</h2></div></div><button class="sm-active-shift-close" type="button" aria-label="Tutup" onclick="closeModal()">×</button></header>
+  <div class="sm-active-shift-body">
+   <div class="sm-active-shift-status"><span class="sm-active-shift-dot"></span>SHIFT SEDANG DIBUKA</div>
+   <div class="sm-active-shift-info">
+    <div class="sm-active-shift-user"><div class="sm-active-shift-avatar">♙</div><div class="sm-active-shift-fields"><span>ID</span><span>:</span><b>${esc(userId)}</b><span>Nama</span><span>:</span><b>${esc(userName)}</b><span>Peran</span><span>:</span><b>${role}</b></div></div>
+    <div class="sm-active-shift-times">
+     <div class="sm-active-shift-time"><span class="sm-active-shift-icon">▦</span><div><small>Tanggal buka</small><strong>${date}</strong></div></div>
+     <div class="sm-active-shift-time"><span class="sm-active-shift-icon">◷</span><div><small>Jam buka</small><strong>${time} WIB</strong></div></div>
+    </div>
+   </div>
+   <div class="sm-active-shift-revenue"><span class="sm-active-shift-revenue-icon">▤</span><div><small>Pendapatan sementara · ${sales.length} transaksi</small><strong>${money(revenue)}</strong></div></div>
+   <div class="sm-active-shift-actions"><button type="button" class="sm-active-shift-history" onclick="closeModal();showCashierSessionReport()">☷ &nbsp;Riwayat Kasir</button><button type="button" class="sm-active-shift-dismiss" onclick="closeModal()">Tutup</button></div>
+  </div>
+ </section></div>`;
 }
 function showCashierSessionReport(){
  closeAppLauncher();
