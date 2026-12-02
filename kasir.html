@@ -10994,6 +10994,15 @@ html,body{overscroll-behavior-y:none!important;-webkit-overflow-scrolling:touch}
  #storeUsersTable .field{width:100%!important;min-width:0!important;height:42px!important;min-height:42px!important;box-sizing:border-box!important;font-size:10px!important;padding:5px 3px!important}
 }
 /* Remove stray literal backslash-n wherever it is inserted into page text */
+
+/* Final mobile fix: keep Supabase UUID readable and action buttons horizontal */
+#storeUsersTable .store-users-wrap{width:100%!important;min-width:0!important;overflow:visible!important}
+#storeUsersTable .store-users-table{width:100%!important;min-width:0!important;table-layout:auto!important}
+#storeUsersTable .store-users-table td code{display:block!important;width:100%!important;max-width:100%!important;white-space:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;overflow-wrap:normal!important;word-break:normal!important;padding:9px 10px!important;border-radius:9px!important;background:#f1f6fc!important;color:#24496d!important;font-size:12px!important;line-height:1.5!important;letter-spacing:.1px!important;box-sizing:border-box!important;-webkit-overflow-scrolling:touch!important}
+#storeUsersTable .store-member-actions{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:stretch!important;gap:8px!important;width:100%!important;min-width:0!important}
+#storeUsersTable .store-member-actions button{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;min-height:42px!important;padding:8px 5px!important;white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important;writing-mode:horizontal-tb!important;text-orientation:mixed!important;line-height:1.2!important;font-size:12px!important}
+#storeUsersTable .store-users-table td[data-label="Aksi"]{min-width:0!important}
+@media(max-width:380px){#storeUsersTable .store-member-actions{grid-template-columns:1fr 1fr!important}#storeUsersTable .store-member-actions button{font-size:11px!important}}
 </style>
 <script>
 (function(){
