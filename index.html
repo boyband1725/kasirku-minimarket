@@ -4414,6 +4414,22 @@ body:not(.seamart-pos-fullscreen) #ptable>.tablewrap{overflow:auto!important}
 body.launcher-open{overflow:hidden!important}
 @media(max-width:520px){.app-launcher-backdrop{inset:56px 0 0!important}.app-launcher{left:10px!important;top:8px!important;width:min(320px,calc(100vw - 20px))!important;max-height:calc(100dvh - 78px)!important;padding:8px 10px 7px!important}.launcher-brand{min-height:38px!important}.launcher-brand strong{font-size:15px!important}.launcher-row{min-height:38px!important;height:38px!important;padding:4px 6px!important}.launcher-row b{font-size:12px!important}.launcher-row>span{font-size:16px!important}}
 
+
+/* SeaMart launcher final compact pass: web + Android */
+.app-launcher-backdrop{inset:56px 0 0!important;padding:8px 12px 12px!important;align-items:flex-start!important}
+.app-launcher{width:min(340px,calc(100vw - 24px))!important;max-width:340px!important;max-height: min(68dvh,500px)!important;min-height:0!important;padding:8px 10px 7px!important;border-radius:13px!important;overflow-y:auto!important}
+.launcher-brand{height:36px!important;min-height:36px!important;padding:0 2px 5px!important;margin:0 0 3px!important}
+.launcher-brandmark{width:26px!important;height:26px!important;flex:0 0 26px!important;font-size:15px!important}
+.launcher-brand strong{font-size:14px!important}
+.launcher-close{width:27px!important;height:27px!important;min-width:27px!important;min-height:27px!important;font-size:19px!important}
+.launcher-list{display:flex!important;flex-direction:column!important;gap:0!important}
+.launcher-row{height:35px!important;min-height:35px!important;padding:3px 6px!important;gap:8px!important;border-radius:0!important;border-bottom:1px solid #edf1f5!important;touch-action:manipulation!important}
+.launcher-row>span{width:23px!important;flex:0 0 23px!important;font-size:16px!important}
+.launcher-row b{font-size:12px!important;font-weight:650!important}
+.launcher-row i{font-size:17px!important}
+body.launcher-open{overflow:hidden!important}
+@media(max-width:600px){.app-launcher-backdrop{inset:56px 0 0!important;padding:7px 10px 10px!important;justify-content:flex-start!important}.app-launcher{width:min(320px,calc(100vw - 20px))!important;max-width:320px!important;max-height:min(66dvh,470px)!important}}
+
 </style>
 <script>
 window.__seamartRuntimeError = '';
