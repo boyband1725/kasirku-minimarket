@@ -6721,6 +6721,7 @@ function accounts(){
  document.getElementById('view').innerHTML=`<div class="pagehead"><div><h1>Daftar Akun (COA)</h1><div class="sub">Bagan akun dasar SeaMart sebagai fondasi jurnal dan laporan keuangan.</div></div></div><div class="notice">Tahap awal akuntansi. Akun ini menjadi tujuan debit/kredit saat jurnal otomatis dibangun. Saldo kas belum berubah hanya karena akun dibuat.</div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Kode Akun</th><th>Nama Akun</th><th>Jenis</th><th>Kelompok</th></tr></thead><tbody>${db.accounts.map(a=>`<tr><td><b>${esc(a.kode)}</b></td><td>${esc(a.nama)}</td><td>${esc(a.jenis)}</td><td>${esc(a.kelompok)}</td></tr>`).join('')}</tbody></table></div></div>`;
 }
 async function manageStoreUsers(){
+ closeAppLauncher();
  const sb=window.seamartSupabase,store=window.seamartStoreId;
  if(!currentUser||currentUser.role!=='admin'){alert('Hanya administrator toko yang dapat mengelola pengguna.');return;}
  if(!sb||!store){alert('Koneksi toko belum tersedia. Login ulang lalu coba lagi.');return;}
