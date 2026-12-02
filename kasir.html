@@ -4917,7 +4917,7 @@ function confirmOpenCashierShift(){
  const nama=document.getElementById('openShiftName')?.value.trim();
  const opening=Number(document.getElementById('openShiftBalance')?.value);
  if(!username||!nama||!Number.isFinite(opening)||opening<0)return alert('Periksa username, nama kasir, dan saldo awal.');
- db.shifts.push({id:'SH-'+Date.now(),username,nama,openedAt:new Date().toISOString(),opening,status:'open'});
+ db.shifts.push({id:'SH-'+Date.now(),userId:window.seamartUserId||currentUser.id||username,username,nama,openedAt:new Date().toISOString(),opening,status:'open'});
  currentUser.nama=nama;
  save();closeModal();updateShiftButton();window.seamartPendingCashierOpen=false;page('kasir');
 }
@@ -6764,18 +6764,22 @@ function showCashierSessionReport(){
  document.getElementById('crumb').textContent='Data Kasir';
  document.querySelectorAll('.nav').forEach(b=>b.classList.remove('active'));
  const money=v=>'Rp '+new Intl.NumberFormat('id-ID').format(Number(v||0));
- const date=v=>{if(!v)return '-';const d=new Date(v);return Number.isNaN(d.getTime())?String(v):d.toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});};
+ const parsed=v=>{if(!v)return null;const d=new Date(v);return Number.isNaN(d.getTime())?null:d;};
+ const dateOnly=v=>{const d=parsed(v);return d?d.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}):'-';};
+ const timeOnly=v=>{const d=parsed(v);return d?d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'-';};
+ const dateTime=v=>{const d=parsed(v);return d?d.toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'-';};
  const shifts=[...(Array.isArray(db.shifts)?db.shifts:[])].sort((a,b)=>new Date(b.openedAt||0)-new Date(a.openedAt||0));
  const rows=shifts.map(sh=>{
+  const start=new Date(sh.openedAt||0).getTime(),end=sh.closedAt?new Date(sh.closedAt).getTime():Date.now();
   const sales=(Array.isArray(db.sales)?db.sales:[]).filter(x=>{
    if(x.shiftId)return x.shiftId===sh.id;
-   const t=new Date(x.at||x.time||0).getTime(),start=new Date(sh.openedAt||0).getTime(),end=sh.closedAt?new Date(sh.closedAt).getTime():Date.now();
-   return Number.isFinite(t)&&t>=start&&t<=end&&x.username===sh.username;
+   const t=new Date(x.at||x.time||0).getTime();
+   return Number.isFinite(t)&&t>=start&&t<=end&&(x.username===sh.username||x.cashier===sh.nama);
   });
   const revenue=sales.reduce((sum,x)=>sum+Number(x.total||0),0);
-  return {id:sh.username||sh.id||'-',nama:sh.nama||'-',opened:date(sh.openedAt),revenue,status:sh.status==='open'?'Sedang buka':'Sudah tutup'};
+  return {id:sh.userId||sh.username||sh.id||'-',nama:sh.nama||'-',openedAt:sh.openedAt,closedAt:sh.closedAt,revenue,status:sh.status==='open'?'Sedang buka':'Sudah tutup'};
  });
- root.innerHTML='<div class="pagehead"><div><h1>Data Kasir</h1><div class="sub">Riwayat sesi kasir dan pendapatan berdasarkan sesi buka kasir.</div></div><button class="btn-light" onclick="page(\'kasir\')">Kembali ke Kasir</button></div><div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3 style="margin:0">Riwayat Pengguna Kasir / Admin</h3><button class="btn-light" onclick="showCashierSessionReport()">Muat ulang</button></div><div style="overflow-x:auto;margin-top:14px"><table style="width:100%;min-width:610px;border-collapse:collapse"><thead><tr style="background:#eaf4fb;text-align:left"><th style="padding:12px">ID</th><th style="padding:12px">Nama</th><th style="padding:12px">Jam buka</th><th style="padding:12px;text-align:right">Pendapatan</th><th style="padding:12px">Status</th></tr></thead><tbody>'+ (rows.length?rows.map(x=>'<tr style="border-bottom:1px solid #e8ebef"><td style="padding:12px;overflow-wrap:anywhere">'+esc(x.id)+'</td><td style="padding:12px">'+esc(x.nama)+'</td><td style="padding:12px">'+esc(x.opened)+'</td><td style="padding:12px;text-align:right;font-weight:700;color:#075b9b">'+money(x.revenue)+'</td><td style="padding:12px">'+esc(x.status)+'</td></tr>').join(''):'<tr><td colspan="5" class="muted" style="padding:22px;text-align:center">Belum ada riwayat buka kasir.</td></tr>')+'</tbody></table></div><p class="muted" style="margin-top:12px;font-size:12px">Pendapatan dihitung dari transaksi penjualan yang tercatat pada setiap sesi kasir.</p></div>';
+ root.innerHTML='<div class="pagehead"><div><h1>Data Kasir</h1><div class="sub">Riwayat pengguna dan aktivitas setiap sesi kasir / admin.</div></div><button class="btn-light" onclick="page(\\'kasir\\')">Kembali ke Kasir</button></div><div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3 style="margin:0">Data Pengguna Kasir / Admin</h3><button class="btn-light" onclick="showCashierSessionReport()">Muat ulang</button></div><div style="overflow-x:auto;margin-top:14px"><table style="width:100%;min-width:760px;border-collapse:collapse"><thead><tr style="background:#eaf4fb;text-align:left"><th style="padding:12px">ID</th><th style="padding:12px">Nama</th><th style="padding:12px">Jam buka</th><th style="padding:12px">Tanggal buka</th><th style="padding:12px">Tanggal tutup kasir</th><th style="padding:12px;text-align:right">Pendapatan</th></tr></thead><tbody>'+ (rows.length?rows.map(x=>'<tr style="border-bottom:1px solid #e8ebef"><td style="padding:12px;overflow-wrap:anywhere">'+esc(x.id)+'</td><td style="padding:12px">'+esc(x.nama)+'</td><td style="padding:12px;white-space:nowrap">'+esc(timeOnly(x.openedAt))+'</td><td style="padding:12px;white-space:nowrap">'+esc(dateOnly(x.openedAt))+'</td><td style="padding:12px;white-space:nowrap">'+esc(dateTime(x.closedAt))+'</td><td style="padding:12px;text-align:right;font-weight:700;color:#075b9b;white-space:nowrap">'+money(x.revenue)+'</td></tr>').join(''):'<tr><td colspan="6" class="muted" style="padding:22px;text-align:center">Belum ada riwayat buka kasir.</td></tr>')+'</tbody></table></div><p class="muted" style="margin-top:12px;font-size:12px">Pendapatan dihitung dari total transaksi yang tercatat pada sesi kasir. Sesi yang masih terbuka menampilkan tanggal tutup “-”.</p></div>';
 }
 async function manageStoreUsers(){
  closeAppLauncher();
