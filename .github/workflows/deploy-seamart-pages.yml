@@ -1,4 +1,5 @@
 # Admin users mobile layout and stray text cleanup redeploy
+# Publish literal slash-n and equal-button correction.
 name: Deploy SeaMart POS to GitHub Pages
 # Redeploy auto-close administrator menu fix.
 # Redeploy mobile administrator layout and blue cashier button fixes.
