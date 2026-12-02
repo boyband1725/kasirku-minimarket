@@ -33,7 +33,7 @@ class MainActivity : ComponentActivity() {
         // Draw edge-to-edge, then apply system-bar/keyboard insets directly to the WebView.
         // This prevents the page header and bottom catalog from sitting underneath Android bars.
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        window.statusBarColor = Color.rgb(6, 59, 145) // Lote Mart-inspired deep blue
+        window.statusBarColor = Color.rgb(113, 75, 103) // Odoo-inspired aubergine
         window.navigationBarColor = Color.rgb(245, 248, 251)
         WindowCompat.getInsetsController(window, window.decorView).apply {
             isAppearanceLightStatusBars = false
@@ -585,6 +585,24 @@ class MainActivity : ComponentActivity() {
                               #cashierPage .product { padding: 7px !important; }
                               #cashierPage .product-name { font-size: 11px !important; }
                             }
+                            /* Odoo-inspired Android app bar: clean white navbar, compact controls, subtle divider. */
+                            @media screen and (max-width: 600px) {
+                              .topbar { display:flex!important; align-items:center!important; justify-content:space-between!important; gap:8px!important; width:100%!important; height:58px!important; min-height:58px!important; padding:6px 10px!important; background:#fff!important; color:#374151!important; border:0!important; border-bottom:1px solid #e5e7eb!important; border-radius:0!important; box-shadow:0 1px 3px rgba(0,0,0,.06)!important; overflow:visible!important; }
+                              .topbar-left { display:flex!important; align-items:center!important; flex:1 1 auto!important; min-width:0!important; width:auto!important; max-width:none!important; gap:10px!important; }
+                              .topbar-left .mobile-menu-btn { display:inline-flex!important; align-items:center!important; justify-content:center!important; flex:0 0 38px!important; width:38px!important; min-width:38px!important; max-width:38px!important; height:38px!important; min-height:38px!important; padding:0!important; border:1px solid #e5e7eb!important; border-radius:6px!important; background:#fff!important; color:#714b67!important; box-shadow:none!important; font-size:0!important; }
+                              .topbar-left .mobile-menu-btn:before { content:'☰'; font-size:19px!important; line-height:1!important; }
+                              .topbar-left .mobile-menu-btn:after { content:none!important; display:none!important; }
+                              .topbar-left .crumb { display:block!important; flex:1 1 auto!important; min-width:0!important; overflow:hidden!important; text-overflow:ellipsis!important; white-space:nowrap!important; color:#374151!important; font-size:14px!important; font-weight:600!important; }
+                              .topbar .user { display:flex!important; align-items:center!important; justify-content:flex-end!important; flex:0 0 auto!important; width:auto!important; min-width:0!important; max-width:none!important; gap:6px!important; overflow:visible!important; }
+                              .topbar .user #seamartRefreshStatus,.topbar .user #sessionUser,.topbar .user #sessionAvatar,.topbar .user button[onclick='accountSettings()'],.topbar .user button[onclick='logout()'] { display:none!important; }
+                              .topbar .user #seamartRefreshBtn,.topbar .user #smOrderNotifyBtn,.topbar .user .sm-order-notify-wrap,.topbar .user #mobileCartTrigger { display:inline-flex!important; position:relative!important; align-items:center!important; justify-content:center!important; flex:0 0 36px!important; width:36px!important; min-width:36px!important; max-width:36px!important; height:36px!important; min-height:36px!important; padding:0!important; margin:0!important; border:1px solid #e5e7eb!important; border-radius:6px!important; background:#fff!important; color:#714b67!important; box-shadow:none!important; }
+                              .topbar .user #seamartRefreshBtn { font-size:0!important; }
+                              .topbar .user #seamartRefreshBtn:after { content:'↻'; font-size:21px!important; color:#714b67!important; }
+                              .topbar .user .sm-order-notify-wrap { border:0!important; }
+                              .topbar .user #shiftAction { display:inline-flex!important; align-items:center!important; justify-content:center!important; flex:0 1 76px!important; width:76px!important; min-width:68px!important; max-width:76px!important; height:36px!important; min-height:36px!important; padding:0 5px!important; border:1px solid #714b67!important; border-radius:6px!important; background:#714b67!important; color:#fff!important; font-size:10px!important; font-weight:600!important; white-space:nowrap!important; }
+                              .topbar .user #mobileCartTrigger b { position:absolute!important; top:-5px!important; right:-5px!important; min-width:15px!important; height:15px!important; margin:0!important; padding:0 3px!important; border-radius:9px!important; background:#dc3545!important; color:#fff!important; font-size:9px!important; line-height:15px!important; }
+                            }
+                            @media screen and (max-width: 380px) { .topbar { padding-left:7px!important; padding-right:7px!important; gap:5px!important; } .topbar-left { gap:7px!important; } .topbar-left .mobile-menu-btn { flex-basis:34px!important; width:34px!important; min-width:34px!important; max-width:34px!important; } .topbar .user { gap:4px!important; } .topbar .user #seamartRefreshBtn,.topbar .user #smOrderNotifyBtn,.topbar .user .sm-order-notify-wrap,.topbar .user #mobileCartTrigger { flex-basis:32px!important; width:32px!important; min-width:32px!important; max-width:32px!important; } .topbar .user #shiftAction { flex-basis:66px!important; width:66px!important; min-width:62px!important; max-width:66px!important; font-size:9px!important; } }
                           `;
                           document.head.appendChild(style);
                         })();
@@ -622,7 +640,7 @@ class MainActivity : ComponentActivity() {
         // Draw edge-to-edge, but inset the WebView container itself so HTML never
         // renders beneath Android's status bar, cutout, or navigation bar.
         val root = FrameLayout(this).apply {
-            setBackgroundColor(Color.rgb(6, 59, 145)) // Blue behind the transparent Android status bar
+            setBackgroundColor(Color.rgb(113, 75, 103)) // Odoo-inspired status bar backdrop
             clipToPadding = true
             addView(
                 webView,
