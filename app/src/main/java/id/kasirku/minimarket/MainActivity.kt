@@ -628,7 +628,69 @@ class MainActivity : ComponentActivity() {
                               #cashierPage .product { padding: 7px !important; }
                               #cashierPage .product-name { font-size: 11px !important; }
                             }
-                            /* Final Odoo toolbar correction: single menu icon, neutral white launcher button, Odoo purple actions. */
+                            /* Compact Android app launcher overlay: smaller panel and app tiles, keep dashboard visible. */
+                            @media screen and (max-width: 600px) {
+                              #appLauncherBackdrop {
+                                inset:64px 0 0!important;
+                                padding:10px 12px 0!important;
+                                display:flex!important;
+                                align-items:flex-start!important;
+                                justify-content:center!important;
+                                overflow-y:auto!important;
+                              }
+                              #appLauncherBackdrop.hidden { display:none!important; }
+                              #appLauncherBackdrop .app-launcher-panel {
+                                width:100%!important;
+                                max-width:520px!important;
+                                max-height:68vh!important;
+                                margin:0 auto!important;
+                                padding:14px 12px 12px!important;
+                                border:1px solid #e1e5e9!important;
+                                border-radius:12px!important;
+                                box-shadow:0 8px 24px rgba(15,23,42,.16)!important;
+                                overflow-y:auto!important;
+                              }
+                              #appLauncherBackdrop .launcher-section-title {
+                                font-size:11px!important;
+                                margin:0 6px 8px!important;
+                                letter-spacing:.8px!important;
+                              }
+                              #appLauncherBackdrop .launcher-grid {
+                                grid-template-columns:repeat(3,minmax(0,1fr))!important;
+                                gap:6px!important;
+                              }
+                              #appLauncherBackdrop .launcher-app {
+                                min-width:0!important;
+                                min-height:82px!important;
+                                gap:5px!important;
+                                padding:6px 3px!important;
+                                border-radius:8px!important;
+                                font-size:11px!important;
+                                line-height:1.2!important;
+                              }
+                              #appLauncherBackdrop .launcher-icon {
+                                width:44px!important;
+                                height:44px!important;
+                                border-radius:11px!important;
+                              }
+                              #appLauncherBackdrop .launcher-icon svg {
+                                width:28px!important;
+                                height:28px!important;
+                              }
+                              #appLauncherBackdrop .app-launcher-panel > :last-child {
+                                margin-top:8px!important;
+                                padding-top:8px!important;
+                                font-size:11px!important;
+                              }
+                            }
+                            @media screen and (max-width: 380px) {
+                              #appLauncherBackdrop { padding-left:8px!important; padding-right:8px!important; }
+                              #appLauncherBackdrop .app-launcher-panel { max-height:64vh!important; padding:12px 9px 10px!important; }
+                              #appLauncherBackdrop .launcher-app { min-height:76px!important; font-size:10px!important; }
+                              #appLauncherBackdrop .launcher-icon { width:40px!important; height:40px!important; }
+                              #appLauncherBackdrop .launcher-icon svg { width:25px!important; height:25px!important; }
+                            }
+/* Final Odoo toolbar correction: single menu icon, neutral white launcher button, Odoo purple actions. */
                             @media screen and (max-width: 600px) {
                               .topbar-left .mobile-menu-btn {
                                 flex:0 0 auto!important;
