@@ -86,27 +86,60 @@ class MainActivity : ComponentActivity() {
                 """.trimIndent()
                 view.evaluateJavascript(keyboardFix, null)
 
-                // Make the app launcher dismissible by tapping outside its panel.
+                // Use the real launcher state (.open) and real DOM classes from index.html.
+                // Do not toggle the unrelated .hidden class: that left the overlay permanently visible.
                 val launcherDismissFix = """
                     (function() {
-                      if (window.__seaMartLauncherFixV2) return;
-                      window.__seaMartLauncherFixV2 = true;
+                      if (window.__seaMartLauncherFixV3) return;
+                      window.__seaMartLauncherFixV3 = true;
                       function bindLauncher() {
                         var button = document.querySelector('.app-launcher-trigger');
                         var backdrop = document.getElementById('appLauncherBackdrop');
-                        if (!button || !backdrop) return false;
-                        // Replace the inline handler with one reliable WebView click handler.
+                        var panel = backdrop && backdrop.querySelector('.app-launcher');
+                        if (!button || !backdrop || !panel) return false;
+
                         button.onclick = function(e) {
                           e.preventDefault();
                           e.stopPropagation();
-                          backdrop.classList.toggle('hidden');
+                          if (backdrop.classList.contains('open')) {
+                            if (typeof window.closeAppLauncher === 'function') window.closeAppLauncher();
+                            else {
+                              backdrop.classList.remove('open');
+                              backdrop.setAttribute('aria-hidden', 'true');
+                            }
+                          } else {
+                            if (typeof window.toggleAppLauncher === 'function') window.toggleAppLauncher();
+                            else {
+                              backdrop.classList.add('open');
+                              backdrop.setAttribute('aria-hidden', 'false');
+                            }
+                          }
                           return false;
                         };
-                        backdrop.onclick = function(e) {
-                          if (e.target === backdrop) backdrop.classList.add('hidden');
-                        };
-                        var panel = backdrop.querySelector('.app-launcher-panel');
-                        if (panel) panel.onclick = function(e) { e.stopPropagation(); };
+
+                        backdrop.addEventListener('click', function(e) {
+                          if (e.target === backdrop) {
+                            if (typeof window.closeAppLauncher === 'function') window.closeAppLauncher(e);
+                            else {
+                              backdrop.classList.remove('open');
+                              backdrop.setAttribute('aria-hidden', 'true');
+                            }
+                          }
+                        }, true);
+
+                        // Real menu items are .launcher-tile. Their normal openAppPage()
+                        // action runs first; this is a safety close for WebView touch events.
+                        panel.querySelectorAll('.launcher-tile').forEach(function(tile) {
+                          tile.addEventListener('click', function() {
+                            setTimeout(function() {
+                              if (typeof window.closeAppLauncher === 'function') window.closeAppLauncher();
+                              else {
+                                backdrop.classList.remove('open');
+                                backdrop.setAttribute('aria-hidden', 'true');
+                              }
+                            }, 80);
+                          });
+                        });
                         return true;
                       }
                       if (!bindLauncher()) {
@@ -117,13 +150,15 @@ class MainActivity : ComponentActivity() {
                       document.addEventListener('keydown', function(e) {
                         if (e.key === 'Escape') {
                           var backdrop = document.getElementById('appLauncherBackdrop');
-                          if (backdrop) backdrop.classList.add('hidden');
+                          if (backdrop) {
+                            backdrop.classList.remove('open');
+                            backdrop.setAttribute('aria-hidden', 'true');
+                          }
                         }
                       }, true);
                     })();
                 """.trimIndent()
                 view.evaluateJavascript(launcherDismissFix, null)
-
 
                 // Layout khusus APK Android. Website di browser tidak terpengaruh
                 // karena CSS ini hanya disuntikkan ke WebView aplikasi.
@@ -671,8 +706,8 @@ class MainActivity : ComponentActivity() {
                             @media screen and (max-width: 850px) {
                               header.topbar { position:relative!important; z-index:10001!important; }
                               .app-launcher-trigger { position:relative!important; z-index:10002!important; pointer-events:auto!important; touch-action:manipulation!important; }
-                              #appLauncherBackdrop.hidden { display:none!important; visibility:hidden!important; pointer-events:none!important; }
-                              #appLauncherBackdrop:not(.hidden) { pointer-events:auto!important; }
+                              #appLauncherBackdrop:not(.open) { display:none!important; visibility:hidden!important; pointer-events:none!important; }
+                              #appLauncherBackdrop.open { display:block!important; visibility:visible!important; pointer-events:auto!important; }
                             }
 /* Android launcher: compact floating Odoo-style menu. */
                             @media screen and (max-width: 850px) {
@@ -688,8 +723,8 @@ class MainActivity : ComponentActivity() {
                                 pointer-events:auto!important;
                                 background:rgba(15,23,42,.20)!important;
                               }
-                              #appLauncherBackdrop.hidden { display:none!important; }
-                              #appLauncherBackdrop .app-launcher-panel {
+                              #appLauncherBackdrop:not(.open) { display:none!important; }
+                              #appLauncherBackdrop .app-launcher {
                                 box-sizing:border-box!important;
                                 width:100%!important;
                                 max-width:420px!important;
@@ -714,7 +749,7 @@ class MainActivity : ComponentActivity() {
                                 grid-template-columns:repeat(4,minmax(0,1fr))!important;
                                 gap:3px!important;
                               }
-                              #appLauncherBackdrop .launcher-app {
+                              #appLauncherBackdrop .launcher-tile {
                                 box-sizing:border-box!important;
                                 min-width:0!important;
                                 min-height:55px!important;
@@ -736,7 +771,7 @@ class MainActivity : ComponentActivity() {
                               #appLauncherBackdrop .launcher-divider {
                                 margin:5px 0!important;
                               }
-                              #appLauncherBackdrop .app-launcher-panel > :last-child {
+                              #appLauncherBackdrop .app-launcher > :last-child {
                                 margin-top:4px!important;
                                 padding-top:4px!important;
                                 font-size:9px!important;
@@ -784,7 +819,7 @@ class MainActivity : ComponentActivity() {
                               padding: 0 8px 12px !important;
                               box-sizing: border-box !important;
                             }
-                            #appLauncherBackdrop .app-launcher-panel {
+                            #appLauncherBackdrop .app-launcher {
                               width: 100% !important;
                               max-width: 100% !important;
                               max-height: 64dvh !important;
@@ -806,7 +841,7 @@ class MainActivity : ComponentActivity() {
                               grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
                               gap: 5px 4px !important;
                             }
-                            #appLauncherBackdrop .launcher-app {
+                            #appLauncherBackdrop .launcher-tile {
                               min-width: 0 !important;
                               min-height: 66px !important;
                               height: auto !important;
