@@ -89,12 +89,31 @@ class MainActivity : ComponentActivity() {
                 // Make the app launcher dismissible by tapping outside its panel.
                 val launcherDismissFix = """
                     (function() {
-                      if (window.__seaMartLauncherDismissFix) return;
-                      window.__seaMartLauncherDismissFix = true;
-                      document.addEventListener('click', function(e) {
+                      if (window.__seaMartLauncherFixV2) return;
+                      window.__seaMartLauncherFixV2 = true;
+                      function bindLauncher() {
+                        var button = document.querySelector('.app-launcher-trigger');
                         var backdrop = document.getElementById('appLauncherBackdrop');
-                        if (backdrop && e.target === backdrop) backdrop.classList.add('hidden');
-                      }, true);
+                        if (!button || !backdrop) return false;
+                        // Replace the inline handler with one reliable WebView click handler.
+                        button.onclick = function(e) {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          backdrop.classList.toggle('hidden');
+                          return false;
+                        };
+                        backdrop.onclick = function(e) {
+                          if (e.target === backdrop) backdrop.classList.add('hidden');
+                        };
+                        var panel = backdrop.querySelector('.app-launcher-panel');
+                        if (panel) panel.onclick = function(e) { e.stopPropagation(); };
+                        return true;
+                      }
+                      if (!bindLauncher()) {
+                        document.addEventListener('DOMContentLoaded', bindLauncher, { once: true });
+                        setTimeout(bindLauncher, 300);
+                        setTimeout(bindLauncher, 1000);
+                      }
                       document.addEventListener('keydown', function(e) {
                         if (e.key === 'Escape') {
                           var backdrop = document.getElementById('appLauncherBackdrop');
@@ -648,7 +667,14 @@ class MainActivity : ComponentActivity() {
                               #cashierPage .product { padding: 7px !important; }
                               #cashierPage .product-name { font-size: 11px !important; }
                             }
-                            /* Android launcher: compact floating Odoo-style menu. */
+                            /* Keep Android launcher button above page layers and prevent hidden overlay from intercepting taps. */
+                            @media screen and (max-width: 850px) {
+                              header.topbar { position:relative!important; z-index:10001!important; }
+                              .app-launcher-trigger { position:relative!important; z-index:10002!important; pointer-events:auto!important; touch-action:manipulation!important; }
+                              #appLauncherBackdrop.hidden { display:none!important; visibility:hidden!important; pointer-events:none!important; }
+                              #appLauncherBackdrop:not(.hidden) { pointer-events:auto!important; }
+                            }
+/* Android launcher: compact floating Odoo-style menu. */
                             @media screen and (max-width: 850px) {
                               #appLauncherBackdrop {
                                 position:fixed!important;
