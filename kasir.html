@@ -4790,7 +4790,7 @@ async function finishSeaMartLogin(user){
  const member=await sb.from('store_members').select('store_id,role').eq('user_id',user.id).limit(1).maybeSingle();
  if(member.error)throw member.error;
  if(!member.data)throw new Error('Akun belum terhubung ke toko SeaMart.');
- window.seamartSupabase=sb;window.seamartStoreId=member.data.store_id;window.seamartUserId=user.id;window.seamartCashFlowSyncReady=false;ensureSeaMartOrderRealtime(sb,member.data.store_id);
+ window.seamartSupabase=sb;window.seamartStoreId=member.data.store_id;window.seamartUserId=user.id;window.seamartStoreRole=String(member.data.role||'').toLowerCase();window.seamartCashFlowSyncReady=false;ensureSeaMartOrderRealtime(sb,member.data.store_id);
  const loginRoot=document.getElementById('loginroot');if(loginRoot){loginRoot.style.display='block';loginRoot.innerHTML='<div class="login-screen"><div class="login-card" style="max-width:440px"><div class="login-brand" aria-label="Logo SeaMart"><svg viewBox="0 0 250 76" role="img" aria-label="SeaMart"><defs><linearGradient id="seaGlowLogin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6ff43"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs><path d="M154 13 Q190 -5 225 14 Q194 10 168 29 Q178 10 154 13Z" fill="url(#seaGlowLogin)"/><path d="M8 64 Q110 48 239 65 Q160 57 8 73Z" fill="url(#seaGlowLogin)"/><text x="8" y="55" font-size="51" font-weight="800" fill="#087b43">Sea</text><text x="102" y="55" font-size="51" font-weight="800" fill="#075b36">Mart</text></svg></div><h2 style="margin:8px 0 4px">Login berhasil!</h2><p style="color:#64748b;font-size:13px;margin:0">Menyiapkan data toko sebelum masuk kasir</p><div id="seamartSyncProgress"></div></div></div>';}
 // Show the real admin page immediately; do not leave the temporary blank-dashboard fallback visible during cloud sync.
  currentUser={username:user.email||user.id,nama:user.user_metadata?.name||user.email||'Pengguna SeaMart',role:['owner','admin','administrator','superadmin','pemilik'].includes(String(member.data.role||'').trim().toLowerCase())?'admin':'kasir'};
@@ -4884,7 +4884,7 @@ async function doLogin(){
   await finishSeaMartLogin(data.user);
  }catch(e){
   if(sb){try{await sb.auth.signOut();}catch(signOutError){console.warn('Gagal membersihkan sesi login:',signOutError);}}
-  window.seamartSupabase=null;window.seamartStoreId=null;window.seamartUserId=null;currentUser=null;
+  window.seamartSupabase=null;window.seamartStoreId=null;window.seamartUserId=null;window.seamartStoreRole=null;currentUser=null;
   showLogin();
   const message=e?.message||'Login gagal. Periksa email, password, dan koneksi internet.';
   const status=document.getElementById('cloudLoginError');if(status)status.textContent=message;
@@ -4902,6 +4902,7 @@ async function restoreSeaMartSession(){
  window.seamartSupabase=null;
  window.seamartStoreId=null;
  window.seamartUserId=null;
+ window.seamartStoreRole=null;
  window.seamartCashFlowSyncReady=false;
  const app=document.querySelector('.app');
  if(app)app.style.display='none';
@@ -4928,7 +4929,7 @@ async function logout(){
  }catch(e){alert('Belum berhasil keluar dari akun: '+(e.message||String(e))+'. Coba lagi.');return;}
  if(window.seamartStockChannel&&window.seamartSupabase){try{window.seamartSupabase.removeChannel(window.seamartStockChannel)}catch(e){}}
  if(window.seamartStockPollTimer)clearInterval(window.seamartStockPollTimer);
- window.seamartStockChannel=null;window.seamartStockPollTimer=null;window.seamartSupabase=null;window.seamartStoreId=null;window.seamartUserId=null;currentUser=null;cart=[];
+ window.seamartStockChannel=null;window.seamartStockPollTimer=null;window.seamartSupabase=null;window.seamartStoreId=null;window.seamartUserId=null;window.seamartStoreRole=null;currentUser=null;cart=[];
  document.querySelectorAll('.nav').forEach(b=>b.style.display='');const sessionLabel=document.getElementById('sessionUser');if(sessionLabel)sessionLabel.textContent='Belum login';const shiftAction=document.getElementById('shiftAction');if(shiftAction)shiftAction.style.display='none';showLogin();
 }
 function showPasswordRecoveryForm(sb){
@@ -6886,10 +6887,20 @@ async function manageStoreUsers(){
  const sb=window.seamartSupabase,store=window.seamartStoreId;
  if(!currentUser||currentUser.role!=='admin'){alert('Hanya administrator toko yang dapat mengelola pengguna.');return;}
  if(!sb||!store){alert('Koneksi toko belum tersedia. Login ulang lalu coba lagi.');return;}
+ const isOwner=String(window.seamartStoreRole||'').toLowerCase()==='owner'||String(window.seamartStoreRole||'').toLowerCase()==='pemilik';
  document.getElementById('crumb').textContent='Administrator Pengguna';
  document.querySelectorAll('.nav').forEach(b=>b.classList.remove('active'));
  const view=document.getElementById('view');
- view.innerHTML='<div class="pagehead"><div><h1>Administrator Pengguna</h1><div class="sub">Kelola anggota toko, peran, dan akses pengguna.</div></div><button class="btn-light" onclick="page(\'dashboard\')">Kembali</button></div><div class="panel store-member-add-panel"><h3>Tambah pengguna yang sudah terdaftar</h3><p class="muted">Masukkan User ID Supabase pengguna yang sudah memiliki akun. Pembuatan akun login baru memerlukan undangan admin yang aman di sisi server.</p><form onsubmit="event.preventDefault();addStoreMember()"><input id="newMemberId" class="field" style="width:100%;margin:6px 0 10px" placeholder="User ID Supabase (UUID)" required><select id="newMemberRole" class="field" style="width:100%;margin:0 0 12px"><option value="kasir">Kasir</option><option value="admin">Administrator</option></select><button class="btn-primary" type="submit">Tambahkan Pengguna</button></form></div><div class="panel store-member-list-panel"><div class="store-member-list-head"><h3>Daftar Pengguna Toko</h3><button class="btn-light store-member-refresh" onclick="manageStoreUsers()">Muat ulang</button></div><div id="storeUsersTable" class="muted">Memuat daftar pengguna…</div></div>';
+ view.innerHTML='<div class="pagehead"><div><h1>Administrator Pengguna</h1><div class="sub">Buat akun login kasir dan atur akses anggota toko.</div></div><button class="btn-light" onclick="page(\'dashboard\')">Kembali</button></div>'+
+ '<div class="panel store-member-add-panel"><h3>Buat akun pengguna baru</h3><p class="muted">Admin membuat email dan password langsung. Akun akan aktif setelah berhasil dibuat dan otomatis terhubung ke toko SeaMart. Password minimal 10 karakter dan tidak disimpan di daftar pengguna.</p>'+
+ '<form onsubmit="event.preventDefault();addStoreMember()">'+
+ '<label class="store-create-label">Nama pengguna<input id="newMemberName" class="field" type="text" maxlength="80" autocomplete="name" placeholder="Nama kasir" required></label>'+
+ '<label class="store-create-label">Email login<input id="newMemberEmail" class="field" type="email" maxlength="254" autocomplete="off" placeholder="nama@email.com" required></label>'+
+ '<label class="store-create-label">Password awal<input id="newMemberPassword" class="field" type="password" minlength="10" maxlength="72" autocomplete="new-password" placeholder="Minimal 10 karakter" required></label>'+
+ '<label class="store-create-label">Ulangi password<input id="newMemberPasswordConfirm" class="field" type="password" minlength="10" maxlength="72" autocomplete="new-password" placeholder="Ulangi password" required></label>'+
+ '<label class="store-create-label">Peran<select id="newMemberRole" class="field"><option value="kasir">Kasir</option>'+(isOwner?'<option value="admin">Administrator</option>':'')+'</select></label>'+
+ '<button id="createStoreMemberButton" class="btn-primary" type="submit">Buat Akun Pengguna</button><p id="createStoreMemberStatus" class="muted" role="status" aria-live="polite"></p></form></div>'+
+ '<div class="panel store-member-list-panel"><div class="store-member-list-head"><h3>Daftar Pengguna Toko</h3><button class="btn-light store-member-refresh" onclick="manageStoreUsers()">Muat ulang</button></div><div id="storeUsersTable" class="muted">Memuat daftar pengguna…</div></div>';
  await loadStoreMembers();
 }
 async function loadStoreMembers(){
@@ -6920,13 +6931,47 @@ async function loadStoreMembers(){
  root.innerHTML='<div class="tablewrap store-users-wrap"><table class="store-users-table"><thead><tr><th>User ID</th><th>Peran</th><th>Aksi</th></tr></thead><tbody>'+rows.map(m=>'<tr><td data-label="User ID"><code>'+esc(m.user_id)+'</code>'+(m.user_id===window.seamartUserId?' <b>(Anda)</b>':'')+'</td><td data-label="Peran"><select class="field store-member-role" id="memberRole_'+esc(m.user_id)+'" '+(m.role==='owner'||m.user_id===window.seamartUserId?'disabled':'')+'><option value="kasir" '+(m.role==='kasir'?'selected':'')+'>Kasir</option><option value="admin" '+(m.role==='admin'?'selected':'')+'>Administrator</option><option value="owner" '+(m.role==='owner'?'selected':'')+'>Pemilik</option></select></td><td data-label="Aksi"><div class="store-member-actions"><button class="btn-light store-member-save" '+(m.role==='owner'||m.user_id===window.seamartUserId?'disabled':'')+' onclick="updateStoreMemberRole(\''+esc(m.user_id)+'\')">Simpan</button><button class="btn-light store-member-disable" '+(m.role==='owner'||m.user_id===window.seamartUserId?'disabled':'')+' onclick="removeStoreMember(\''+esc(m.user_id)+'\')">Nonaktifkan</button></div></td></tr>').join('')+'</tbody></table></div>'
 }
 async function addStoreMember(){
- const sb=window.seamartSupabase,store=window.seamartStoreId,id=document.getElementById('newMemberId')?.value.trim(),role=document.getElementById('newMemberRole')?.value;
- if(!sb||!store||!id)return;
- if(!/^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(id)){alert('Format User ID Supabase tidak valid.');return;}
- if(id===window.seamartUserId){alert('Akun yang sedang digunakan tidak perlu ditambahkan lagi.');return;}
- const {error}=await sb.from('store_members').insert({store_id:store,user_id:id,role:role==='admin'?'admin':'kasir'});
- if(error){alert('Gagal menambahkan pengguna: '+error.message);return;}
- document.getElementById('newMemberId').value='';await loadStoreMembers();alert('Pengguna berhasil ditambahkan ke toko.');
+ const sb=window.seamartSupabase;
+ const name=document.getElementById('newMemberName')?.value.trim()||'';
+ const email=document.getElementById('newMemberEmail')?.value.trim().toLowerCase()||'';
+ const password=document.getElementById('newMemberPassword')?.value||'';
+ const confirmPassword=document.getElementById('newMemberPasswordConfirm')?.value||'';
+ const role=document.getElementById('newMemberRole')?.value||'kasir';
+ const button=document.getElementById('createStoreMemberButton');
+ const status=document.getElementById('createStoreMemberStatus');
+ if(!sb||!window.seamartStoreId){alert('Sesi toko belum tersedia. Silakan login ulang.');return;}
+ if(name.length<2||name.length>80){if(status)status.textContent='Nama harus 2–80 karakter.';return;}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){if(status)status.textContent='Format email tidak valid.';return;}
+ if(password.length<10){if(status)status.textContent='Password minimal 10 karakter.';return;}
+ if(password!==confirmPassword){if(status)status.textContent='Ulangi password harus sama.';return;}
+ if(!['kasir','admin'].includes(role)){if(status)status.textContent='Peran tidak valid.';return;}
+ if(role==='admin'&&!['owner','pemilik'].includes(String(window.seamartStoreRole||'').toLowerCase())){if(status)status.textContent='Hanya Pemilik yang dapat membuat Administrator.';return;}
+ if(button){button.disabled=true;button.textContent='Membuat akun…';}
+ if(status)status.textContent='Mengamankan pembuatan akun…';
+ try{
+  const {data,error}=await sb.functions.invoke('admin-create-user',{body:{name,email,password,role}});
+  if(error){
+   let detail=error.message||'Gagal menghubungi layanan pembuatan akun.';
+   try{const response=error.context;if(response&&typeof response.json==='function'){const payload=await response.json();if(payload?.error)detail=payload.error;}}catch(_){}
+   throw new Error(detail);
+  }
+  if(!data?.success||!data?.user?.id)throw new Error(data?.error||'Server belum mengonfirmasi pembuatan akun.');
+  const nameInput=document.getElementById('newMemberName');
+  const emailInput=document.getElementById('newMemberEmail');
+  const passwordInput=document.getElementById('newMemberPassword');
+  const confirmInput=document.getElementById('newMemberPasswordConfirm');
+  if(nameInput)nameInput.value='';
+  if(emailInput)emailInput.value='';
+  if(passwordInput)passwordInput.value='';
+  if(confirmInput)confirmInput.value='';
+  if(status)status.textContent='Akun berhasil dibuat untuk '+data.user.email+'. ID pengguna: '+data.user.id;
+  await loadStoreMembers();
+ }catch(e){
+  if(status)status.textContent=e?.message||'Gagal membuat akun pengguna.';
+ }finally{
+  const currentButton=document.getElementById('createStoreMemberButton');
+  if(currentButton){currentButton.disabled=false;currentButton.textContent='Buat Akun Pengguna';}
+ }
 }
 async function updateStoreMemberRole(id){
  const sb=window.seamartSupabase,store=window.seamartStoreId,role=document.getElementById('memberRole_'+id)?.value;
@@ -11020,6 +11065,13 @@ html,body{overscroll-behavior-y:none!important;-webkit-overflow-scrolling:touch}
 #storeUsersTable .store-member-actions button{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;min-height:42px!important;padding:8px 5px!important;white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important;writing-mode:horizontal-tb!important;text-orientation:mixed!important;line-height:1.2!important;font-size:12px!important}
 #storeUsersTable .store-users-table td[data-label="Aksi"]{min-width:0!important}
 @media(max-width:380px){#storeUsersTable .store-member-actions{grid-template-columns:1fr 1fr!important}#storeUsersTable .store-member-actions button{font-size:11px!important}}
+
+/* Secure admin-created user form */
+.store-member-add-panel form{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+.store-create-label{display:grid!important;gap:6px!important;color:#526273!important;font-size:13px!important;font-weight:700!important}
+.store-create-label .field{width:100%!important;min-width:0!important;min-height:48px!important;margin:0!important}
+#createStoreMemberButton{width:100%!important;min-height:50px!important;margin-top:4px!important}
+#createStoreMemberStatus{overflow-wrap:anywhere!important;line-height:1.5!important;margin:2px 0 0!important}
 </style>
 <script>
 (function(){
