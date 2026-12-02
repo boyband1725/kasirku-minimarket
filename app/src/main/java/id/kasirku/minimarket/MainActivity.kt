@@ -33,7 +33,7 @@ class MainActivity : ComponentActivity() {
         // Draw edge-to-edge, then apply system-bar/keyboard insets directly to the WebView.
         // This prevents the page header and bottom catalog from sitting underneath Android bars.
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        window.statusBarColor = Color.rgb(13, 91, 155)
+        window.statusBarColor = Color.rgb(6, 59, 145) // Lote Mart-inspired deep blue
         window.navigationBarColor = Color.rgb(245, 248, 251)
         WindowCompat.getInsetsController(window, window.decorView).apply {
             isAppearanceLightStatusBars = false
@@ -589,7 +589,7 @@ class MainActivity : ComponentActivity() {
         // Draw edge-to-edge, but inset the WebView container itself so HTML never
         // renders beneath Android's status bar, cutout, or navigation bar.
         val root = FrameLayout(this).apply {
-            setBackgroundColor(Color.rgb(245, 248, 251))
+            setBackgroundColor(Color.rgb(6, 59, 145)) // Blue behind the transparent Android status bar
             clipToPadding = true
             addView(
                 webView,
