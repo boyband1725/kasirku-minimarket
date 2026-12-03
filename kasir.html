@@ -3684,6 +3684,61 @@ body.seamart-pos-fullscreen .odoo-scan-hint{display:none!important}
  .store-member-refresh{width:100%!important}
  .store-member-actions{grid-template-columns:1fr!important}
 }
+
+/* SeaMart refreshed mobile dashboard and navigation */
+.mobile-brand{display:none}
+#seamartMobileBottomNav{display:none}
+@media(max-width:760px){
+ body{overflow-x:hidden!important;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+ .topbar{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:8px!important;width:100%!important;height:64px!important;min-height:64px!important;padding:0 12px!important;box-sizing:border-box!important;background:linear-gradient(105deg,#0874cf,#064da8)!important;border:0!important;box-shadow:0 3px 12px #063d8030!important;overflow:visible!important}
+ .topbar-left{display:flex!important;align-items:center!important;gap:9px!important;min-width:0!important;width:100%!important}
+ .topbar-left .mobile-menu-btn{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 56px!important;width:56px!important;min-width:56px!important;height:48px!important;padding:0 6px!important;border:0!important;border-radius:12px!important;background:#fff!important;color:#145b98!important;font-size:12px!important;font-weight:800!important;white-space:nowrap!important;box-shadow:0 2px 7px #003d801c!important}
+ .mobile-brand{display:flex!important;align-items:center!important;gap:5px!important;min-width:0!important;color:#fff!important;white-space:nowrap!important;font-size:18px!important;letter-spacing:-.4px!important}
+ .mobile-brand-icon{font-size:22px!important;line-height:1!important}
+ .mobile-brand strong{font-weight:900!important}
+ .mobile-brand>span:last-child{font-size:15px!important;font-weight:500!important}
+ .topbar .crumb{display:none!important}
+ .topbar .user{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex:0 0 auto!important;min-width:0!important;width:auto!important;max-width:none!important;gap:8px!important}
+ .topbar #seamartRefreshStatus,.topbar #sessionUser,.topbar #sessionAvatar,.topbar .sm-order-notify-wrap,.topbar .user>button[onclick="accountSettings()"],.topbar .user>button[onclick="logout()"]{display:none!important}
+ .topbar #seamartRefreshBtn{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 46px!important;width:46px!important;min-width:46px!important;height:46px!important;min-height:46px!important;margin:0!important;padding:0!important;border:0!important;border-radius:12px!important;background:#fff!important;color:#0756ad!important;font-size:0!important;box-shadow:0 2px 7px #003d801c!important}
+ .topbar #seamartRefreshBtn:after{content:"↻";font-size:27px!important;line-height:1!important}
+ .topbar #mobileCartTrigger{position:static!important;inset:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 46px!important;width:46px!important;min-width:46px!important;height:46px!important;min-height:46px!important;margin:0!important;padding:0!important;border:0!important;border-radius:12px!important;background:#fff!important;color:#073d78!important;box-shadow:0 2px 7px #003d801c!important;font-size:22px!important;gap:0!important}
+ .topbar #mobileCartTrigger span{font-size:23px!important}
+ .topbar #mobileCartTrigger b{position:absolute!important;transform:translate(17px,-17px)!important;min-width:19px!important;height:19px!important;padding:0 4px!important;background:#ed3345!important;color:#fff!important;font-size:10px!important;border:1px solid #fff!important}
+ #view{min-width:0!important;max-width:100%!important;overflow-x:hidden!important}
+ #view .content{padding:17px 14px 20px!important}
+ #view .pagehead{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important}
+ #view .pagehead h1{font-size:25px!important;line-height:1.2!important;color:#113b54!important}
+ #view .pagehead .toolbar{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important;align-items:center!important;gap:8px!important;width:100%!important;margin:0!important}
+ #view .pagehead .toolbar>*{min-width:0!important;max-width:100%!important;white-space:normal!important}
+ #view .pagehead .toolbar .btn-primary{min-height:48px!important;padding:9px 10px!important;font-size:13px!important}
+ #view .cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;width:100%!important;min-width:0!important;margin-bottom:13px!important}
+ #view .stat{min-width:0!important;max-width:100%!important;min-height:128px!important;padding:13px!important;border-radius:18px!important;overflow:hidden!important;box-shadow:0 3px 12px #16456b12!important}
+ #view .stat-top{font-size:12px!important;line-height:1.35!important;gap:6px!important}
+ #view .stat strong{font-size:20px!important;line-height:1.25!important;overflow-wrap:anywhere!important;margin-top:9px!important}
+ #view .stat small{font-size:12px!important;line-height:1.35!important;overflow-wrap:anywhere!important}
+ #view .panel{border-radius:18px!important;padding:15px!important}
+ #seamartMobileBottomNav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:80!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important;padding:7px 5px calc(7px + env(safe-area-inset-bottom,0px))!important;background:#fff!important;border-top:1px solid #dce6f2!important;box-shadow:0 -4px 16px #163c6015!important}
+ #seamartMobileBottomNav button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;min-height:58px!important;margin:0!important;padding:5px 2px!important;border:0!important;border-radius:12px!important;background:transparent!important;color:#64748b!important;white-space:nowrap!important}
+ #seamartMobileBottomNav button span{font-size:22px!important;line-height:1!important;font-weight:700!important}
+ #seamartMobileBottomNav button small{font-size:10px!important;line-height:1.2!important;font-weight:700!important}
+ #seamartMobileBottomNav button.active{background:#0868c9!important;color:#fff!important;box-shadow:0 3px 9px #0868c933!important}
+}
+@media(max-width:390px){
+ .topbar{padding:0 8px!important;gap:5px!important}
+ .topbar-left{gap:6px!important}
+ .topbar-left .mobile-menu-btn{flex-basis:52px!important;width:52px!important;min-width:52px!important;font-size:11px!important}
+ .mobile-brand{font-size:16px!important;gap:3px!important}
+ .mobile-brand-icon{font-size:19px!important}
+ .mobile-brand>span:last-child{font-size:13px!important}
+ .topbar .user{gap:5px!important}
+ .topbar #seamartRefreshBtn,.topbar #mobileCartTrigger{flex-basis:40px!important;width:40px!important;min-width:40px!important;height:42px!important;min-height:42px!important}
+ #view .stat{padding:11px!important;min-height:120px!important}
+ #view .stat strong{font-size:18px!important}
+ #seamartMobileBottomNav button small{font-size:9px!important}
+}
+@media(min-width:761px){.mobile-brand,#seamartMobileBottomNav{display:none!important}}
+
 </style>
 <script>
 window.__seamartRuntimeError = '';
@@ -4561,7 +4616,13 @@ window.addEventListener('error', function(e) {
  <div class="sidefoot">SeaMart POS · Web Preview</div>
 </aside>
 <main class="main">
- <header class="topbar"><div class="topbar-left"><button class="mobile-menu-btn" type="button" onclick="toggleAppLauncher()" aria-label="Buka daftar menu">☰ Menu</button><div class="crumb" id="crumb">Dashboard</div></div><div class="user"><button type="button" class="btn-light" id="seamartRefreshBtn" onclick="refreshSeaMartNow()" title="Ambil data terbaru tanpa memuat ulang halaman">↻ Refresh</button><span id="seamartRefreshStatus" aria-live="polite">Siap</span><span id="sessionUser">Belum login</span><div class="sm-order-notify-wrap"><button type="button" id="smOrderNotifyBtn" class="sm-order-notify-btn" onclick="toggleOrderNotifications()" aria-label="Notifikasi pesanan" title="Notifikasi pesanan"><span aria-hidden="true">🔔</span><b id="smOrderNotifyBadge" hidden>0</b></button><div id="smOrderNotifyPanel" class="sm-order-notify-panel" hidden><div class="sm-order-notify-head"><strong>Notifikasi Pesanan</strong><div class="sm-order-notify-tools"><button type="button" onclick="testSeaMartOrderAlarm()">🔊 Tes bunyi alarm</button><button type="button" onclick="stopSeaMartOrderAlarm()">Hentikan alarm</button><button type="button" onclick="clearOrderNotifications()">Tandai dibaca</button></div><div class="sm-order-voice-settings"><label for="smOrderVoiceSelect">Suara pengumuman (laki-laki tegas)</label><select id="smOrderVoiceSelect" onchange="setSeaMartNotificationVoice(this.value)"><option value="">Memuat pilihan suara…</option></select><button type="button" onclick="testSelectedSeaMartVoice()">▶ Coba suara</button></div></div><div id="smOrderNotifyItems" class="sm-order-notify-items"><div class="sm-order-notify-empty">Belum ada pesanan baru.</div></div></div></div><button type="button" class="mobile-cart-trigger" id="mobileCartTrigger" onclick="toggleMobileCart()" aria-label="Buka keranjang" aria-expanded="false"><span aria-hidden="true">🛒</span><b id="mobileCartCount">0</b></button><button class="btn-light" onclick="accountSettings()">Akun Saya</button><button class="btn-light" onclick="logout()">Keluar</button><div class="avatar" id="sessionAvatar">S</div></div></header><div class="odoo-appnav" id="inventoryAppNav"><span class="appnav-title">Inventory</span><button type="button" data-invnav="overview" onclick="page('dashboard')">Overview</button><button type="button" data-invnav="operations" onclick="page('stok')">Operations</button><button type="button" data-invnav="products" onclick="page('produk')">Products</button><button type="button" data-invnav="reporting" onclick="page('penjualan')">Reporting</button><button type="button" data-invnav="configuration" onclick="page('pengaturan')">Configuration</button></div><div class="app-launcher-backdrop" id="appLauncherBackdrop" onclick="closeAppLauncher()"><section class="app-launcher" role="dialog" aria-label="Daftar menu SeaMart" onclick="event.stopPropagation()">
+ <header class="topbar"><div class="topbar-left"><button class="mobile-menu-btn" type="button" onclick="toggleAppLauncher()" aria-label="Buka daftar menu">☰ Menu</button><div class="mobile-brand" aria-label="SeaMart POS"><span class="mobile-brand-icon">🛒</span><strong>SeaMart</strong><span>POS</span></div><div class="crumb" id="crumb">Dashboard</div></div><div class="user"><button type="button" class="btn-light" id="seamartRefreshBtn" onclick="refreshSeaMartNow()" title="Ambil data terbaru tanpa memuat ulang halaman">↻ Refresh</button><span id="seamartRefreshStatus" aria-live="polite">Siap</span><span id="sessionUser">Belum login</span><div class="sm-order-notify-wrap"><button type="button" id="smOrderNotifyBtn" class="sm-order-notify-btn" onclick="toggleOrderNotifications()" aria-label="Notifikasi pesanan" title="Notifikasi pesanan"><span aria-hidden="true">🔔</span><b id="smOrderNotifyBadge" hidden>0</b></button><div id="smOrderNotifyPanel" class="sm-order-notify-panel" hidden><div class="sm-order-notify-head"><strong>Notifikasi Pesanan</strong><div class="sm-order-notify-tools"><button type="button" onclick="testSeaMartOrderAlarm()">🔊 Tes bunyi alarm</button><button type="button" onclick="stopSeaMartOrderAlarm()">Hentikan alarm</button><button type="button" onclick="clearOrderNotifications()">Tandai dibaca</button></div><div class="sm-order-voice-settings"><label for="smOrderVoiceSelect">Suara pengumuman (laki-laki tegas)</label><select id="smOrderVoiceSelect" onchange="setSeaMartNotificationVoice(this.value)"><option value="">Memuat pilihan suara…</option></select><button type="button" onclick="testSelectedSeaMartVoice()">▶ Coba suara</button></div></div><div id="smOrderNotifyItems" class="sm-order-notify-items"><div class="sm-order-notify-empty">Belum ada pesanan baru.</div></div></div></div><button type="button" class="mobile-cart-trigger" id="mobileCartTrigger" onclick="toggleMobileCart()" aria-label="Buka keranjang" aria-expanded="false"><span aria-hidden="true">🛒</span><b id="mobileCartCount">0</b></button><button class="btn-light" onclick="accountSettings()">Akun Saya</button><button class="btn-light" onclick="logout()">Keluar</button><div class="avatar" id="sessionAvatar">S</div></div></header><nav id="seamartMobileBottomNav" aria-label="Navigasi utama">
+<button type="button" class="active" onclick="page('dashboard');document.querySelectorAll('#seamartMobileBottomNav button').forEach(b=>b.classList.toggle('active',b===this))"><span>⌂</span><small>Dashboard</small></button>
+<button type="button" onclick="page('kasir');document.querySelectorAll('#seamartMobileBottomNav button').forEach(b=>b.classList.toggle('active',b===this))"><span>▣</span><small>Kasir</small></button>
+<button type="button" onclick="page('produk');document.querySelectorAll('#seamartMobileBottomNav button').forEach(b=>b.classList.toggle('active',b===this))"><span>◇</span><small>Barang</small></button>
+<button type="button" onclick="page('penjualan');document.querySelectorAll('#seamartMobileBottomNav button').forEach(b=>b.classList.toggle('active',b===this))"><span>▥</span><small>Laporan</small></button>
+<button type="button" onclick="page('pengaturan');document.querySelectorAll('#seamartMobileBottomNav button').forEach(b=>b.classList.toggle('active',b===this))"><span>⚙</span><small>Pengaturan</small></button>
+</nav><div class="odoo-appnav" id="inventoryAppNav"><span class="appnav-title">Inventory</span><button type="button" data-invnav="overview" onclick="page('dashboard')">Overview</button><button type="button" data-invnav="operations" onclick="page('stok')">Operations</button><button type="button" data-invnav="products" onclick="page('produk')">Products</button><button type="button" data-invnav="reporting" onclick="page('penjualan')">Reporting</button><button type="button" data-invnav="configuration" onclick="page('pengaturan')">Configuration</button></div><div class="app-launcher-backdrop" id="appLauncherBackdrop" onclick="closeAppLauncher()"><section class="app-launcher" role="dialog" aria-label="Daftar menu SeaMart" onclick="event.stopPropagation()">
 <div class="launcher-brand">
  <div class="launcher-brandmark" aria-hidden="true"><svg viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19h34l-3-11H10L7 19Z"/><path d="M9 19v22h30V19M17 41V27h14v14"/><path d="M7 19c0 5 8 5 8 0 0 5 9 5 9 0 0 5 9 5 9 0 0 5 8 5 8 0"/></svg></div>
  <strong><span>Sea</span><em>Mart</em> POS</strong>
