@@ -7152,13 +7152,20 @@ function showCashierSessionReport(){
  const root=document.getElementById('view');
  if(!root)return;
  document.getElementById('crumb').textContent='Data Kasir';
+ const reportMobileNav=document.getElementById('seamartMobileBottomNav');if(reportMobileNav)reportMobileNav.style.display=currentUser?.role==='kasir'?'none':'';
  document.querySelectorAll('.nav').forEach(b=>b.classList.remove('active'));
  const money=v=>'Rp '+new Intl.NumberFormat('id-ID').format(Number(v||0));
  const parsed=v=>{if(!v)return null;const d=new Date(v);return Number.isNaN(d.getTime())?null:d;};
  const dateOnly=v=>{const d=parsed(v);return d?d.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}):'-';};
  const timeOnly=v=>{const d=parsed(v);return d?d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'-';};
  const dateTime=v=>{const d=parsed(v);return d?d.toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'-';};
- const shifts=[...(Array.isArray(db.shifts)?db.shifts:[])].sort((a,b)=>new Date(b.openedAt||0)-new Date(a.openedAt||0));
+ const allShifts=[...(Array.isArray(db.shifts)?db.shifts:[])];
+ // Kasir hanya boleh melihat sesi miliknya; Admin/Pemilik dapat melihat seluruh sesi toko.
+ const isCashier=String(currentUser?.role||'').toLowerCase()==='kasir';
+ const ownIds=new Set([currentUser?.id,window.seamartUserId].filter(Boolean).map(String));
+ const ownNames=new Set([currentUser?.username,currentUser?.loginId,window.seamartLoginId].filter(Boolean).map(x=>String(x).trim().toLowerCase()));
+ const shifts=allShifts.filter(sh=>!isCashier||ownIds.has(String(sh.userId||''))||ownNames.has(String(sh.loginId||sh.username||'').trim().toLowerCase()));
+ shifts.sort((a,b)=>new Date(b.openedAt||0)-new Date(a.openedAt||0));
  const rows=shifts.map(sh=>{
   const start=new Date(sh.openedAt||0).getTime(),end=sh.closedAt?new Date(sh.closedAt).getTime():Date.now();
   const sales=(Array.isArray(db.sales)?db.sales:[]).filter(x=>{
@@ -7167,7 +7174,9 @@ function showCashierSessionReport(){
    return Number.isFinite(t)&&t>=start&&t<=end&&(x.username===sh.username||x.cashier===sh.nama);
   });
   const revenue=sales.reduce((sum,x)=>sum+Number(x.total||0),0);
-  return {id:sh.userId||sh.username||sh.id||'-',nama:sh.nama||'-',openedAt:sh.openedAt,closedAt:sh.closedAt,revenue,status:sh.status==='open'?'Sedang buka':'Sudah tutup'};
+  const rawId=String(sh.loginId||sh.username||'').trim();
+  const displayId=rawId&&!rawId.includes('@')&&!/^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(rawId)?rawId:'-';
+  return {id:displayId,nama:sh.nama||'-',openedAt:sh.openedAt,closedAt:sh.closedAt,revenue,status:sh.status==='open'?'Sedang buka':'Sudah tutup'};
  });
  root.innerHTML='<div class="pagehead"><div><h1>Data Kasir</h1><div class="sub">Riwayat pengguna dan aktivitas setiap sesi kasir / admin.</div></div><button class="btn-light" onclick="page(\'kasir\')">Kembali ke Kasir</button></div><div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3 style="margin:0">Data Pengguna Kasir / Admin</h3><button class="btn-light" onclick="showCashierSessionReport()">Muat ulang</button></div><div style="overflow-x:auto;margin-top:14px"><table style="width:100%;min-width:760px;border-collapse:collapse"><thead><tr style="background:#eaf4fb;text-align:left"><th style="padding:12px">ID</th><th style="padding:12px">Nama</th><th style="padding:12px">Jam buka</th><th style="padding:12px">Tanggal buka</th><th style="padding:12px">Tanggal tutup kasir</th><th style="padding:12px;text-align:right">Pendapatan</th></tr></thead><tbody>'+ (rows.length?rows.map(x=>'<tr style="border-bottom:1px solid #e8ebef"><td style="padding:12px;overflow-wrap:anywhere">'+esc(x.id)+'</td><td style="padding:12px">'+esc(x.nama)+'</td><td style="padding:12px;white-space:nowrap">'+esc(timeOnly(x.openedAt))+'</td><td style="padding:12px;white-space:nowrap">'+esc(dateOnly(x.openedAt))+'</td><td style="padding:12px;white-space:nowrap">'+esc(dateTime(x.closedAt))+'</td><td style="padding:12px;text-align:right;font-weight:700;color:#075b9b;white-space:nowrap">'+money(x.revenue)+'</td></tr>').join(''):'<tr><td colspan="6" class="muted" style="padding:22px;text-align:center">Belum ada riwayat buka kasir.</td></tr>')+'</tbody></table></div><p class="muted" style="margin-top:12px;font-size:12px">Pendapatan dihitung dari total transaksi yang tercatat pada sesi kasir. Sesi yang masih terbuka menampilkan tanggal tutup “-”.</p></div>';
 }
