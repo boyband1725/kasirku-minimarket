@@ -69,8 +69,11 @@ Deno.serve(async (req: Request) => {
       .limit(1)
       .maybeSingle();
 
-    if (membershipError || !membership) {
-      return reply({ success: false, error: "Akun admin belum terhubung ke toko SeaMart." }, 403);
+    if (membershipError) {
+      return reply({ success: false, error: "Gagal membaca keanggotaan akun " + String(authData.user.email || "") + " (" + authData.user.id + "): " + membershipError.message }, 500);
+    }
+    if (!membership) {
+      return reply({ success: false, error: "Akun login " + String(authData.user.email || "") + " (" + authData.user.id + ") belum ditemukan di store_members." }, 403);
     }
 
     const callerRole = String(membership.role || "").toLowerCase();
