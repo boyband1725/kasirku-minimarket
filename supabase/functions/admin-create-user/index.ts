@@ -50,7 +50,7 @@ Deno.serve(async (req: Request) => {
     if (name.length < 2 || name.length > 80) {
       return reply({ success: false, error: "Nama harus terdiri dari 2 sampai 80 karakter." }, 400);
     }
-    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]{2,29}$/.test(loginId)) {\n      return reply({ success: false, error: "ID pengguna harus 3–30 karakter: huruf, angka, titik, garis bawah, atau tanda hubung." }, 400);\n    }\n    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return reply({ success: false, error: "Format email tidak valid." }, 400);
     }
     if (password.length < 10 || password.length > 72) {
