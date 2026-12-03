@@ -11084,6 +11084,14 @@ html,body{overscroll-behavior-y:none!important;-webkit-overflow-scrolling:touch}
 #storeUsersTable .store-users-table td[data-label="Aksi"]{min-width:0!important}
 @media(max-width:380px){#storeUsersTable .store-member-actions{grid-template-columns:1fr 1fr!important}#storeUsersTable .store-member-actions button{font-size:11px!important}}
 
+/* Mobile: remove duplicate header cart shortcut; POS has its own bottom cart control */
+@media(max-width:760px){
+ .topbar #mobileCartTrigger{display:none!important}
+ .topbar .user{max-width:calc(100% - 88px)!important;gap:7px!important}
+ .topbar #seamartRefreshBtn{display:inline-flex!important;position:static!important;flex:0 0 42px!important;width:42px!important;min-width:42px!important;height:40px!important}
+ .topbar .sm-order-notify-wrap{display:none!important}
+}
+
 /* SeaMart mobile header overlap fix — keep actions separated from floating cart */
 @media(max-width:760px){
  .topbar{display:flex!important;position:relative!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow:visible!important;gap:8px!important;padding:0 10px!important}
