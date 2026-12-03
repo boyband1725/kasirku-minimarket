@@ -7220,23 +7220,33 @@ async function loadStoreMembers(){
   const retry=document.createElement('button');retry.type='button';retry.className='btn-light';retry.textContent='Coba lagi';retry.onclick=loadStoreMembers;root.appendChild(retry);
  }
 }
-async function editStoreMember(id){
+function editStoreMember(id){
  const user=(window.seamartManagedUsers||[]).find(x=>x.id===id);
  if(!user)return alert('Data pengguna tidak ditemukan. Muat ulang daftar pengguna.');
- const name=prompt('Ubah nama pengguna:',user.name||'');if(name===null)return;
- const email=prompt('Ubah email login:',user.email||'');if(email===null)return;
- const loginId=prompt('ID login pengguna (contoh Hendar17):',user.login_id||'');if(loginId===null)return;
- const role=prompt('Peran pengguna: ketik kasir atau admin.',user.role==='cashier'?'kasir':(user.role||'kasir'));if(role===null)return;
- const normalizedRole=role.trim().toLowerCase();
- if(!['kasir','admin'].includes(normalizedRole))return alert('Peran harus kasir atau admin.');
- if(!confirm('Simpan perubahan nama, email login, dan peran untuk '+user.email+'?'))return;
- try{
-  const {data,error}=await window.seamartSupabase.functions.invoke('admin-manage-users',{body:{action:'update',user_id:id,name,email,login_id:loginId,role:normalizedRole}});
-  if(error){let message=error.message||'Gagal mengubah data.';try{const p=await error.context?.json?.();if(p?.error)message=p.error;}catch(_){}throw new Error(message);}
-  if(!data?.success)throw new Error(data?.error||'Server belum mengonfirmasi perubahan.');
-  alert('Berhasil. Data pengguna '+(data.user?.email||email)+' sudah diperbarui.');
-  await loadStoreMembers();
- }catch(e){alert('Gagal mengubah data pengguna: '+(e?.message||'Kesalahan tidak diketahui.'));}
+ const roleValue=String(user.role||'kasir').toLowerCase()==='cashier'?'kasir':String(user.role||'kasir').toLowerCase();
+ const root=document.getElementById('modalroot');
+ root.innerHTML='<div class="modalback sm-member-edit-backdrop" onclick="if(event.target===this)closeModal()"><form class="modal sm-member-edit-modal" onsubmit="event.preventDefault();saveStoreMemberEdit()">'+
+ '<div class="sm-member-edit-head"><div class="sm-member-edit-icon">♙</div><div><div class="sm-member-edit-kicker">SEAMART POS · ADMINISTRATOR</div><h2>Ubah Data Pengguna</h2><p>Perbarui identitas dan hak akses pengguna.</p></div><button type="button" class="sm-member-edit-x" onclick="closeModal()" aria-label="Tutup">×</button></div>'+
+ '<div class="sm-member-edit-fields"><label>Nama pengguna<input class="field" id="editMemberName" value="'+esc(user.name||'')+'" required maxlength="80" placeholder="Contoh: Hendar"></label>'+
+ '<label>Email login<input class="field" id="editMemberEmail" type="email" value="'+esc(user.email||'')+'" required placeholder="nama@email.com"></label>'+
+ '<label>ID login<input class="field" id="editMemberLoginId" value="'+esc(user.login_id||'')+'" required minlength="3" maxlength="30" pattern="[A-Za-z0-9][A-Za-z0-9._-]{2,29}" placeholder="Contoh: Hendar17"><small>Gunakan 3–30 karakter: huruf, angka, titik, garis bawah, atau strip.</small></label>'+
+ '<label>Peran pengguna<select class="field" id="editMemberRole"><option value="kasir" '+(roleValue==='kasir'?'selected':'')+'>Kasir</option><option value="admin" '+(roleValue==='admin'?'selected':'')+'>Administrator</option></select></label></div>'+
+ '<div class="sm-member-edit-actions"><button type="button" class="btn-light" onclick="closeModal()">Batal</button><button type="submit" class="btn-primary" id="saveStoreMemberEditButton">Simpan Perubahan</button></div></form></div>';
+}
+async function saveStoreMemberEdit(){
+ const userId=(window.seamartManagedUsers||[]).find(x=>x.id&&document.getElementById('editMemberEmail')?.value.trim().toLowerCase()===String(x.email||'').toLowerCase())?.id;
+ const name=document.getElementById('editMemberName')?.value.trim()||'';
+ const email=document.getElementById('editMemberEmail')?.value.trim().toLowerCase()||'';
+ const loginId=document.getElementById('editMemberLoginId')?.value.trim()||'';
+ const role=document.getElementById('editMemberRole')?.value||'kasir';
+ if(!userId)return alert('Data pengguna tidak ditemukan. Muat ulang daftar pengguna.');
+ if(!name||!email||!loginId)return alert('Lengkapi semua data pengguna.');
+ if(!/^[a-z0-9][a-z0-9._-]{2,29}$/i.test(loginId))return alert('ID login harus 3–30 karakter dan diawali huruf atau angka.');
+ const button=document.getElementById('saveStoreMemberEditButton');if(button){button.disabled=true;button.textContent='Menyimpan...';}
+ try{const {data,error}=await window.seamartSupabase.functions.invoke('admin-manage-users',{body:{action:'update',user_id:userId,name,email,login_id:loginId,role}});
+ if(error){let message=error.message||'Gagal mengubah data.';try{const p=await error.context?.json?.();if(p?.error)message=p.error;}catch(_){}throw new Error(message);}
+ if(!data?.success)throw new Error(data?.error||'Server belum mengonfirmasi perubahan.');closeModal();await loadStoreMembers();alert('Berhasil. Data pengguna '+(data.user?.email||email)+' sudah diperbarui.');
+ }catch(e){alert('Gagal mengubah data pengguna: '+(e?.message||'Kesalahan tidak diketahui.'));if(button){button.disabled=false;button.textContent='Simpan Perubahan';}}
 }
 async function addStoreMember(){
  const sb=window.seamartSupabase;
@@ -11449,6 +11459,22 @@ html,body{overscroll-behavior-y:none!important;-webkit-overflow-scrolling:touch}
  #storeUsersTable .store-member-actions{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;width:100%!important;min-width:0!important}
  #storeUsersTable .store-member-actions button{display:flex!important;width:100%!important;min-width:0!important;min-height:44px!important;box-sizing:border-box!important;align-items:center!important;justify-content:center!important;white-space:normal!important;writing-mode:horizontal-tb!important;line-height:1.25!important;font-size:13px!important}
 }
+/* Modern edit-user form: compact, responsive, and consistent with SeaMart blue theme */
+.sm-member-edit-modal{width:min(520px,100%)!important;max-height:min(90vh,780px)!important;overflow:auto!important;padding:0!important;border:1px solid #dce8f5!important;border-radius:22px!important}
+.sm-member-edit-head{display:flex;align-items:center;gap:13px;padding:21px 22px;background:linear-gradient(120deg,#0756ad,#1680cf);color:#fff}
+.sm-member-edit-icon{width:48px;height:48px;flex:0 0 48px;border-radius:15px;background:#ffffff24;display:grid;place-items:center;font-size:27px}
+.sm-member-edit-kicker{font-size:10px;letter-spacing:1.2px;font-weight:800;opacity:.85}
+.sm-member-edit-head h2{margin:3px 0 2px!important;font-size:20px!important;color:#fff}
+.sm-member-edit-head p{margin:0;color:#e5f1ff;font-size:12px}
+.sm-member-edit-x{margin-left:auto;align-self:flex-start;width:34px;height:34px;padding:0;border:1px solid #ffffff65;background:#ffffff18;color:#fff;font-size:23px;border-radius:10px}
+.sm-member-edit-fields{display:grid;gap:14px;padding:22px}
+.sm-member-edit-fields label{display:grid;gap:7px;color:#34465b;font-size:13px;font-weight:750}
+.sm-member-edit-fields .field{width:100%;min-width:0;min-height:48px;margin:0;border:1px solid #d7e2ef;border-radius:11px;padding:11px 13px;background:#fbfdff;color:#1d2939;outline:none}
+.sm-member-edit-fields .field:focus{border-color:#2679c8;box-shadow:0 0 0 3px #2679c81a}
+.sm-member-edit-fields small{font-size:11px;font-weight:500;color:#718096;line-height:1.45}
+.sm-member-edit-actions{display:flex;justify-content:flex-end;gap:9px;padding:0 22px 22px}
+.sm-member-edit-actions button{min-width:118px;min-height:46px;border-radius:11px}
+@media(max-width:520px){.sm-member-edit-backdrop{padding:12px!important}.sm-member-edit-modal{border-radius:18px!important}.sm-member-edit-head{padding:17px 15px}.sm-member-edit-head h2{font-size:18px!important}.sm-member-edit-fields{padding:17px 15px;gap:12px}.sm-member-edit-actions{padding:0 15px 17px}.sm-member-edit-actions button{flex:1;min-width:0}}
 </style>
 <script>
 (function(){
