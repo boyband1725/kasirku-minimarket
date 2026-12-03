@@ -10051,6 +10051,20 @@ html,body{min-height:100%;overflow-x:hidden}
  body:has(#modalroot .sm-payment-modal) #modalroot{z-index:2147483005!important}
 }
 </style>
+<style id="seamart-pos-fullscreen-bottom-nav-fix">
+/* POS mobile must use the full screen: hide the app-wide bottom navigation only while cashier is open. */
+@media screen and (max-width:900px){
+ body.seamart-pos-fullscreen #seamartMobileBottomNav{
+  display:none!important;visibility:hidden!important;pointer-events:none!important;
+ }
+ body.seamart-pos-fullscreen{
+  padding-bottom:0!important;
+ }
+ body.seamart-pos-fullscreen .content{
+  padding-bottom:12px!important;
+ }
+}
+</style>
 <!-- Trigger GitHub Pages redeployment; no UI changes. -->
 
 <style id="seamart-mobile-cart-sheet-polish">
