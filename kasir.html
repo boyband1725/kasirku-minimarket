@@ -11072,6 +11072,22 @@ html,body{overscroll-behavior-y:none!important;-webkit-overflow-scrolling:touch}
 .store-create-label .field{width:100%!important;min-width:0!important;min-height:48px!important;margin:0!important}
 #createStoreMemberButton{width:100%!important;min-height:50px!important;margin-top:4px!important}
 #createStoreMemberStatus{overflow-wrap:anywhere!important;line-height:1.5!important;margin:2px 0 0!important}
+
+/* SeaMart: definitive mobile layout for Administrator Pengguna */
+@media(max-width:700px){
+ #storeUsersTable{width:100%!important;min-width:0!important}
+ #storeUsersTable .store-users-wrap{display:block!important;width:100%!important;max-width:100%!important;overflow:visible!important}
+ #storeUsersTable .store-users-table{display:block!important;width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:separate!important;border-spacing:0!important}
+ #storeUsersTable .store-users-table thead{display:none!important}
+ #storeUsersTable .store-users-table tbody{display:block!important;width:100%!important}
+ #storeUsersTable .store-users-table tbody tr{display:block!important;width:100%!important;min-width:0!important;margin:0 0 12px!important;padding:13px!important;box-sizing:border-box!important;border:1px solid #dfe8f1!important;border-radius:14px!important;background:#fff!important;box-shadow:0 3px 12px #18385b0a!important}
+ #storeUsersTable .store-users-table tbody td{display:block!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;padding:8px 2px!important;border:0!important;text-align:left!important}
+ #storeUsersTable .store-users-table td:before{content:attr(data-label)!important;display:block!important;margin:0 0 6px!important;color:#718198!important;font-size:11px!important;font-weight:800!important;letter-spacing:.4px!important;text-transform:uppercase!important}
+ #storeUsersTable .store-users-table td code{display:block!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;padding:9px 10px!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important;word-break:break-word!important;background:#f1f6fc!important;border-radius:9px!important;color:#24496d!important;font-size:12px!important;line-height:1.55!important}
+ #storeUsersTable .store-member-role{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;min-height:44px!important;box-sizing:border-box!important}
+ #storeUsersTable .store-member-actions{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;width:100%!important;min-width:0!important}
+ #storeUsersTable .store-member-actions button{display:flex!important;width:100%!important;min-width:0!important;min-height:44px!important;box-sizing:border-box!important;align-items:center!important;justify-content:center!important;white-space:normal!important;writing-mode:horizontal-tb!important;line-height:1.25!important;font-size:13px!important}
+}
 </style>
 <script>
 (function(){
