@@ -59,7 +59,9 @@ Deno.serve(async(req:Request)=>{
   if(role==="admin"&&!["owner","pemilik"].includes(callerRole))return reply({success:false,error:"Hanya Pemilik yang dapat menetapkan Administrator."},403);
   const {data:updated,error:updateError}=await admin.auth.admin.updateUserById(id,{email,email_confirm:true,user_metadata:{name,full_name:name,login_id:loginId,app:"SeaMart POS"}});
   if(updateError)return reply({success:false,error:"Gagal mengubah identitas: "+updateError.message},400);
-  const {error:roleError}=await admin.from("store_members").update({role}).eq("store_id",membership.store_id).eq("user_id",id);
+  // UI/API memakai label "kasir", sedangkan constraint store_members mewajibkan nilai database "cashier".
+  const databaseRole=role==="kasir"?"cashier":"admin";
+  const {error:roleError}=await admin.from("store_members").update({role:databaseRole}).eq("store_id",membership.store_id).eq("user_id",id);
   if(roleError)return reply({success:false,error:"Identitas berubah, tetapi peran gagal disimpan: "+roleError.message},500);
   return reply({success:true,user:{id,email:updated.user?.email||email,name,login_id:loginId,role}});
  }catch(e){console.error("admin-manage-users failed:",e instanceof Error?e.message:"unknown");return reply({success:false,error:"Terjadi kesalahan server saat mengelola pengguna."},500);}
