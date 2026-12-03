@@ -7318,12 +7318,12 @@ async function finishSeaMartLogin(user){
  window.seamartSupabase=sb;window.seamartStoreId=member.data.store_id;window.seamartUserId=user.id;window.seamartCashFlowSyncReady=false;ensureSeaMartOrderRealtime(sb,member.data.store_id);
  const loginRoot=document.getElementById('loginroot');if(loginRoot){loginRoot.style.display='block';loginRoot.innerHTML='<div class="login-screen"><div class="login-card" style="max-width:440px"><div class="login-brand" aria-label="Logo SeaMart"><svg viewBox="0 0 250 76" role="img" aria-label="SeaMart"><defs><linearGradient id="seaGlowLogin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6ff43"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs><path d="M154 13 Q190 -5 225 14 Q194 10 168 29 Q178 10 154 13Z" fill="url(#seaGlowLogin)"/><path d="M8 64 Q110 48 239 65 Q160 57 8 73Z" fill="url(#seaGlowLogin)"/><text x="8" y="55" font-size="51" font-weight="800" fill="#087b43">Sea</text><text x="102" y="55" font-size="51" font-weight="800" fill="#075b36">Mart</text></svg></div><h2 style="margin:8px 0 4px">Login berhasil!</h2><p style="color:#64748b;font-size:13px;margin:0">Menyiapkan data toko sebelum masuk kasir</p><div id="seamartSyncProgress"></div></div></div>';}
 // Show the real admin page immediately; do not leave the temporary blank-dashboard fallback visible during cloud sync.
- currentUser={username:user.email||user.id,nama:user.user_metadata?.name||user.email||'Pengguna SeaMart',role:member.data.role==='owner'?'admin':'kasir'};
+ currentUser={username:user.email||user.id,nama:user.user_metadata?.name||user.email||'Pengguna SeaMart',role:normalizeSeaMartRole(member.data.role)};
  const earlyApp=document.querySelector('.app');if(earlyApp)earlyApp.style.display='';
  const earlyLoginRoot=document.getElementById('loginroot');if(earlyLoginRoot){earlyLoginRoot.innerHTML='';earlyLoginRoot.style.display='none';}
  document.getElementById('sessionUser').textContent=currentUser.nama+' · '+(currentUser.role==='admin'?'Admin':'Kasir');
  document.getElementById('sessionAvatar').textContent=currentUser.nama.slice(0,1).toUpperCase();
- document.querySelectorAll('.nav').forEach(b=>{b.style.display=currentUser.role==='kasir'&&!['kasir'].includes(b.dataset.page)?'none':''});
+ applySeaMartRoleAccess();
  document.getElementById('shiftAction').style.display='';updateShiftButton();page(currentUser.role==='kasir'?'kasir':'dashboard');
  async function syncSeaMartLegacySales(){
  const sb=window.seamartSupabase,store=window.seamartStoreId;
@@ -7384,12 +7384,12 @@ async function refreshSeaMartCloudSales(){
  updateSeaMartSyncProgress(100,'Master resmi 138 barang ditampilkan. Barang cloud di luar master tidak ditarik atau disinkronkan otomatis. Gunakan tombol sinkronisasi manual bila diperlukan.',{total:138,added:0,skipped:138,failed:0,finished:true});
  try{await refreshSeaMartNow();}catch(e){console.warn('Sinkronisasi master cloud awal belum berhasil:',e.message||e);}
  startSeaMartStockRealtime();
- currentUser={username:user.email||user.id,nama:user.user_metadata?.name||user.email||'Pengguna SeaMart',role:member.data.role==='owner'?'admin':'kasir'};
+ currentUser={username:user.email||user.id,nama:user.user_metadata?.name||user.email||'Pengguna SeaMart',role:normalizeSeaMartRole(member.data.role)};
  const app=document.querySelector('.app');if(app)app.style.display='';
  document.getElementById('loginroot').innerHTML='';document.getElementById('loginroot').style.display='none';
  document.getElementById('sessionUser').textContent=currentUser.nama+' · '+(currentUser.role==='admin'?'Admin':'Kasir');
  document.getElementById('sessionAvatar').textContent=currentUser.nama.slice(0,1).toUpperCase();
- document.querySelectorAll('.nav').forEach(b=>{b.style.display=currentUser.role==='kasir'&&!['kasir'].includes(b.dataset.page)?'none':''});
+ applySeaMartRoleAccess();
  document.getElementById('shiftAction').style.display='';updateShiftButton();page(currentUser.role==='kasir'?'kasir':'dashboard');
 }
 let seamartLoginBusy=false;
@@ -7439,7 +7439,7 @@ async function logout(){
  if(window.seamartStockChannel&&window.seamartSupabase){try{window.seamartSupabase.removeChannel(window.seamartStockChannel)}catch(e){}}
  if(window.seamartStockPollTimer)clearInterval(window.seamartStockPollTimer);
  window.seamartStockChannel=null;window.seamartStockPollTimer=null;window.seamartSupabase=null;window.seamartStoreId=null;window.seamartUserId=null;currentUser=null;cart=[];
- document.querySelectorAll('.nav').forEach(b=>b.style.display='');document.getElementById('sessionUser').textContent='Belum login';document.getElementById('shiftAction').style.display='none';showLogin();
+ applySeaMartRoleAccess();document.getElementById('sessionUser').textContent='Belum login';document.getElementById('shiftAction').style.display='none';showLogin();
 }
 function showPasswordRecoveryForm(sb){
  const root=document.getElementById('loginroot');
@@ -7758,7 +7758,7 @@ const dateNow=()=>new Date().toLocaleString('id-ID');function toggleMobileMenu()
 function closeMobileMenu(){document.body.classList.remove('mobile-menu-open')}
 function toggleAppLauncher(){const el=document.getElementById("appLauncherBackdrop");if(!el)return;const opening=!el.classList.contains("open");el.classList.toggle("open",opening);el.setAttribute("aria-hidden",String(!opening));document.body.classList.toggle("launcher-open",opening)}function closeAppLauncher(ev){if(ev){ev.preventDefault();ev.stopPropagation()}const el=document.getElementById("appLauncherBackdrop");if(el){el.classList.remove("open");el.setAttribute("aria-hidden","true")}document.body.classList.remove("launcher-open")}document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAppLauncher()});document.addEventListener("click",function(e){const b=document.getElementById("appLauncherBackdrop");if(b&&b.classList.contains("open")&&e.target===b)closeAppLauncher(e)},true);function openAppPage(p){const routes=["dashboard","kasir","produk","ubahbarang","stok","penjualan","akun","aruskas","pengaturan","pesanan"];if(!routes.includes(p)){alert("Menu SeaMart tidak ditemukan.");return}closeAppLauncher();page(p)}
 function exitPosToMenu(){const target=window.seamartLastPage&&window.seamartLastPage!=='kasir'?window.seamartLastPage:'dashboard';page(target);}
-function page(p){if(!currentUser){showLogin();return}if(p==='kasir'&&!currentShift()){window.seamartPendingCashierOpen=true;toggleCashierShift();return}if(p==='kasir'&&window.seamartCurrentPage!=='kasir')window.seamartLastPage=window.seamartCurrentPage||'dashboard';window.seamartCurrentPage=p;document.body.classList.toggle('seamart-pos-fullscreen',p==='kasir');document.querySelector('.app')?.classList.toggle('odoo-inventory',['produk','stok','supplier'].includes(p));document.querySelectorAll('[data-invnav]').forEach(b=>b.classList.toggle('active',b.dataset.invnav===({dashboard:'overview',stok:'operations',produk:'products',penjualan:'reporting',pengaturan:'configuration'}[p])));if(!currentUser){showLogin();return}if(currentUser.role==='kasir'&&p!=='kasir'){alert('Akun kasir hanya dapat membuka menu Kasir.');return}if(p==='kasir'&&!requireOpenShift())return;document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.getElementById('crumb').textContent=({dashboard:'Dashboard',kasir:'Kasir / Point of Sale',produk:'MASTER BARANG',stok:'Stok & Mutasi',supplier:'Data Supplier',penjualan:'Laporan Penjualan',pengaturan:'Pengaturan & Data',akun:'Daftar Akun (COA)', aruskas:'Arus Kas',pesanan:'Pesanan Online'})[p];({dashboard:dashboard,kasir:pos,produk:products,ubahbarang:editProductsPage,stok:stock,supplier:suppliersPage,penjualan:sales,pengaturan:settings,akun:accounts, aruskas:cashFlowPage,pesanan:onlineOrdersPage}[p])()}
+function page(p){if(!currentUser){showLogin();return}if(currentUser.role==='kasir'&&p!=='kasir'){alert('Akun kasir hanya dapat membuka menu Kasir.');return}if(p==='kasir'&&!currentShift()){window.seamartPendingCashierOpen=true;toggleCashierShift();return}if(p==='kasir'&&window.seamartCurrentPage!=='kasir')window.seamartLastPage=window.seamartCurrentPage||'dashboard';window.seamartCurrentPage=p;document.body.classList.toggle('seamart-pos-fullscreen',p==='kasir');document.querySelector('.app')?.classList.toggle('odoo-inventory',['produk','stok','supplier'].includes(p));document.querySelectorAll('[data-invnav]').forEach(b=>b.classList.toggle('active',b.dataset.invnav===({dashboard:'overview',stok:'operations',produk:'products',penjualan:'reporting',pengaturan:'configuration'}[p])));if(!currentUser){showLogin();return}if(p==='kasir'&&!requireOpenShift())return;document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.getElementById('crumb').textContent=({dashboard:'Dashboard',kasir:'Kasir / Point of Sale',produk:'MASTER BARANG',stok:'Stok & Mutasi',supplier:'Data Supplier',penjualan:'Laporan Penjualan',pengaturan:'Pengaturan & Data',akun:'Daftar Akun (COA)', aruskas:'Arus Kas',pesanan:'Pesanan Online'})[p];({dashboard:dashboard,kasir:pos,produk:products,ubahbarang:editProductsPage,stok:stock,supplier:suppliersPage,penjualan:sales,pengaturan:settings,akun:accounts, aruskas:cashFlowPage,pesanan:onlineOrdersPage}[p])()}
 document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{page(b.dataset.page);closeMobileMenu()});
 let seamartLastPage='dashboard';
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.page!=='kasir')seamartLastPage=b.dataset.page;}));
@@ -9447,6 +9447,7 @@ function accounts(){
 }
 async function accountSettings(){
  if(!currentUser){showLogin();return;}
+ if(currentUser.role==='kasir'){alert('Pengaturan akun hanya dapat dibuka oleh Admin.');return;}
  const sb=window.seamartSupabase;
  if(!sb){alert('Sesi akun belum terhubung. Silakan login ulang.');return;}
  let email='';
@@ -13870,6 +13871,37 @@ function showActiveCashierSession(shiftOverride){
 }
 window.toggleCashierShift=toggleCashierShift;window.updateShiftButton=updateShiftButton;
 </script>
+
+<style id="seamart-role-access-locks">
+button.role-locked{opacity:.42!important;filter:grayscale(1)!important;cursor:not-allowed!important;box-shadow:none!important;transform:none!important}
+button.role-locked:hover{opacity:.42!important;filter:grayscale(1)!important}
+</style>
+<script id="seamart-role-access-control">
+function normalizeSeaMartRole(value){
+ const role=String(value||'').trim().toLowerCase();
+ return ['owner','admin','administrator','superadmin','super_admin'].includes(role)?'admin':'kasir';
+}
+function applySeaMartRoleAccess(){
+ const isCashier=!!currentUser&&currentUser.role==='kasir';
+ const controls=document.querySelectorAll('.nav[data-page], #inventoryAppNav [data-invnav], #appLauncherBackdrop .launcher-tile, #appLauncherBackdrop .launcher-row, button[onclick="accountSettings()"]');
+ controls.forEach(button=>{
+  let allowed=!isCashier;
+  if(isCashier){
+   if(button.matches('.nav[data-page]'))allowed=button.dataset.page==='kasir';
+   else if(button.matches('#appLauncherBackdrop .launcher-tile, #appLauncherBackdrop .launcher-row')){
+    const action=button.getAttribute('onclick')||'';
+    allowed=action.includes("'kasir'")||action.includes('"kasir"')||action.includes("'pos'")||action.includes('"pos"');
+   }else allowed=false;
+  }
+  button.disabled=!allowed;
+  button.classList.toggle('role-locked',!allowed);
+  button.setAttribute('aria-disabled',allowed?'false':'true');
+  if(!allowed){button.dataset.roleLockTitle='1';button.title='Menu khusus Admin';}
+  else if(button.dataset.roleLockTitle){button.removeAttribute('title');delete button.dataset.roleLockTitle;}
+ });
+}
+</script>
+
 </body>
 <style id="seamart-pc-payment-summary-three-column">
 /* Desktop: align Total, Uang Diterima and Kembalian as three equal payment cards. */
