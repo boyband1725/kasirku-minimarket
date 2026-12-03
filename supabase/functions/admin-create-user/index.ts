@@ -102,10 +102,13 @@ Deno.serve(async (req: Request) => {
     }
     createdUserId = created.user.id;
 
+    // The store_members database constraint uses the canonical role "cashier".
+    // Keep the UI/API label "kasir", but store the database value expected by the constraint.
+    const databaseRole = requestedRole === "kasir" ? "cashier" : "admin";
     const { error: insertError } = await adminClient.from("store_members").insert({
       store_id: membership.store_id,
       user_id: created.user.id,
-      role: requestedRole,
+      role: databaseRole,
     });
 
     if (insertError) {
