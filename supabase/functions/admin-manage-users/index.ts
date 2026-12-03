@@ -6,6 +6,8 @@ Deno.serve(async(req:Request)=>{
  if(req.method==="OPTIONS")return new Response("ok",{headers:corsHeaders});
  if(req.method!=="POST")return reply({success:false,error:"Gunakan metode POST."},405);
  try{
+  const url=Deno.env.get("SUPABASE_URL"),anon=Deno.env.get("SUPABASE_ANON_KEY"),service=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if(!url||!anon||!service)return reply({success:false,error:"Konfigurasi server Supabase belum lengkap."},500);
   const body=await req.json();
   const action=String(body?.action||"list");
   // Login by public SeaMart ID: resolve the ID server-side, never expose the account email.
@@ -24,8 +26,6 @@ Deno.serve(async(req:Request)=>{
   }
   const auth=req.headers.get("Authorization")||"";
   if(!auth.startsWith("Bearer "))return reply({success:false,error:"Sesi admin tidak ditemukan. Login ulang."},401);
-  const url=Deno.env.get("SUPABASE_URL"),anon=Deno.env.get("SUPABASE_ANON_KEY"),service=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  if(!url||!anon||!service)return reply({success:false,error:"Konfigurasi server Supabase belum lengkap."},500);
   const authClient=createClient(url,anon,{auth:{persistSession:false,autoRefreshToken:false}});
   const {data:authData,error:authError}=await authClient.auth.getUser(auth.slice(7));
   if(authError||!authData.user)return reply({success:false,error:"Sesi admin tidak valid. Login ulang."},401);
