@@ -7100,15 +7100,24 @@ async function printOnlineOrder(id){
 }
 
 function cashFlowPage(){
- const rows=db.cashflows.slice().sort((a,b)=>new Date(b.at||b.time)-new Date(a.at||a.time));
- const masuk=rows.filter(x=>x.type==='Masuk').reduce((n,x)=>n+Number(x.amount||0),0);
- const keluar=rows.filter(x=>x.type==='Keluar').reduce((n,x)=>n+Number(x.amount||0),0);
- const penjualan=db.sales.reduce((n,x)=>n+Number(x.total||0),0);
- document.getElementById('view').innerHTML=`<div class="pagehead"><div><h1>Arus Kas</h1><div class="sub">Catat uang masuk dan keluar agar keuangan toko lebih tertata.</div></div></div>
- <div class="notice">${window.seamartCashFlowSyncReady?"Arus kas tersambung ke cloud dan dapat dibuka dari HP maupun komputer.":"Sinkronisasi belum aktif. Pastikan tabel cash_flows sudah dibuat di Supabase, lalu login ulang."}</div>
- <div class="cards"><div class="stat"><div class="stat-top">Kas Masuk Aktual</div><strong>${rupiah(masuk)}</strong></div><div class="stat"><div class="stat-top">Kas Keluar</div><strong>${rupiah(keluar)}</strong></div><div class="stat"><div class="stat-top">Penjualan Tercatat</div><strong>${rupiah(penjualan)}</strong></div><div class="stat"><div class="stat-top">Saldo Arus Kas</div><strong>${rupiah(masuk-keluar)}</strong><small>Kas masuk aktual − kas keluar (penjualan tidak dihitung dua kali)</small></div></div>
- <div class="panel"><h3>Tambah Catatan Kas</h3><div class="formgrid"><label>Jenis<select id="cf_type" class="field"><option>Masuk</option><option>Keluar</option></select></label><label>Tanggal<input id="cf_date" type="date" class="field" value="${new Date().toISOString().slice(0,10)}"></label><label>Kategori<input id="cf_category" class="field" placeholder="Contoh: Modal, Belanja barang, Listrik"></label><label>Nominal<input id="cf_amount" type="number" min="1" class="field" placeholder="Masukkan nominal"></label><label style="grid-column:1/-1">Keterangan<input id="cf_note" class="field" style="width:100%" placeholder="Keterangan transaksi"></label></div><div class="actions"><button class="btn-primary" onclick="addCashFlow()">Simpan Catatan</button></div></div>
- <div class="panel"><h3>Riwayat Arus Kas</h3>${rows.length?`<div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Kategori</th><th>Keterangan</th><th>Nominal</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.date||x.time||'-')}</td><td><span class="pill">${esc(x.type)}</span></td><td>${esc(x.category||'-')}</td><td>${esc(x.note||'-')}</td><td><b>${rupiah(x.amount)}</b></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Belum ada catatan kas manual.</div>'}</div>`;
+ const all=(Array.isArray(db.cashflows)?db.cashflows:[]).slice().sort((a,b)=>new Date(b.at||b.time||b.date)-new Date(a.at||a.time||a.date));
+ const today=new Date().toISOString().slice(0,10),monthStart=new Date(new Date().getFullYear(),new Date().getMonth(),1).toISOString().slice(0,10);
+ const oldStart=document.getElementById('cf_start')?.value||monthStart,oldEnd=document.getElementById('cf_end')?.value||today,oldSearch=document.getElementById('cf_search')?.value||'';
+ const rows=all.filter(x=>{const d=String(x.date||x.time||x.at||'').slice(0,10),q=[x.type,x.category,x.note,x.createdBy].join(' ').toLowerCase();return (!oldStart||d>=oldStart)&&(!oldEnd||d<=oldEnd)&&q.includes(oldSearch.toLowerCase());});
+ const masuk=rows.filter(x=>x.type==='Masuk').reduce((n,x)=>n+Number(x.amount||0),0),keluar=rows.filter(x=>x.type==='Keluar').reduce((n,x)=>n+Number(x.amount||0),0),penjualan=db.sales.reduce((n,x)=>n+Number(x.total||0),0);
+ const fmt=n=>rupiah(n);
+ document.getElementById('view').innerHTML=`
+ <section class="sm-odoo-control">
+  <div class="sm-odoo-breadcrumb"><span>Accounting</span><span>›</span><b>Reporting / Cash Flow</b></div>
+  <div class="sm-odoo-titlebar"><div><h1>Laporan Kas &amp; Keuangan</h1><p>Ringkasan transaksi kas masuk, kas keluar, dan saldo arus kas toko</p></div><div class="sm-odoo-actions"><button class="btn-light" onclick="cashFlowPage()">↻ Muat ulang</button><button class="btn-primary" onclick="document.getElementById('cf_type').focus()">＋ Catat Kas</button></div></div>
+  <div class="sm-odoo-searchline"><label class="sm-odoo-search"><span>⌕</span><input id="cf_search" value="${esc(oldSearch)}" placeholder="Cari kategori, keterangan, atau jenis transaksi..." oninput="cashFlowPage()"></label><div class="sm-odoo-datefilters"><label>Dari <input id="cf_start" type="date" value="${oldStart}" onchange="cashFlowPage()"></label><label>Sampai <input id="cf_end" type="date" value="${oldEnd}" onchange="cashFlowPage()"></label></div></div>
+ </section>
+ <section class="sm-odoo-finance-kpis">
+  <article><span>Kas Masuk</span><b class="in">${fmt(masuk)}</b></article><article><span>Kas Keluar</span><b class="out">${fmt(keluar)}</b></article><article><span>Saldo Arus Kas</span><b>${fmt(masuk-keluar)}</b></article><article><span>Penjualan Tercatat</span><b>${fmt(penjualan)}</b><small>Informasi penjualan terpisah, tidak dijumlahkan kembali ke kas masuk.</small></article>
+ </section>
+ <section class="sm-odoo-form-card"><div class="sm-odoo-form-title"><div><b>Catat Transaksi Kas</b><small>Tambah penerimaan atau pengeluaran kas secara manual</small></div><span>＋</span></div><div class="formgrid"><label>Jenis<select id="cf_type" class="field"><option>Masuk</option><option>Keluar</option></select></label><label>Tanggal<input id="cf_date" type="date" class="field" value="${today}"></label><label>Kategori<input id="cf_category" type="text" class="field" placeholder="Modal, belanja, listrik..."></label><label>Nominal<input id="cf_amount" type="number" min="1" class="field" placeholder="Masukkan nominal"></label><label style="grid-column:1/-1">Keterangan<input id="cf_note" class="field" style="width:100%" placeholder="Keterangan transaksi"></label></div><div class="actions"><button class="btn-primary" onclick="addCashFlow()">Simpan Transaksi</button></div></section>
+ <section class="sm-odoo-list sm-odoo-finance-list"><div class="sm-odoo-listbar"><div><b>Transaksi Kas</b><span>${rows.length} record</span></div><div class="sm-odoo-viewtools"><span>☷ Daftar</span><span>⌄ Urut: Tanggal terbaru</span></div></div><div class="sm-odoo-table-scroll"><table class="sm-odoo-table"><thead><tr><th>Tanggal</th><th>Jenis</th><th>Kategori</th><th>Keterangan</th><th>Pengguna</th><th style="text-align:right">Nominal</th></tr></thead><tbody>${rows.length?rows.map(x=>`<tr><td>${esc(x.date||x.time||'-')}</td><td><span class="sm-cash-pill ${x.type==='Masuk'?'is-in':'is-out'}">${esc(x.type)}</span></td><td>${esc(x.category||'-')}</td><td>${esc(x.note||'-')}</td><td>${esc(x.createdBy||'-')}</td><td class="num"><b>${fmt(x.amount)}</b></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Tidak ada transaksi kas pada periode ini.</td></tr>'}</tbody><tfoot><tr><td colspan="5">TOTAL PERIODE</td><td class="num">${fmt(masuk-keluar)}</td></tr></tfoot></table></div></section>
+ <div class="sm-odoo-sync-note">${window.seamartCashFlowSyncReady?"● Arus kas tersambung ke cloud dan dapat dibuka dari HP maupun komputer.":"Sinkronisasi belum aktif. Pastikan tabel cash_flows sudah dibuat di Supabase, lalu login ulang."} Saldo di atas merupakan kas masuk manual dikurangi kas keluar manual; penjualan ditampilkan terpisah agar tidak dihitung dua kali.</div>`;
 }
 async function addCashFlow(){
  const type=document.getElementById('cf_type').value,date=document.getElementById('cf_date').value,category=document.getElementById('cf_category').value.trim(),amount=Number(document.getElementById('cf_amount').value),note=document.getElementById('cf_note').value.trim();
@@ -10073,6 +10082,24 @@ html,body{min-height:100%;overflow-x:hidden}
  body:has(#modalroot .sm-payment-modal) .pos-mobile-cart-trigger{display:none!important}
  body:has(#modalroot .sm-payment-modal) #modalroot{z-index:2147483005!important}
 }
+</style>
+<style id="seamart-odoo-finance-report">
+.sm-odoo-finance-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:#fff;border:1px solid #dfe4e8;border-radius:4px;margin:0 0 12px;overflow:hidden}
+.sm-odoo-finance-kpis article{padding:13px 15px;border-right:1px solid #e9edef;min-width:0;display:flex;flex-direction:column;gap:6px}
+.sm-odoo-finance-kpis article:last-child{border-right:0}
+.sm-odoo-finance-kpis article span{font-size:11px;color:#7b8791}
+.sm-odoo-finance-kpis article>b{font-size:19px;color:#354b5c;font-weight:700;overflow-wrap:anywhere}
+.sm-odoo-finance-kpis article>b.in{color:#25845d}.sm-odoo-finance-kpis article>b.out{color:#bb7040}
+.sm-odoo-finance-kpis article small{font-size:9px;color:#929ca5;line-height:1.35}
+.sm-odoo-form-card{background:#fff;border:1px solid #dfe4e8;border-radius:4px;margin:0 0 12px;padding:14px 15px}
+.sm-odoo-form-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sm-odoo-form-title>div{display:flex;flex-direction:column;gap:3px}.sm-odoo-form-title b{font-size:13px;color:#3c5060}.sm-odoo-form-title small{font-size:10px;color:#8a959e}.sm-odoo-form-title>span{width:27px;height:27px;display:grid;place-items:center;border-radius:4px;background:#edf3f8;color:#3978a9}
+.sm-odoo-form-card .formgrid{gap:10px}.sm-odoo-form-card .field{border-radius:4px!important}
+.sm-cash-pill{display:inline-block;padding:3px 8px;border-radius:3px;font-size:10px;font-weight:700}
+.sm-cash-pill.is-in{background:#eaf5ef;color:#25845d}.sm-cash-pill.is-out{background:#fff2e8;color:#b56d3b}
+.sm-odoo-sync-note{margin-top:10px;padding:9px 12px;background:#f6f8fa;border:1px solid #e6eaed;border-radius:4px;color:#7e8a94;font-size:10px;line-height:1.5}
+@media(max-width:900px){.sm-odoo-finance-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.sm-odoo-finance-kpis article:nth-child(2){border-right:0}.sm-odoo-finance-kpis article:nth-child(-n+2){border-bottom:1px solid #e9edef}.sm-odoo-form-card{padding:12px}.sm-odoo-form-card .formgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.sm-odoo-finance-kpis article>b{font-size:16px}.sm-odoo-form-card .formgrid{grid-template-columns:1fr}}
 </style>
 <style id="seamart-odoo-authentic-list-view">
 .sm-odoo-control{background:#fff;border:1px solid #e3e7eb;border-radius:4px;margin-bottom:12px;padding:14px 16px;box-shadow:0 1px 2px #1c28330a}
