@@ -6,6 +6,22 @@ Deno.serve(async(req:Request)=>{
  if(req.method==="OPTIONS")return new Response("ok",{headers:corsHeaders});
  if(req.method!=="POST")return reply({success:false,error:"Gunakan metode POST."},405);
  try{
+  const body=await req.json();
+  const action=String(body?.action||"list");
+  // Login by public SeaMart ID: resolve the ID server-side, never expose the account email.
+  if(action==="login_by_id"){
+   const loginId=String(body?.login_id||"").trim().toLowerCase(),password=String(body?.password||"");
+   if(!/^[a-z0-9][a-z0-9._-]{2,29}$/.test(loginId)||!password)return reply({success:false,error:"ID pengguna atau password tidak valid."},400);
+   const admin=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
+   const listed=await admin.auth.admin.listUsers({page:1,perPage:1000});
+   if(listed.error)return reply({success:false,error:"Gagal memverifikasi ID pengguna."},500);
+   const matches=listed.data.users.filter(u=>String(u.user_metadata?.login_id||"").trim().toLowerCase()===loginId);
+   if(matches.length!==1||!matches[0].email)return reply({success:false,error:"ID pengguna tidak ditemukan atau belum diatur."},401);
+   const authClient=createClient(url,anon,{auth:{persistSession:false,autoRefreshToken:false}});
+   const signed=await authClient.auth.signInWithPassword({email:matches[0].email,password});
+   if(signed.error||!signed.data.session||!signed.data.user)return reply({success:false,error:"ID pengguna atau password salah."},401);
+   return reply({success:true,session:signed.data.session,user:{id:signed.data.user.id,email:signed.data.user.email}});
+  }
   const auth=req.headers.get("Authorization")||"";
   if(!auth.startsWith("Bearer "))return reply({success:false,error:"Sesi admin tidak ditemukan. Login ulang."},401);
   const url=Deno.env.get("SUPABASE_URL"),anon=Deno.env.get("SUPABASE_ANON_KEY"),service=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -13,7 +29,7 @@ Deno.serve(async(req:Request)=>{
   const authClient=createClient(url,anon,{auth:{persistSession:false,autoRefreshToken:false}});
   const {data:authData,error:authError}=await authClient.auth.getUser(auth.slice(7));
   if(authError||!authData.user)return reply({success:false,error:"Sesi admin tidak valid. Login ulang."},401);
-  const body=await req.json(),action=String(body?.action||"list"),admin=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
+  const admin=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
   const {data:membership,error:memberError}=await admin.from("store_members").select("store_id,role").eq("user_id",authData.user.id).limit(1).maybeSingle();
   if(memberError)return reply({success:false,error:"Gagal membaca keanggotaan akun "+String(authData.user.email||"")+" ("+authData.user.id+"): "+memberError.message},500); if(!membership)return reply({success:false,error:"Akun login "+String(authData.user.email||"")+" ("+authData.user.id+") belum ditemukan di store_members."},403);
   const callerRole=String(membership.role||"").toLowerCase();
