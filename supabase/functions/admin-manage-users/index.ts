@@ -15,7 +15,7 @@ Deno.serve(async(req:Request)=>{
   if(authError||!authData.user)return reply({success:false,error:"Sesi admin tidak valid. Login ulang."},401);
   const body=await req.json(),action=String(body?.action||"list"),admin=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
   const {data:membership,error:memberError}=await admin.from("store_members").select("store_id,role").eq("user_id",authData.user.id).limit(1).maybeSingle();
-  if(memberError||!membership)return reply({success:false,error:"Akun admin belum terhubung ke toko."},403);
+  if(memberError)return reply({success:false,error:"Gagal membaca keanggotaan akun "+String(authData.user.email||"")+" ("+authData.user.id+"): "+memberError.message},500); if(!membership)return reply({success:false,error:"Akun login "+String(authData.user.email||"")+" ("+authData.user.id+") belum ditemukan di store_members."},403);
   const callerRole=String(membership.role||"").toLowerCase();
   if(!["owner","pemilik","admin","administrator","superadmin"].includes(callerRole))return reply({success:false,error:"Hanya Admin/Pemilik yang dapat mengelola pengguna."},403);
   const {data:members,error:listError}=await admin.from("store_members").select("user_id,role").eq("store_id",membership.store_id);
