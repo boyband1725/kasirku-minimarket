@@ -5535,7 +5535,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const dateNow=()=>new Date().toLocaleString('id-ID');function toggleMobileMenu(){document.body.classList.toggle('mobile-menu-open')}
 function closeMobileMenu(){document.body.classList.remove('mobile-menu-open')}
 function toggleAppLauncher(){const el=document.getElementById("appLauncherBackdrop");if(el)el.classList.toggle("open")}function closeAppLauncher(){document.getElementById("appLauncherBackdrop")?.classList.remove("open")}function openAppPage(p){const routes=["dashboard","kasir","produk","ubahbarang","stok","penjualan","akun","aruskas","pengaturan","pesanan"];if(!routes.includes(p)){alert("Menu SeaMart tidak ditemukan.");return}closeAppLauncher();page(p)}
-function exitPosToMenu(){if(currentUser&&String(currentUser.role||'').toLowerCase()==='kasir'&&!currentShift()){if(confirm('Sesi kasir sudah ditutup. Keluar dari akun sekarang?'))logout();return;}const target=window.seamartLastPage&&window.seamartLastPage!=='kasir'?window.seamartLastPage:'dashboard';page(target);}
+function showSeaMartConfirm(message,onConfirm,title='Konfirmasi'){const root=document.getElementById('modalroot');if(!root)return;root.innerHTML=`<div class="modalback" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="smConfirmTitle" style="width:min(420px,100%);padding:0!important;overflow:hidden"><header style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;background:#0868bd;color:#fff"><h2 id="smConfirmTitle" style="margin:0!important;color:#fff!important;font-size:19px!important">${esc(title)}</h2><span aria-hidden="true" style="font-size:22px">ⓘ</span></header><div style="padding:20px;color:#33485d;font-size:15px;line-height:1.6">${esc(message)}</div><div class="actions" style="padding:0 20px 20px;margin:0"><button type="button" class="btn-light" onclick="closeModal()">Batal</button><button type="button" class="btn-primary" id="smConfirmAccept">Oke</button></div></section></div>`;document.getElementById('smConfirmAccept')?.addEventListener('click',()=>{closeModal();onConfirm?.();});}
+function exitPosToMenu(){if(currentUser&&String(currentUser.role||'').toLowerCase()==='kasir'&&!currentShift()){showSeaMartConfirm('Sesi kasir sudah ditutup. Keluar dari akun sekarang?',()=>logout(),'Keluar dari Akun');return;}const target=window.seamartLastPage&&window.seamartLastPage!=='kasir'?window.seamartLastPage:'dashboard';page(target);}
 function page(p){if(!currentUser){showLogin();return}if(currentUser.role==='kasir'&&p!=='kasir'){alert('Akun kasir hanya dapat membuka menu Kasir.');return}if(p==='kasir'&&!currentShift()){window.seamartPendingCashierOpen=true;toggleCashierShift();return}if(p==='kasir'&&window.seamartCurrentPage!=='kasir')window.seamartLastPage=window.seamartCurrentPage||'dashboard';window.seamartCurrentPage=p;document.body.classList.toggle('seamart-pos-fullscreen',p==='kasir');document.querySelector('.app')?.classList.toggle('odoo-inventory',['produk','stok','supplier'].includes(p));document.querySelectorAll('[data-invnav]').forEach(b=>b.classList.toggle('active',b.dataset.invnav===({dashboard:'overview',stok:'operations',produk:'products',penjualan:'reporting',pengaturan:'configuration'}[p])));if(p==='kasir'&&!requireOpenShift())return;document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.getElementById('crumb').textContent=({dashboard:'Dashboard',kasir:'Kasir / Point of Sale',produk:'MASTER BARANG',stok:'Stok & Mutasi',supplier:'Data Supplier',penjualan:'Laporan Penjualan',pengaturan:'Pengaturan & Data',akun:'Daftar Akun (COA)', aruskas:'Arus Kas',pesanan:'Pesanan Online'})[p];({dashboard:dashboard,kasir:pos,produk:products,ubahbarang:editProductsPage,stok:stock,supplier:suppliersPage,penjualan:sales,pengaturan:settings,akun:accounts, aruskas:cashFlowPage,pesanan:onlineOrdersPage}[p])()}
 document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{page(b.dataset.page);closeMobileMenu()});
 let seamartLastPage='dashboard';
@@ -10049,6 +10050,38 @@ html,body{min-height:100%;overflow-x:hidden}
  }
  body:has(#modalroot .sm-payment-modal) .pos-mobile-cart-trigger{display:none!important}
  body:has(#modalroot .sm-payment-modal) #modalroot{z-index:2147483005!important}
+}
+</style>
+<style id="seamart-unified-blue-white-popups">
+/* Unified SeaMart popup theme: clean blue header, white surface, rounded actions. */
+.modalback,#modalroot .modalback{
+ background:rgba(15,35,58,.58)!important;
+ backdrop-filter:blur(3px)!important;
+}
+.modalback .modal,#modalroot .modalback .modal{
+ background:#fff!important;color:#243447!important;
+ border:1px solid #d8e7f5!important;border-radius:20px!important;
+ padding:22px!important;box-shadow:0 22px 65px rgba(10,55,100,.24)!important;
+}
+.modalback .modal h2,#modalroot .modalback .modal h2{
+ color:#145b9c!important;font-weight:800!important;
+}
+.modalback .modal h3,#modalroot .modalback .modal h3{color:#23435f!important}
+.modalback .modal label,#modalroot .modalback .modal label{color:#38536b!important}
+.modalback .modal input:not([type=checkbox]),.modalback .modal select,.modalback .modal textarea,
+#modalroot .modalback .modal input:not([type=checkbox]),#modalroot .modalback .modal select,#modalroot .modalback .modal textarea{
+ border:1px solid #cbdced!important;border-radius:10px!important;background:#f8fbff!important;color:#20364b!important;
+}
+.modalback .modal .btn-primary,#modalroot .modalback .modal .btn-primary{
+ background:#0868bd!important;color:#fff!important;border:1px solid #0868bd!important;border-radius:11px!important;font-weight:800!important;
+}
+.modalback .modal .btn-light,#modalroot .modalback .modal .btn-light{
+ background:#edf5fc!important;color:#17578e!important;border:1px solid #c8dced!important;border-radius:11px!important;font-weight:700!important;
+}
+.modalback .modal .actions{gap:10px!important}
+@media(max-width:600px){
+ .modalback,#modalroot .modalback{padding:14px!important}
+ .modalback .modal,#modalroot .modalback .modal{padding:18px!important;border-radius:18px!important}
 }
 </style>
 <style id="seamart-pos-fullscreen-bottom-nav-fix">
