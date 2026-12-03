@@ -7213,7 +7213,7 @@ async function loadStoreMembers(){
   if(!data?.success)throw new Error(data?.error||'Server tidak mengembalikan daftar pengguna.');
   const rows=data.users||[];
   if(!rows.length){root.textContent='Belum ada pengguna terdaftar.';return;}
-  root.innerHTML='<div class="tablewrap store-users-wrap"><table class="store-users-table"><thead><tr><th>Nama / Email</th><th>ID Pengguna</th><th>Peran</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'+rows.map((m,i)=>'<tr><td data-label="Nama / Email"><b>'+esc(m.name||'Belum diisi')+'</b><br><small>'+esc(m.email||'Email tidak tersedia')+'</small></td><td data-label="ID Pengguna"><code>USR-'+String(i+1).padStart(3,'0')+'</code>'+(m.id===window.seamartUserId?' <b>(Anda)</b>':'')+'</td><td data-label="Peran">'+esc(m.role)+'</td><td data-label="Status"><span class="store-user-active">Aktif</span></td><td data-label="Aksi"><div class="store-member-actions"><button class="btn-light store-member-edit" '+(m.role==='owner'||m.id===window.seamartUserId?'disabled':'')+' onclick="editStoreMember(\''+esc(m.id)+'\')">Ubah Data</button><button class="btn-light store-member-disable" '+(m.role==='owner'||m.id===window.seamartUserId?'disabled':'')+' onclick="removeStoreMember(\''+esc(m.id)+'\')">Nonaktifkan</button></div></td></tr>').join('')+'</tbody></table></div>';
+  root.innerHTML='<div class="tablewrap store-users-wrap"><table class="store-users-table"><thead><tr><th>Nama / Email</th><th>ID Pengguna</th><th>Peran</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'+rows.map((m,i)=>'<tr><td data-label="Nama / Email"><b>'+esc(m.name||'Belum diisi')+'</b><br><small>'+esc(m.email||'Email tidak tersedia')+'</small></td><td data-label="ID Pengguna"><code>'+esc(m.login_id||'Belum diatur')+'</code>'+(m.id===window.seamartUserId?' <b>(Anda)</b>':'')+'</td><td data-label="Peran">'+esc(m.role)+'</td><td data-label="Status"><span class="store-user-active">Aktif</span></td><td data-label="Aksi"><div class="store-member-actions"><button class="btn-light store-member-edit" '+(m.role==='owner'||m.id===window.seamartUserId?'disabled':'')+' onclick="editStoreMember(\''+esc(m.id)+'\')">Ubah Data</button><button class="btn-light store-member-disable" '+(m.role==='owner'||m.id===window.seamartUserId?'disabled':'')+' onclick="removeStoreMember(\''+esc(m.id)+'\')">Nonaktifkan</button></div></td></tr>').join('')+'</tbody></table></div>';
   window.seamartManagedUsers=rows;
  }catch(e){
   root.textContent='Gagal memuat pengguna: '+(e?.message||'Kesalahan tidak diketahui.');
@@ -7226,7 +7226,7 @@ async function editStoreMember(id){
  const name=prompt('Ubah nama pengguna:',user.name||'');if(name===null)return;
  const email=prompt('Ubah email login:',user.email||'');if(email===null)return;
  const loginId=prompt('ID login pengguna (contoh Hendar17):',user.login_id||'');if(loginId===null)return;
- const role=prompt('Peran pengguna: ketik kasir atau admin.',user.role||'kasir');if(role===null)return;
+ const role=prompt('Peran pengguna: ketik kasir atau admin.',user.role==='cashier'?'kasir':(user.role||'kasir'));if(role===null)return;
  const normalizedRole=role.trim().toLowerCase();
  if(!['kasir','admin'].includes(normalizedRole))return alert('Peran harus kasir atau admin.');
  if(!confirm('Simpan perubahan nama, email login, dan peran untuk '+user.email+'?'))return;
