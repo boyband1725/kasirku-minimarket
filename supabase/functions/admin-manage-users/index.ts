@@ -40,23 +40,27 @@ Deno.serve(async(req:Request)=>{
    const result=await admin.auth.admin.listUsers({page:1,perPage:1000});
    if(result.error)return reply({success:false,error:"Gagal membaca akun login: "+result.error.message},500);
    const map=new Map(result.data.users.map(u=>[u.id,u]));
-   return reply({success:true,users:(members||[]).map(m=>{const u=map.get(m.user_id);return {id:m.user_id,role:m.role,email:u?.email||"",name:String(u?.user_metadata?.name||u?.user_metadata?.full_name||"")};})});
+   return reply({success:true,users:(members||[]).map(m=>{const u=map.get(m.user_id);return {id:m.user_id,role:m.role,email:u?.email||"",name:String(u?.user_metadata?.name||u?.user_metadata?.full_name||""),login_id:String(u?.user_metadata?.login_id||"")};})});
   }
   if(action!=="update")return reply({success:false,error:"Aksi tidak dikenal."},400);
-  const id=String(body?.user_id||""),name=String(body?.name||"").trim().replace(/\s+/g," "),email=String(body?.email||"").trim().toLowerCase(),role=String(body?.role||"kasir").toLowerCase();
+  const id=String(body?.user_id||""),name=String(body?.name||"").trim().replace(/\s+/g," "),email=String(body?.email||"").trim().toLowerCase(),loginId=String(body?.login_id||"").trim(),role=String(body?.role||"kasir").toLowerCase();
   const target=(members||[]).find(m=>m.user_id===id);
   if(!target)return reply({success:false,error:"Pengguna tidak ditemukan di toko ini."},404);
   if(id===authData.user.id)return reply({success:false,error:"Gunakan menu Akun Saya untuk mengubah akun sendiri."},400);
   if(String(target.role).toLowerCase()==="owner")return reply({success:false,error:"Data Pemilik tidak dapat diubah dari menu ini."},403);
   if(target.role==="admin"&&!["owner","pemilik"].includes(callerRole))return reply({success:false,error:"Hanya Pemilik yang dapat mengubah Administrator."},403);
+  if(!/^[A-Za-z0-9][A-Za-z0-9._-]{2,29}$/.test(loginId))return reply({success:false,error:"ID pengguna harus 3–30 karakter."},400);
+  const allUsers=await admin.auth.admin.listUsers({page:1,perPage:1000});
+  if(allUsers.error)return reply({success:false,error:"Gagal memeriksa ID pengguna."},500);
+  if(allUsers.data.users.some(u=>u.id!==id&&String(u.user_metadata?.login_id||"").toLowerCase()===loginId.toLowerCase()))return reply({success:false,error:"ID pengguna sudah digunakan."},409);
   if(name.length<2||name.length>80)return reply({success:false,error:"Nama harus 2–80 karakter."},400);
   if(email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return reply({success:false,error:"Format email tidak valid."},400);
   if(!["kasir","admin"].includes(role))return reply({success:false,error:"Peran tidak valid."},400);
   if(role==="admin"&&!["owner","pemilik"].includes(callerRole))return reply({success:false,error:"Hanya Pemilik yang dapat menetapkan Administrator."},403);
-  const {data:updated,error:updateError}=await admin.auth.admin.updateUserById(id,{email,email_confirm:true,user_metadata:{name,full_name:name,app:"SeaMart POS"}});
+  const {data:updated,error:updateError}=await admin.auth.admin.updateUserById(id,{email,email_confirm:true,user_metadata:{name,full_name:name,login_id:loginId,app:"SeaMart POS"}});
   if(updateError)return reply({success:false,error:"Gagal mengubah identitas: "+updateError.message},400);
   const {error:roleError}=await admin.from("store_members").update({role}).eq("store_id",membership.store_id).eq("user_id",id);
   if(roleError)return reply({success:false,error:"Identitas berubah, tetapi peran gagal disimpan: "+roleError.message},500);
-  return reply({success:true,user:{id,email:updated.user?.email||email,name,role}});
+  return reply({success:true,user:{id,email:updated.user?.email||email,name,login_id:loginId,role}});
  }catch(e){console.error("admin-manage-users failed:",e instanceof Error?e.message:"unknown");return reply({success:false,error:"Terjadi kesalahan server saat mengelola pengguna."},500);}
 });
