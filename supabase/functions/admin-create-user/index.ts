@@ -43,6 +43,7 @@ Deno.serve(async (req: Request) => {
 
     const body = await req.json();
     const name = String(body?.name || "").trim().replace(/\s+/g, " ");
+    const loginId = String(body?.login_id || "").trim();
     const email = String(body?.email || "").trim().toLowerCase();
     const password = String(body?.password || "");
     const requestedRole = String(body?.role || "kasir").trim().toLowerCase();
@@ -87,13 +88,13 @@ Deno.serve(async (req: Request) => {
       return reply({ success: false, error: "Email tersebut sedang digunakan oleh akun admin ini." }, 409);
     }
 
-    // Create an immediately usable account. Password is sent only to Supabase Auth
+    const existingUsers = await adminClient.auth.admin.listUsers({ page: 1, perPage: 1000 });\n    if (existingUsers.error) return reply({ success: false, error: "Gagal memeriksa ID pengguna." }, 500);\n    if (existingUsers.data.users.some(u => String(u.user_metadata?.login_id || "").toLowerCase() === loginId.toLowerCase())) return reply({ success: false, error: "ID pengguna sudah digunakan. Pilih ID lain." }, 409);\n\n    // Create an immediately usable account. Password is sent only to Supabase Auth
     // and is never written to application tables, logs, or returned to the browser.
     const { data: created, error: createError } = await adminClient.auth.admin.createUser({
       email,
       password,
       email_confirm: true,
-      user_metadata: { name, full_name: name, app: "SeaMart POS", created_by: authData.user.id },
+      user_metadata: { name, full_name: name, login_id: loginId, app: "SeaMart POS", created_by: authData.user.id },
     });
     if (createError || !created.user) {
       const message = createError?.message || "Supabase Auth gagal membuat akun.";
@@ -120,7 +121,7 @@ Deno.serve(async (req: Request) => {
 
     return reply({
       success: true,
-      user: { id: created.user.id, email, name, role: requestedRole },
+      user: { id: created.user.id, email, name, login_id: loginId, role: requestedRole },
     }, 201);
   } catch (error) {
     // Do not log request bodies or passwords.
