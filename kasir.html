@@ -3739,6 +3739,64 @@ body.seamart-pos-fullscreen .odoo-scan-hint{display:none!important}
 }
 @media(min-width:761px){.mobile-brand,#seamartMobileBottomNav{display:none!important}}
 
+
+/* FINAL MOBILE OVERRIDE v2: correct header, cart shortcut and dashboard sizing */
+@media(max-width:760px){
+ body{overflow-x:hidden!important;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+ .topbar{
+  display:flex!important;position:relative!important;align-items:center!important;justify-content:space-between!important;
+  width:100%!important;max-width:100%!important;height:60px!important;min-height:60px!important;
+  box-sizing:border-box!important;padding:0 10px!important;gap:8px!important;overflow:hidden!important;
+  background:linear-gradient(105deg,#0874cf,#064da8)!important
+ }
+ .topbar-left{display:flex!important;align-items:center!important;flex:0 1 auto!important;min-width:0!important;gap:8px!important}
+ .topbar-left .mobile-menu-btn{display:flex!important;flex:0 0 54px!important;width:54px!important;min-width:54px!important;height:42px!important;min-height:42px!important;padding:0 5px!important;align-items:center!important;justify-content:center!important;background:#fff!important;color:#155b91!important;border:0!important;border-radius:11px!important;font-size:11px!important;font-weight:800!important;white-space:nowrap!important}
+ .mobile-brand{display:flex!important;align-items:center!important;gap:4px!important;min-width:0!important;color:#fff!important;font-size:16px!important;white-space:nowrap!important}
+ .mobile-brand-icon{font-size:19px!important}
+ .mobile-brand strong{font-weight:900!important}
+ .mobile-brand>span:last-child{font-size:13px!important}
+ .topbar .crumb{display:none!important}
+ .topbar .user{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex:0 0 auto!important;width:auto!important;max-width:none!important;min-width:0!important;gap:6px!important}
+ .topbar .user>*{flex-shrink:0!important}
+ .topbar #seamartRefreshStatus,.topbar #sessionUser,.topbar #sessionAvatar,.topbar .sm-order-notify-wrap,
+ .topbar .user>button[onclick="accountSettings()"],.topbar .user>button[onclick="logout()"]{display:none!important}
+ .topbar #seamartRefreshBtn{display:flex!important;position:static!important;flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;margin:0!important;padding:0!important;align-items:center!important;justify-content:center!important;background:#fff!important;color:#0756ad!important;border:0!important;border-radius:10px!important;font-size:0!important}
+ .topbar #seamartRefreshBtn:before{content:"↻"!important;font-size:23px!important}
+ .topbar #seamartRefreshBtn:after{content:none!important}
+ .topbar #mobileCartTrigger{display:none!important;content:none!important}
+ .topbar #mobileCartTrigger:before,.topbar #mobileCartTrigger:after{display:none!important;content:none!important}
+ #view{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important}
+ #view .content{padding:15px 12px 18px!important}
+ #view .pagehead{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;margin:0 0 14px!important}
+ #view .pagehead h1{font-size:24px!important;line-height:1.18!important;margin:0!important}
+ #view .pagehead .sub{font-size:14px!important;line-height:1.35!important}
+ #view .pagehead .toolbar{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important;align-items:center!important;gap:8px!important;width:100%!important;margin:0!important}
+ #view .pagehead .toolbar>*{box-sizing:border-box!important;min-width:0!important;max-width:100%!important;min-height:42px!important;height:auto!important;margin:0!important;padding:9px 8px!important;border-radius:11px!important;font-size:12px!important;line-height:1.25!important;white-space:normal!important;text-align:center!important}
+ #view .pagehead .toolbar .btn-primary{min-height:46px!important;height:auto!important;font-size:13px!important;padding:9px 7px!important}
+ #view .cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:9px!important;width:100%!important;margin:0 0 12px!important}
+ #view .stat{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:7px!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:132px!important;padding:12px!important;border-radius:16px!important;overflow:hidden!important}
+ #view .stat-top{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:5px!important;font-size:12px!important;line-height:1.3!important}
+ #view .stat strong{display:block!important;margin:3px 0 0!important;font-size:19px!important;line-height:1.2!important;overflow-wrap:anywhere!important}
+ #view .stat small{display:block!important;margin:0!important;font-size:11px!important;line-height:1.3!important;overflow-wrap:anywhere!important}
+ #view .panel{box-sizing:border-box!important;width:100%!important;max-width:100%!important;padding:13px!important;border-radius:16px!important}
+ #seamartMobileBottomNav{height:auto!important;min-height:64px!important;padding:5px 5px calc(5px + env(safe-area-inset-bottom,0px))!important;grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ #seamartMobileBottomNav button{min-height:54px!important;padding:4px 1px!important;gap:2px!important}
+ #seamartMobileBottomNav button span{font-size:20px!important}
+ #seamartMobileBottomNav button small{font-size:9px!important}
+}
+@media(max-width:390px){
+ .topbar{padding:0 7px!important;gap:5px!important}
+ .topbar-left{gap:6px!important}
+ .topbar-left .mobile-menu-btn{flex-basis:50px!important;width:50px!important;min-width:50px!important;font-size:10px!important}
+ .mobile-brand{font-size:14px!important;gap:3px!important}
+ .mobile-brand-icon{font-size:17px!important}
+ .mobile-brand>span:last-child{font-size:12px!important}
+ .topbar #seamartRefreshBtn{flex-basis:36px!important;width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important}
+ #view .content{padding-left:10px!important;padding-right:10px!important}
+ #view .stat{min-height:124px!important;padding:10px!important}
+ #view .stat strong{font-size:18px!important}
+}
+@media(min-width:761px){.mobile-brand,#seamartMobileBottomNav{display:none!important}}
 </style>
 <script>
 window.__seamartRuntimeError = '';
@@ -6352,65 +6410,7 @@ async function printReceiptNow(id,isCopy=false){
     const logoSrc='data:image/jpeg;base64,'+logoBase64;
     const logoAt=paperHtml.indexOf(logoSrc);
     if(logoAt>=0)paperHtml=paperHtml.slice(0,logoAt)+'data:image/png;base64,'+thermalLogoBase64+paperHtml.slice(logoAt+logoSrc.length);
-    const printHtml='<!doctype html><html><head><meta charset="utf-8"><title>Cetak Struk</title><style>@page{size:58mm auto;margin:2mm}*{box-sizing:border-box}html,body{width:100%;margin:0;padding:0}body{font:13px/1.45 Arial,sans-serif;font-weight:600;letter-spacing:.12px;color:#000;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}.paper{width:100%;max-width:54mm;margin:0 auto;padding:0 1mm;overflow:visible}.sm-receipt-brand{display:block;width:100%;max-width:100%;margin:0 auto 3mm;text-align:center;overflow:visible}.sm-receipt-brand img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;margin:0 auto}.sm-receipt-brand svg{display:block;width:100%;height:auto;max-width:100%}.sm-receipt-paper img{max-width:100%;height:auto;object-fit:contain}.sm-receipt-detail,.sm-receipt-total{display:flex;justify-content:space-between;gap:4px;margin:7px 0}.sm-receipt-item{margin:9px 0}.sm-receipt-name{font-weight:800;overflow-wrap:anywhere;color:#000}.sm-receipt-detail{font-weight:600;color:#000}.sm-receipt-total{font-weight:900;color:#000}.sm-receipt-thanks{text-align:center}hr{border:0;border-top:1px dashed #777}</style></head><body><article class="paper">'+copy+(paper?paperHtml:"")+'</article><style id="seamart-mobile-final-override-v2">
-/* FINAL MOBILE OVERRIDE v2: correct header, cart shortcut and dashboard sizing */
-@media(max-width:760px){
- body{overflow-x:hidden!important;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
- .topbar{
-  display:flex!important;position:relative!important;align-items:center!important;justify-content:space-between!important;
-  width:100%!important;max-width:100%!important;height:60px!important;min-height:60px!important;
-  box-sizing:border-box!important;padding:0 10px!important;gap:8px!important;overflow:hidden!important;
-  background:linear-gradient(105deg,#0874cf,#064da8)!important
- }
- .topbar-left{display:flex!important;align-items:center!important;flex:0 1 auto!important;min-width:0!important;gap:8px!important}
- .topbar-left .mobile-menu-btn{display:flex!important;flex:0 0 54px!important;width:54px!important;min-width:54px!important;height:42px!important;min-height:42px!important;padding:0 5px!important;align-items:center!important;justify-content:center!important;background:#fff!important;color:#155b91!important;border:0!important;border-radius:11px!important;font-size:11px!important;font-weight:800!important;white-space:nowrap!important}
- .mobile-brand{display:flex!important;align-items:center!important;gap:4px!important;min-width:0!important;color:#fff!important;font-size:16px!important;white-space:nowrap!important}
- .mobile-brand-icon{font-size:19px!important}
- .mobile-brand strong{font-weight:900!important}
- .mobile-brand>span:last-child{font-size:13px!important}
- .topbar .crumb{display:none!important}
- .topbar .user{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex:0 0 auto!important;width:auto!important;max-width:none!important;min-width:0!important;gap:6px!important}
- .topbar .user>*{flex-shrink:0!important}
- .topbar #seamartRefreshStatus,.topbar #sessionUser,.topbar #sessionAvatar,.topbar .sm-order-notify-wrap,
- .topbar .user>button[onclick="accountSettings()"],.topbar .user>button[onclick="logout()"]{display:none!important}
- .topbar #seamartRefreshBtn{display:flex!important;position:static!important;flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;margin:0!important;padding:0!important;align-items:center!important;justify-content:center!important;background:#fff!important;color:#0756ad!important;border:0!important;border-radius:10px!important;font-size:0!important}
- .topbar #seamartRefreshBtn:before{content:"↻"!important;font-size:23px!important}
- .topbar #seamartRefreshBtn:after{content:none!important}
- .topbar #mobileCartTrigger{display:none!important;content:none!important}
- .topbar #mobileCartTrigger:before,.topbar #mobileCartTrigger:after{display:none!important;content:none!important}
- #view{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important}
- #view .content{padding:15px 12px 18px!important}
- #view .pagehead{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;margin:0 0 14px!important}
- #view .pagehead h1{font-size:24px!important;line-height:1.18!important;margin:0!important}
- #view .pagehead .sub{font-size:14px!important;line-height:1.35!important}
- #view .pagehead .toolbar{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important;align-items:center!important;gap:8px!important;width:100%!important;margin:0!important}
- #view .pagehead .toolbar>*{box-sizing:border-box!important;min-width:0!important;max-width:100%!important;min-height:42px!important;height:auto!important;margin:0!important;padding:9px 8px!important;border-radius:11px!important;font-size:12px!important;line-height:1.25!important;white-space:normal!important;text-align:center!important}
- #view .pagehead .toolbar .btn-primary{min-height:46px!important;height:auto!important;font-size:13px!important;padding:9px 7px!important}
- #view .cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:9px!important;width:100%!important;margin:0 0 12px!important}
- #view .stat{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:7px!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:132px!important;padding:12px!important;border-radius:16px!important;overflow:hidden!important}
- #view .stat-top{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:5px!important;font-size:12px!important;line-height:1.3!important}
- #view .stat strong{display:block!important;margin:3px 0 0!important;font-size:19px!important;line-height:1.2!important;overflow-wrap:anywhere!important}
- #view .stat small{display:block!important;margin:0!important;font-size:11px!important;line-height:1.3!important;overflow-wrap:anywhere!important}
- #view .panel{box-sizing:border-box!important;width:100%!important;max-width:100%!important;padding:13px!important;border-radius:16px!important}
- #seamartMobileBottomNav{height:auto!important;min-height:64px!important;padding:5px 5px calc(5px + env(safe-area-inset-bottom,0px))!important;grid-template-columns:repeat(5,minmax(0,1fr))!important}
- #seamartMobileBottomNav button{min-height:54px!important;padding:4px 1px!important;gap:2px!important}
- #seamartMobileBottomNav button span{font-size:20px!important}
- #seamartMobileBottomNav button small{font-size:9px!important}
-}
-@media(max-width:390px){
- .topbar{padding:0 7px!important;gap:5px!important}
- .topbar-left{gap:6px!important}
- .topbar-left .mobile-menu-btn{flex-basis:50px!important;width:50px!important;min-width:50px!important;font-size:10px!important}
- .mobile-brand{font-size:14px!important;gap:3px!important}
- .mobile-brand-icon{font-size:17px!important}
- .mobile-brand>span:last-child{font-size:12px!important}
- .topbar #seamartRefreshBtn{flex-basis:36px!important;width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important}
- #view .content{padding-left:10px!important;padding-right:10px!important}
- #view .stat{min-height:124px!important;padding:10px!important}
- #view .stat strong{font-size:18px!important}
-}
-@media(min-width:761px){.mobile-brand,#seamartMobileBottomNav{display:none!important}}
-</style>
+    const printHtml='<!doctype html><html><head><meta charset="utf-8"><title>Cetak Struk</title><style>@page{size:58mm auto;margin:2mm}*{box-sizing:border-box}html,body{width:100%;margin:0;padding:0}body{font:13px/1.45 Arial,sans-serif;font-weight:600;letter-spacing:.12px;color:#000;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}.paper{width:100%;max-width:54mm;margin:0 auto;padding:0 1mm;overflow:visible}.sm-receipt-brand{display:block;width:100%;max-width:100%;margin:0 auto 3mm;text-align:center;overflow:visible}.sm-receipt-brand img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;margin:0 auto}.sm-receipt-brand svg{display:block;width:100%;height:auto;max-width:100%}.sm-receipt-paper img{max-width:100%;height:auto;object-fit:contain}.sm-receipt-detail,.sm-receipt-total{display:flex;justify-content:space-between;gap:4px;margin:7px 0}.sm-receipt-item{margin:9px 0}.sm-receipt-name{font-weight:800;overflow-wrap:anywhere;color:#000}.sm-receipt-detail{font-weight:600;color:#000}.sm-receipt-total{font-weight:900;color:#000}.sm-receipt-thanks{text-align:center}hr{border:0;border-top:1px dashed #777}</style></head><body><article class="paper">'+copy+(paper?paperHtml:"")+'</article>
 </body></html>';
    w.document.open();w.document.write(printHtml);w.document.close();w.focus();w.print();const b=document.getElementById('smPrintAgainBtn');if(b){b.textContent='Cetak Lagi';b.dataset.copy='1';}return;
   }
