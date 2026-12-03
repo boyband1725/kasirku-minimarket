@@ -7225,7 +7225,7 @@ function editStoreMember(id){
  if(!user)return alert('Data pengguna tidak ditemukan. Muat ulang daftar pengguna.');
  const roleValue=String(user.role||'kasir').toLowerCase()==='cashier'?'kasir':String(user.role||'kasir').toLowerCase();
  const root=document.getElementById('modalroot');
- root.innerHTML='<div class="modalback sm-member-edit-backdrop" onclick="if(event.target===this)closeModal()"><form class="modal sm-member-edit-modal" onsubmit="event.preventDefault();saveStoreMemberEdit()">'+
+ root.innerHTML='<div class="modalback sm-member-edit-backdrop" onclick="if(event.target===this)closeModal()"><form class="modal sm-member-edit-modal" onsubmit="event.preventDefault();saveStoreMemberEdit()"><input type="hidden" id="editMemberUserId" value="'+esc(user.id)+'">'+
  '<div class="sm-member-edit-head"><div class="sm-member-edit-icon">♙</div><div><div class="sm-member-edit-kicker">SEAMART POS · ADMINISTRATOR</div><h2>Ubah Data Pengguna</h2><p>Perbarui identitas dan hak akses pengguna.</p></div><button type="button" class="sm-member-edit-x" onclick="closeModal()" aria-label="Tutup">×</button></div>'+
  '<div class="sm-member-edit-fields"><label>Nama pengguna<input class="field" id="editMemberName" value="'+esc(user.name||'')+'" required maxlength="80" placeholder="Contoh: Hendar"></label>'+
  '<label>Email login<input class="field" id="editMemberEmail" type="email" value="'+esc(user.email||'')+'" required placeholder="nama@email.com"></label>'+
@@ -7234,7 +7234,7 @@ function editStoreMember(id){
  '<div class="sm-member-edit-actions"><button type="button" class="btn-light" onclick="closeModal()">Batal</button><button type="submit" class="btn-primary" id="saveStoreMemberEditButton">Simpan Perubahan</button></div></form></div>';
 }
 async function saveStoreMemberEdit(){
- const userId=(window.seamartManagedUsers||[]).find(x=>x.id&&document.getElementById('editMemberEmail')?.value.trim().toLowerCase()===String(x.email||'').toLowerCase())?.id;
+ const userId=document.getElementById('editMemberUserId')?.value||'';
  const name=document.getElementById('editMemberName')?.value.trim()||'';
  const email=document.getElementById('editMemberEmail')?.value.trim().toLowerCase()||'';
  const loginId=document.getElementById('editMemberLoginId')?.value.trim()||'';
