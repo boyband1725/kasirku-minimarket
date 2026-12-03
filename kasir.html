@@ -4653,6 +4653,30 @@ window.addEventListener('error', function(e) {
  }
 }
 </style>
+<style id="seamart-android-header-cleanup">
+/* SeaMart Android header cleanup: hide cart marks, align refresh */
+@media(max-width:760px){
+ .topbar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;height:60px!important;min-height:60px!important;padding:0 10px!important;overflow:hidden!important;box-sizing:border-box!important}
+ .topbar-left{display:flex!important;align-items:center!important;gap:9px!important;flex:1 1 auto!important;min-width:0!important}
+ .topbar-left .mobile-menu-btn{flex:0 0 54px!important;width:54px!important;min-width:54px!important;height:42px!important;min-height:42px!important;margin:0!important}
+ .mobile-brand{display:flex!important;align-items:center!important;gap:0!important;white-space:nowrap!important;min-width:0!important}
+ .mobile-brand .mobile-brand-icon{display:none!important}
+ .topbar .user{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;gap:0!important}
+ .topbar #seamartRefreshBtn{display:flex!important;position:static!important;inset:auto!important;float:none!important;flex:0 0 42px!important;width:42px!important;min-width:42px!important;height:42px!important;min-height:42px!important;margin:0!important;padding:0!important;align-items:center!important;justify-content:center!important;border:0!important;border-radius:11px!important;background:#fff!important;color:#0756ad!important;font-size:0!important;line-height:1!important;box-shadow:0 2px 7px #003d8020!important}
+ .topbar #seamartRefreshBtn:before{content:"↻"!important;font-size:25px!important;line-height:1!important}
+ .topbar #seamartRefreshBtn:after{content:none!important}
+ .topbar #mobileCartTrigger,.topbar .sm-order-notify-wrap{display:none!important}
+ .topbar #seamartRefreshStatus,.topbar #sessionUser,.topbar #sessionAvatar,
+ .topbar .user>button[onclick="accountSettings()"],.topbar .user>button[onclick="logout()"]{display:none!important}
+}
+@media(max-width:390px){
+ .topbar{padding:0 8px!important;gap:6px!important}
+ .topbar-left{gap:7px!important}
+ .topbar-left .mobile-menu-btn{flex-basis:50px!important;width:50px!important;min-width:50px!important}
+ .mobile-brand{font-size:15px!important}
+ .topbar #seamartRefreshBtn{flex-basis:40px!important;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important}
+}
+</style>
 </head>
 <body>
 <div class="app">
