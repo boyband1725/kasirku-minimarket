@@ -4716,6 +4716,30 @@ window.addEventListener('error', function(e) {
  header.topbar #seamartRefreshBtn{top:9px!important;right:7px!important;width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important}
 }
 </style>
+<style id="seamart-remove-header-cart-final">
+/* FINAL OVERRIDE: remove every cart shortcut from the mobile top header */
+@media screen and (max-width:900px){
+ header.topbar .mobile-brand-icon,
+ header.topbar #mobileCartTrigger,
+ header.topbar button.mobile-cart-trigger,
+ header.topbar .mobile-cart-trigger,
+ header.topbar .sm-cart-trigger,
+ header.topbar .cart-header-icon{
+   display:none!important;
+   visibility:hidden!important;
+   opacity:0!important;
+   width:0!important;
+   min-width:0!important;
+   max-width:0!important;
+   height:0!important;
+   min-height:0!important;
+   margin:0!important;
+   padding:0!important;
+   overflow:hidden!important;
+   pointer-events:none!important;
+ }
+}
+</style>
 </head>
 <body>
 <div class="app">
