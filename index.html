@@ -4,14 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#087b43">
-  <title>SeaMart — Toko Online</title>
-  <meta http-equiv="refresh" content="0;url=./toko.html">
-  <link rel="canonical" href="./toko.html">
-  <script>location.replace(new URL("./toko.html", location.href).href);</script>
+  <meta name="robots" content="noindex">
+  <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="pragma" content="no-cache">
+  <meta http-equiv="expires" content="0">
+  <title>SeaMart POS — Dashboard Kasir</title>
+  <link rel="canonical" href="./kasir.html">
+  <script>
+    // Halaman utama SeaMart selalu membuka dashboard kasir.
+    // Parameter versi membantu menghindari cache redirect lama di browser.
+    location.replace(new URL('./kasir.html?v=20261204-01', location.href).href);
+  </script>
 </head>
 <body style="font-family:system-ui,sans-serif;padding:24px;color:#173326">
-  <h2>SeaMart</h2>
-  <p>Membuka toko online SeaMart…</p>
-  <p><a href="./toko.html">Klik di sini jika halaman tidak berpindah otomatis.</a></p>
+  <h2>SeaMart POS</h2>
+  <p>Membuka dashboard kasir…</p>
+  <p><a href="./kasir.html?v=20261204-01">Klik di sini jika halaman tidak berpindah otomatis.</a></p>
 </body>
 </html>
