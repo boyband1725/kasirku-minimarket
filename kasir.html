@@ -7245,8 +7245,16 @@ async function saveStoreMemberEdit(){
  const button=document.getElementById('saveStoreMemberEditButton');if(button){button.disabled=true;button.textContent='Menyimpan...';}
  try{const {data,error}=await window.seamartSupabase.functions.invoke('admin-manage-users',{body:{action:'update',user_id:userId,name,email,login_id:loginId,role}});
  if(error){let message=error.message||'Gagal mengubah data.';try{const p=await error.context?.json?.();if(p?.error)message=p.error;}catch(_){}throw new Error(message);}
- if(!data?.success)throw new Error(data?.error||'Server belum mengonfirmasi perubahan.');closeModal();await loadStoreMembers();alert('Berhasil. Data pengguna '+(data.user?.email||email)+' sudah diperbarui.');
+ if(!data?.success)throw new Error(data?.error||'Server belum mengonfirmasi perubahan.');closeModal();await loadStoreMembers();showStoreMemberSaved(loginId,name);
  }catch(e){alert('Gagal mengubah data pengguna: '+(e?.message||'Kesalahan tidak diketahui.'));if(button){button.disabled=false;button.textContent='Simpan Perubahan';}}
+}
+function showStoreMemberSaved(loginId,name){
+ const root=document.getElementById('modalroot');if(!root)return;
+ root.innerHTML='<div class="modalback sm-member-saved-backdrop" onclick="if(event.target===this)closeModal()"><section class="modal sm-member-saved-modal" role="dialog" aria-modal="true" aria-label="ID berhasil disimpan">'+
+ '<div class="sm-member-saved-check">✓</div><div class="sm-member-saved-kicker">SEAMART POS</div><h2>ID Berhasil Disimpan!</h2><p>Data pengguna <b>'+esc(name)+'</b> sudah berhasil diperbarui.</p>'+
+ '<div class="sm-member-saved-id"><small>ID LOGIN TERSIMPAN</small><strong>'+esc(loginId)+'</strong></div>'+
+ '<p class="sm-member-saved-note">ID ini sudah tersimpan dan dapat digunakan untuk login bersama password pengguna.</p>'+
+ '<button type="button" class="btn-primary" onclick="closeModal()">Selesai</button></section></div>';
 }
 async function addStoreMember(){
  const sb=window.seamartSupabase;
@@ -11475,6 +11483,18 @@ html,body{overscroll-behavior-y:none!important;-webkit-overflow-scrolling:touch}
 .sm-member-edit-actions{display:flex;justify-content:flex-end;gap:9px;padding:0 22px 22px}
 .sm-member-edit-actions button{min-width:118px;min-height:46px;border-radius:11px}
 @media(max-width:520px){.sm-member-edit-backdrop{padding:12px!important}.sm-member-edit-modal{border-radius:18px!important}.sm-member-edit-head{padding:17px 15px}.sm-member-edit-head h2{font-size:18px!important}.sm-member-edit-fields{padding:17px 15px;gap:12px}.sm-member-edit-actions{padding:0 15px 17px}.sm-member-edit-actions button{flex:1;min-width:0}}
+/* Saved confirmation dialog for cashier/admin login ID */
+.sm-member-saved-modal{width:min(420px,100%)!important;padding:28px 24px!important;border-radius:22px!important;text-align:center!important}
+.sm-member-saved-check{width:66px;height:66px;margin:0 auto 13px;border-radius:50%;display:grid;place-items:center;background:#e5f7ee;color:#15945b;font-size:38px;font-weight:900;box-shadow:0 0 0 8px #e5f7ee70}
+.sm-member-saved-kicker{margin-top:10px;color:#0756ad;font-size:10px;font-weight:850;letter-spacing:1.5px}
+.sm-member-saved-modal h2{margin:6px 0 8px!important;color:#17324d;font-size:22px!important}
+.sm-member-saved-modal p{margin:0;color:#637386;font-size:13px;line-height:1.55}
+.sm-member-saved-id{margin:19px 0 13px;padding:14px;border:1px solid #cfe1f4;border-radius:13px;background:#f2f8ff;display:grid;gap:5px}
+.sm-member-saved-id small{font-size:10px;font-weight:800;letter-spacing:1px;color:#6c8198}
+.sm-member-saved-id strong{font-size:23px;letter-spacing:.5px;color:#0756ad;overflow-wrap:anywhere}
+.sm-member-saved-modal .sm-member-saved-note{font-size:11px;margin-bottom:20px}
+.sm-member-saved-modal button{width:100%;min-height:48px;border-radius:12px}
+@media(max-width:520px){.sm-member-saved-backdrop{padding:14px!important}.sm-member-saved-modal{padding:24px 18px!important}}
 </style>
 <script>
 (function(){
