@@ -4882,7 +4882,7 @@ db.suppliers=Array.isArray(db.suppliers)?db.suppliers:[];
 db.purchaseInvoices=Array.isArray(db.purchaseInvoices)?db.purchaseInvoices:[];
 let currentUser=null;
 let currentShift=()=>db.shifts.find(x=>x.status==='open'&&x.username===currentUser?.username);
-function showLogin(){const app=document.querySelector('.app');if(app)app.style.display='none';const root=document.getElementById('loginroot');if(!root){console.error('SeaMart: elemen loginroot tidak ditemukan.');return;}root.style.cssText='display:block!important;position:fixed!important;inset:0!important;z-index:99999!important;visibility:visible!important;opacity:1!important';root.innerHTML='<div class="login-screen seamart-login-screen"><div class="login-shell"><section class="login-visual"><div class="login-visual-content"><div class="login-brand" aria-label="Logo SeaMart"><svg viewBox="0 0 250 76" role="img" aria-label="SeaMart"><defs><linearGradient id="seaGlowLogin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6ff43"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs><path d="M154 13 Q190 -5 225 14 Q194 10 168 29 Q178 10 154 13Z" fill="url(#seaGlowLogin)"/><path d="M8 64 Q110 48 239 65 Q160 57 8 73Z" fill="url(#seaGlowLogin)"/><text x="8" y="55" font-size="51" font-weight="800" fill="#fff">Sea</text><text x="102" y="55" font-size="51" font-weight="800" fill="#a7ff24">Mart</text></svg></div><h2>Sistem Kasir &amp; Manajemen Toko</h2><div class="login-features"><div><span class="login-feature-icon">🛒</span><b>Kasir Cepat</b></div><div><span class="login-feature-icon">⬡</span><b>Kelola Barang</b></div><div><span class="login-feature-icon">▥</span><b>Laporan</b></div></div></div><div class="login-wave"></div></section><form class="login-card login-form-panel" onsubmit="event.preventDefault();doLogin()"><header class="login-form-heading"><h2>Login Admin / Kasir</h2><p>Masuk untuk menggunakan SeaMart POS</p></header><label>Email<div class="login-input-wrap"><span class="login-input-icon" aria-hidden="true">✉</span><input id="loginUser" class="field" type="text" autocomplete="username" required placeholder="Email"></div></label><label>Password<div class="login-password-wrap login-input-wrap"><span class="login-input-icon login-lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></span><input id="loginPass" class="field" type="password" autocomplete="current-password" required placeholder="Password"><button type="button" id="toggleLoginPassword" onclick="toggleLoginPasswordVisibility()" aria-label="Tampilkan password" title="Tampilkan password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-7 9.5-7 9.5 7 9.5 7-3.4 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/></svg></button></div></label><div class="login-forgot"><button type="button" id="forgotPasswordButton" onclick="requestPasswordReset()">Lupa password?</button></div><div class="login-actions"><button id="cloudLoginBtn" class="btn-primary" type="submit"><span class="login-submit-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M17 4h9v24h-9" /><path d="M3 16h17M14 10l6 6-6 6" /></svg></span> Log In</button></div><div class="login-or"><span></span>atau<span></span></div><p id="cloudLoginError" class="login-error"></p><p class="login-footnote">Login menggunakan akun SeaMart yang terdaftar.</p></form></div></div>';}
+function showLogin(){const app=document.querySelector('.app');if(app)app.style.display='none';const root=document.getElementById('loginroot');if(!root){console.error('SeaMart: elemen loginroot tidak ditemukan.');return;}root.style.cssText='display:block!important;position:fixed!important;inset:0!important;z-index:99999!important;visibility:visible!important;opacity:1!important';root.innerHTML='<div class="login-screen seamart-login-screen"><div class="login-shell"><section class="login-visual"><div class="login-visual-content"><div class="login-brand" aria-label="Logo SeaMart"><svg viewBox="0 0 250 76" role="img" aria-label="SeaMart"><defs><linearGradient id="seaGlowLogin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6ff43"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs><path d="M154 13 Q190 -5 225 14 Q194 10 168 29 Q178 10 154 13Z" fill="url(#seaGlowLogin)"/><path d="M8 64 Q110 48 239 65 Q160 57 8 73Z" fill="url(#seaGlowLogin)"/><text x="8" y="55" font-size="51" font-weight="800" fill="#fff">Sea</text><text x="102" y="55" font-size="51" font-weight="800" fill="#a7ff24">Mart</text></svg></div><h2>Sistem Kasir &amp; Manajemen Toko</h2><div class="login-features"><div><span class="login-feature-icon">🛒</span><b>Kasir Cepat</b></div><div><span class="login-feature-icon">⬡</span><b>Kelola Barang</b></div><div><span class="login-feature-icon">▥</span><b>Laporan</b></div></div></div><div class="login-wave"></div></section><form class="login-card login-form-panel" onsubmit="event.preventDefault();doLogin()"><header class="login-form-heading"><h2>Login Admin / Kasir</h2><p>Masuk untuk menggunakan SeaMart POS</p></header><label>ID Pengguna / Email<div class="login-input-wrap"><span class="login-input-icon" aria-hidden="true">✉</span><input id="loginUser" class="field" type="text" autocomplete="username" required placeholder="Contoh: Hendar17 atau email"></div></label><label>Password<div class="login-password-wrap login-input-wrap"><span class="login-input-icon login-lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></span><input id="loginPass" class="field" type="password" autocomplete="current-password" required placeholder="Password"><button type="button" id="toggleLoginPassword" onclick="toggleLoginPasswordVisibility()" aria-label="Tampilkan password" title="Tampilkan password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-7 9.5-7 9.5 7 9.5 7-3.4 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/></svg></button></div></label><div class="login-forgot"><button type="button" id="forgotPasswordButton" onclick="requestPasswordReset()">Lupa password?</button></div><div class="login-actions"><button id="cloudLoginBtn" class="btn-primary" type="submit"><span class="login-submit-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M17 4h9v24h-9" /><path d="M3 16h17M14 10l6 6-6 6" /></svg></span> Log In</button></div><div class="login-or"><span></span>atau<span></span></div><p id="cloudLoginError" class="login-error"></p><p class="login-footnote">Login menggunakan akun SeaMart yang terdaftar.</p></form></div></div>';}
 
 function cancelLogin(){if(history.length>1){history.back();return;}const root=document.getElementById("loginroot");root.innerHTML='<div class="login-screen"><div class="login-card" style="text-align:center"><h2>Login dibatalkan</h2><p class="muted">Anda tidak jadi membuka SeaMart. Silakan tutup tab browser ini.</p><button class="btn-primary" style="width:100%" onclick="showLogin()">Kembali ke Login</button></div></div>';}
 function toggleLoginPasswordVisibility(){const input=document.getElementById("loginPass"),button=document.getElementById("toggleLoginPassword");if(!input||!button)return;const show=input.type==="password";input.type=show?"text":"password";button.innerHTML=show?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0112 5c5.2 0 9 5.2 9 7a8.8 8.8 0 01-2.2 3.4M6.2 6.2C3.9 7.7 3 10.4 3 12c0 1.8 3.8 7 9 7 1.3 0 2.5-.4 3.6-1"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-7 9.5-7 9.5 7 9.5 7-3.4 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/></svg>';button.setAttribute("aria-label",show?"Sembunyikan password":"Tampilkan password");button.title=show?"Sembunyikan password":"Tampilkan password";}
@@ -5150,24 +5150,32 @@ async function refreshSeaMartCloudSales(){
 }
 let seamartLoginBusy=false;
 async function doLogin(){
- const email=normalizeLoginEmail(document.getElementById('loginUser')?.value),password=document.getElementById('loginPass')?.value||'';
- const btn=document.getElementById('cloudLoginBtn');
- let sb=null;
+ const loginValue=String(document.getElementById('loginUser')?.value||'').trim(),password=document.getElementById('loginPass')?.value||'';
+ const btn=document.getElementById('cloudLoginBtn');let sb=null;
  if(seamartLoginBusy)return;
  const err=document.getElementById('cloudLoginError');
- if(!email||!password){if(err)err.textContent='Email dan password wajib diisi.';return;}
+ if(!loginValue||!password){if(err)err.textContent='ID pengguna/email dan password wajib diisi.';return;}
  seamartLoginBusy=true;if(btn){btn.disabled=true;btn.textContent='Memverifikasi…';}if(err)err.textContent='';
  try{
   sb=getSeaMartAuthClient();
-  const {data,error}=await sb.auth.signInWithPassword({email,password});
+  let data,error;
+  if(loginValue.includes('@')){
+   const result=await sb.auth.signInWithPassword({email:normalizeLoginEmail(loginValue),password});data=result.data;error=result.error;
+  }else{
+   const result=await sb.functions.invoke('admin-manage-users',{body:{action:'login_by_id',login_id:loginValue,password}});
+   if(result.error){let detail=result.error.message||'Gagal memverifikasi ID pengguna.';try{const payload=await result.error.context?.json?.();if(payload?.error)detail=payload.error;}catch(_){}throw new Error(detail);}
+   if(!result.data?.success||!result.data?.session)throw new Error(result.data?.error||'ID pengguna atau password salah.');
+   const restored=await sb.auth.setSession({access_token:result.data.session.access_token,refresh_token:result.data.session.refresh_token});
+   data=restored.data;error=restored.error;
+  }
   if(error)throw error;
   if(!data?.user)throw new Error('Server tidak mengembalikan akun yang terverifikasi.');
   await finishSeaMartLogin(data.user);
  }catch(e){
-  if(sb){try{await sb.auth.signOut();}catch(signOutError){console.warn('Gagal membersihkan sesi login:',signOutError);}}
+  if(sb){try{await sb.auth.signOut({scope:'local'});}catch(signOutError){console.warn('Gagal membersihkan sesi login:',signOutError);}}
   window.seamartSupabase=null;window.seamartStoreId=null;window.seamartUserId=null;window.seamartStoreRole=null;currentUser=null;
   showLogin();
-  const message=e?.message||'Login gagal. Periksa email, password, dan koneksi internet.';
+  const message=e?.message||'Login gagal. Periksa ID pengguna/email, password, dan koneksi internet.';
   const status=document.getElementById('cloudLoginError');if(status)status.textContent=message;
  }finally{
   seamartLoginBusy=false;
@@ -7185,7 +7193,7 @@ async function manageStoreUsers(){
  '<div class="panel store-member-add-panel"><h3>Buat akun pengguna baru</h3><p class="muted">Admin membuat email dan password langsung. Akun akan aktif setelah berhasil dibuat dan otomatis terhubung ke toko SeaMart. Password minimal 10 karakter dan tidak disimpan di daftar pengguna.</p>'+
  '<form id="storeMemberCreateForm" novalidate onsubmit="event.preventDefault();addStoreMember()">'+
  '<label class="store-create-label">Nama pengguna<input id="newMemberName" class="field" type="text" maxlength="80" autocomplete="name" enterkeyhint="next" placeholder="Nama kasir" required></label>'+
- '<label class="store-create-label">Email login<input id="newMemberEmail" class="field" type="email" inputmode="email" maxlength="254" autocomplete="off" enterkeyhint="next" placeholder="nama@email.com" required onkeydown="if(event.key===\'Enter\'){event.preventDefault();document.getElementById(\'newMemberPassword\')?.focus();}">'+
+ '<label class="store-create-label">ID Pengguna<input id="newMemberLoginId" class="field" type="text" maxlength="30" autocomplete="off" placeholder="Contoh: Hendar17" required></label><label class="store-create-label">Email login<input id="newMemberEmail" class="field" type="email" inputmode="email" maxlength="254" autocomplete="off" enterkeyhint="next" placeholder="nama@email.com" required onkeydown="if(event.key===\'Enter\'){event.preventDefault();document.getElementById(\'newMemberPassword\')?.focus();}">'+
  '</label>'+
  '<label class="store-create-label">Password awal<input id="newMemberPassword" class="field" type="password" minlength="10" maxlength="72" autocomplete="new-password" enterkeyhint="next" placeholder="Minimal 10 karakter" required onkeydown="if(event.key===\'Enter\'){event.preventDefault();document.getElementById(\'newMemberPasswordConfirm\')?.focus();}"></label>'+
  '<label class="store-create-label">Ulangi password<input id="newMemberPasswordConfirm" class="field" type="password" minlength="10" maxlength="72" autocomplete="new-password" enterkeyhint="done" placeholder="Ulangi password" required onkeydown="if(event.key===\'Enter\'){event.preventDefault();document.getElementById(\'newMemberRole\')?.focus();}"></label>'+
@@ -7205,7 +7213,7 @@ async function loadStoreMembers(){
   if(!data?.success)throw new Error(data?.error||'Server tidak mengembalikan daftar pengguna.');
   const rows=data.users||[];
   if(!rows.length){root.textContent='Belum ada pengguna terdaftar.';return;}
-  root.innerHTML='<div class="tablewrap store-users-wrap"><table class="store-users-table"><thead><tr><th>Nama / Email</th><th>User ID</th><th>Peran</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'+rows.map((m,i)=>'<tr><td data-label="Nama / Email"><b>'+esc(m.name||'Belum diisi')+'</b><br><small>'+esc(m.email||'Email tidak tersedia')+'</small></td><td data-label="ID Pengguna"><code>USR-'+String(i+1).padStart(3,'0')+'</code>'+(m.id===window.seamartUserId?' <b>(Anda)</b>':'')+'</td><td data-label="Peran">'+esc(m.role)+'</td><td data-label="Status"><span class="store-user-active">Aktif</span></td><td data-label="Aksi"><div class="store-member-actions"><button class="btn-light store-member-edit" '+(m.role==='owner'||m.id===window.seamartUserId?'disabled':'')+' onclick="editStoreMember(\''+esc(m.id)+'\')">Ubah Data</button><button class="btn-light store-member-disable" '+(m.role==='owner'||m.id===window.seamartUserId?'disabled':'')+' onclick="removeStoreMember(\''+esc(m.id)+'\')">Nonaktifkan</button></div></td></tr>').join('')+'</tbody></table></div>';
+  root.innerHTML='<div class="tablewrap store-users-wrap"><table class="store-users-table"><thead><tr><th>Nama / Email</th><th>ID Pengguna</th><th>Peran</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'+rows.map((m,i)=>'<tr><td data-label="Nama / Email"><b>'+esc(m.name||'Belum diisi')+'</b><br><small>'+esc(m.email||'Email tidak tersedia')+'</small></td><td data-label="ID Pengguna"><code>USR-'+String(i+1).padStart(3,'0')+'</code>'+(m.id===window.seamartUserId?' <b>(Anda)</b>':'')+'</td><td data-label="Peran">'+esc(m.role)+'</td><td data-label="Status"><span class="store-user-active">Aktif</span></td><td data-label="Aksi"><div class="store-member-actions"><button class="btn-light store-member-edit" '+(m.role==='owner'||m.id===window.seamartUserId?'disabled':'')+' onclick="editStoreMember(\''+esc(m.id)+'\')">Ubah Data</button><button class="btn-light store-member-disable" '+(m.role==='owner'||m.id===window.seamartUserId?'disabled':'')+' onclick="removeStoreMember(\''+esc(m.id)+'\')">Nonaktifkan</button></div></td></tr>').join('')+'</tbody></table></div>';
   window.seamartManagedUsers=rows;
  }catch(e){
   root.textContent='Gagal memuat pengguna: '+(e?.message||'Kesalahan tidak diketahui.');
@@ -7217,12 +7225,13 @@ async function editStoreMember(id){
  if(!user)return alert('Data pengguna tidak ditemukan. Muat ulang daftar pengguna.');
  const name=prompt('Ubah nama pengguna:',user.name||'');if(name===null)return;
  const email=prompt('Ubah email login:',user.email||'');if(email===null)return;
+ const loginId=prompt('ID login pengguna (contoh Hendar17):',user.login_id||'');if(loginId===null)return;
  const role=prompt('Peran pengguna: ketik kasir atau admin.',user.role||'kasir');if(role===null)return;
  const normalizedRole=role.trim().toLowerCase();
  if(!['kasir','admin'].includes(normalizedRole))return alert('Peran harus kasir atau admin.');
  if(!confirm('Simpan perubahan nama, email login, dan peran untuk '+user.email+'?'))return;
  try{
-  const {data,error}=await window.seamartSupabase.functions.invoke('admin-manage-users',{body:{action:'update',user_id:id,name,email,role:normalizedRole}});
+  const {data,error}=await window.seamartSupabase.functions.invoke('admin-manage-users',{body:{action:'update',user_id:id,name,email,login_id:loginId,role:normalizedRole}});
   if(error){let message=error.message||'Gagal mengubah data.';try{const p=await error.context?.json?.();if(p?.error)message=p.error;}catch(_){}throw new Error(message);}
   if(!data?.success)throw new Error(data?.error||'Server belum mengonfirmasi perubahan.');
   alert('Berhasil. Data pengguna '+(data.user?.email||email)+' sudah diperbarui.');
@@ -7233,6 +7242,7 @@ async function addStoreMember(){
  const sb=window.seamartSupabase;
  const name=document.getElementById('newMemberName')?.value.trim()||'';
  const email=document.getElementById('newMemberEmail')?.value.trim().toLowerCase()||'';
+ const loginId=document.getElementById('newMemberLoginId')?.value.trim()||'';
  const password=document.getElementById('newMemberPassword')?.value||'';
  const confirmPassword=document.getElementById('newMemberPasswordConfirm')?.value||'';
  const role=document.getElementById('newMemberRole')?.value||'kasir';
@@ -7245,6 +7255,7 @@ async function addStoreMember(){
  const notify=(ok,message)=>{if(status){status.textContent=(ok?'✓ BERHASIL: ':'✕ GAGAL: ')+message;status.classList.toggle('success',ok);status.classList.toggle('error',!ok);}if(typeof window.showToast==='function')window.showToast(message,ok?'success':'error');};
  if(!sb||!window.seamartStoreId){notify(false,'Sesi toko belum tersedia. Silakan login ulang.');return;}
  if(name.length<2||name.length>80){notify(false,'Nama harus 2–80 karakter.');return;}
+ if(!/^[A-Za-z0-9][A-Za-z0-9._-]{2,29}$/.test(loginId)){notify(false,'ID pengguna harus 3–30 karakter.');return;}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){notify(false,'Format email tidak valid.');return;}
  if(password.length<10||password.length>72){notify(false,'Password harus 10–72 karakter.');return;}
  if(password!==confirmPassword){notify(false,'Ulangi password harus sama.');return;}
@@ -7254,7 +7265,7 @@ async function addStoreMember(){
  if(saveButton)saveButton.disabled=true;if(processButton)processButton.disabled=true;
  setStep('create','PROSES 1/3: Membuat akun login di Supabase Auth…');
  try{
-  const {data,error}=await sb.functions.invoke('admin-create-user',{body:{name,email,password,role}});
+  const {data,error}=await sb.functions.invoke('admin-create-user',{body:{name,login_id:loginId,email,password,role}});
   if(error){
    let detail=error.message||'Gagal menghubungi layanan pembuatan akun.';
    try{const response=error.context;if(response&&typeof response.json==='function'){const payload=await response.json();if(payload?.error)detail=payload.error;}}catch(_){}
@@ -7268,6 +7279,7 @@ async function addStoreMember(){
   const root=document.getElementById('storeUsersTable');
   if(root&&root.textContent.includes('Gagal memuat pengguna'))throw new Error('Akun dibuat, tetapi daftar pengguna gagal dimuat. Tekan Muat ulang untuk memeriksa hasilnya.');
   document.getElementById('newMemberName').value='';
+  document.getElementById('newMemberLoginId').value='';
   document.getElementById('newMemberEmail').value='';
   document.getElementById('newMemberPassword').value='';
   document.getElementById('newMemberPasswordConfirm').value='';
