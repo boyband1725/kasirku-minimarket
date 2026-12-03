@@ -5074,7 +5074,7 @@ async function finishSeaMartLogin(user){
  window.seamartSupabase=sb;window.seamartStoreId=member.data.store_id;window.seamartUserId=user.id;window.seamartStoreRole=String(member.data.role||'').toLowerCase();window.seamartCashFlowSyncReady=false;ensureSeaMartOrderRealtime(sb,member.data.store_id);
  const loginRoot=document.getElementById('loginroot');if(loginRoot){loginRoot.style.display='block';loginRoot.innerHTML='<div class="login-screen"><div class="login-card" style="max-width:440px"><div class="login-brand" aria-label="Logo SeaMart"><svg viewBox="0 0 250 76" role="img" aria-label="SeaMart"><defs><linearGradient id="seaGlowLogin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6ff43"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs><path d="M154 13 Q190 -5 225 14 Q194 10 168 29 Q178 10 154 13Z" fill="url(#seaGlowLogin)"/><path d="M8 64 Q110 48 239 65 Q160 57 8 73Z" fill="url(#seaGlowLogin)"/><text x="8" y="55" font-size="51" font-weight="800" fill="#087b43">Sea</text><text x="102" y="55" font-size="51" font-weight="800" fill="#075b36">Mart</text></svg></div><h2 style="margin:8px 0 4px">Login berhasil!</h2><p style="color:#64748b;font-size:13px;margin:0">Menyiapkan data toko sebelum masuk kasir</p><div id="seamartSyncProgress"></div></div></div>';}
 // Show the real admin page immediately; do not leave the temporary blank-dashboard fallback visible during cloud sync.
- currentUser={username:user.email||user.id,nama:user.user_metadata?.name||user.email||'Pengguna SeaMart',role:['owner','admin','administrator','superadmin','pemilik'].includes(String(member.data.role||'').trim().toLowerCase())?'admin':'kasir'};
+ currentUser={id:user.id,loginId:user.user_metadata?.login_id||'',username:user.user_metadata?.login_id||user.email||user.id,nama:user.user_metadata?.name||user.email||'Pengguna SeaMart',role:['owner','admin','administrator','superadmin','pemilik'].includes(String(member.data.role||'').trim().toLowerCase())?'admin':'kasir'};
  const earlyApp=document.querySelector('.app');if(earlyApp)earlyApp.style.display='';
  const earlyLoginRoot=document.getElementById('loginroot');if(earlyLoginRoot){earlyLoginRoot.innerHTML='';earlyLoginRoot.style.display='none';}
  document.getElementById('sessionUser').textContent=currentUser.nama+' · '+(currentUser.role==='admin'?'Admin':'Kasir');
@@ -5140,7 +5140,7 @@ async function refreshSeaMartCloudSales(){
  updateSeaMartSyncProgress(100,'Master resmi 138 barang ditampilkan. Barang cloud di luar master tidak ditarik atau disinkronkan otomatis. Gunakan tombol sinkronisasi manual bila diperlukan.',{total:138,added:0,skipped:138,failed:0,finished:true});
  try{await refreshSeaMartCloudStock();}catch(e){console.warn('Stok cloud awal belum berhasil dimuat:',e.message||e);}
  startSeaMartStockRealtime();
- currentUser={username:user.email||user.id,nama:user.user_metadata?.name||user.email||'Pengguna SeaMart',role:member.data.role==='owner'?'admin':'kasir'};
+ currentUser={id:user.id,loginId:user.user_metadata?.login_id||'',username:user.user_metadata?.login_id||user.email||user.id,nama:user.user_metadata?.name||user.email||'Pengguna SeaMart',role:member.data.role==='owner'?'admin':'kasir'};
  const app=document.querySelector('.app');if(app)app.style.display='';
  const loginRootAfterSync=document.getElementById('loginroot');if(loginRootAfterSync){loginRootAfterSync.innerHTML='';loginRootAfterSync.style.display='none';}
  document.getElementById('sessionUser').textContent=currentUser.nama+' · '+(currentUser.role==='admin'?'Admin':'Kasir');
@@ -7128,7 +7128,7 @@ function showActiveCashierInfo(){
  const date=opened.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});
  const time=opened.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
  const money=v=>'Rp '+new Intl.NumberFormat('id-ID').format(Number(v||0));
- const userId=sh.userId||sh.username||currentUser.id||'-';
+ const userId=currentUser.loginId||sh.loginId||sh.username||sh.userId||currentUser.id||'-';
  const userName=sh.nama||currentUser.nama||'-';
  const role=String(currentUser.role||'kasir').toLowerCase()==='admin'?'Administrator':'Kasir';
  document.getElementById('modalroot').innerHTML=`<div class="modalback sm-active-shift-backdrop" onclick="if(event.target===this)closeModal()"><section class="modal sm-active-shift-modal" role="dialog" aria-modal="true" aria-label="Informasi ID Kasir">
