@@ -4259,7 +4259,8 @@ async function logout(){
  if(window.seamartStockChannel&&window.seamartSupabase){try{window.seamartSupabase.removeChannel(window.seamartStockChannel)}catch(e){}}
  if(window.seamartStockPollTimer)clearInterval(window.seamartStockPollTimer);
  window.seamartStockChannel=null;window.seamartStockPollTimer=null;window.seamartSupabase=null;window.seamartStoreId=null;window.seamartUserId=null;currentUser=null;cart=[];
- applySeaMartRoleAccess();document.getElementById('sessionUser').textContent='Belum login';document.getElementById('shiftAction').style.display='none';showLogin();
+ applySeaMartRoleAccess();document.getElementById('sessionUser').textContent='Belum login';const initialShiftAction=document.getElementById('shiftAction');
+if(initialShiftAction)initialShiftAction.style.display='none';showLogin();
 }
 function showPasswordRecoveryForm(sb){
  const root=document.getElementById('loginroot');
