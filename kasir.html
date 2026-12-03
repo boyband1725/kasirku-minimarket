@@ -4677,6 +4677,23 @@ window.addEventListener('error', function(e) {
  .topbar #seamartRefreshBtn{flex-basis:40px!important;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important}
 }
 </style>
+<style id="seamart-mobile-header-force-fix">
+/* Force compact mobile header; overrides legacy floating cart/refresh rules */
+@media screen and (max-width:900px){
+ header.topbar{position:relative!important;display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;height:60px!important;min-height:60px!important;padding:0 62px 0 10px!important;box-sizing:border-box!important;overflow:hidden!important}
+ header.topbar>.topbar-left{display:flex!important;flex:1 1 auto!important;align-items:center!important;gap:8px!important;min-width:0!important;width:auto!important}
+ header.topbar .mobile-menu-btn{display:flex!important;flex:0 0 52px!important;width:52px!important;min-width:52px!important;height:42px!important;min-height:42px!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:0 4px!important}
+ header.topbar .mobile-brand{display:flex!important;align-items:center!important;gap:0!important;min-width:0!important;white-space:nowrap!important;font-size:15px!important}
+ header.topbar .mobile-brand-icon{display:none!important}
+ header.topbar>.user{display:flex!important;position:static!important;flex:0 0 0!important;width:0!important;min-width:0!important;max-width:0!important;height:100%!important;margin:0!important;padding:0!important;overflow:visible!important}
+ header.topbar #mobileCartTrigger,header.topbar .mobile-cart-trigger,header.topbar .sm-order-notify-wrap{display:none!important;visibility:hidden!important;pointer-events:none!important}
+ header.topbar #seamartRefreshBtn{display:flex!important;position:absolute!important;top:9px!important;right:10px!important;left:auto!important;bottom:auto!important;float:none!important;transform:none!important;z-index:5!important;flex:0 0 42px!important;width:42px!important;min-width:42px!important;height:42px!important;min-height:42px!important;margin:0!important;padding:0!important;align-items:center!important;justify-content:center!important;border:0!important;border-radius:10px!important;background:#fff!important;color:#0756ad!important;font-size:0!important;line-height:1!important;box-shadow:0 2px 7px #003d8020!important}
+ header.topbar #seamartRefreshBtn:before{content:"↻"!important;font-size:25px!important;line-height:1!important}
+ header.topbar #seamartRefreshBtn:after{display:none!important;content:none!important}
+ header.topbar #seamartRefreshStatus,header.topbar #sessionUser,header.topbar #sessionAvatar,
+ header.topbar .user>button[onclick="accountSettings()"],header.topbar .user>button[onclick="logout()"]{display:none!important}
+}
+</style>
 </head>
 <body>
 <div class="app">
