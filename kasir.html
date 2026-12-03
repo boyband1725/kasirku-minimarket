@@ -6291,7 +6291,20 @@ async function printReceiptNow(id,isCopy=false){
     const logoSrc='data:image/jpeg;base64,'+logoBase64;
     const logoAt=paperHtml.indexOf(logoSrc);
     if(logoAt>=0)paperHtml=paperHtml.slice(0,logoAt)+'data:image/png;base64,'+thermalLogoBase64+paperHtml.slice(logoAt+logoSrc.length);
-    const printHtml='<!doctype html><html><head><meta charset="utf-8"><title>Cetak Struk</title><style>@page{size:58mm auto;margin:2mm}*{box-sizing:border-box}html,body{width:100%;margin:0;padding:0}body{font:13px/1.45 Arial,sans-serif;font-weight:600;letter-spacing:.12px;color:#000;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}.paper{width:100%;max-width:54mm;margin:0 auto;padding:0 1mm;overflow:visible}.sm-receipt-brand{display:block;width:100%;max-width:100%;margin:0 auto 3mm;text-align:center;overflow:visible}.sm-receipt-brand img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;margin:0 auto}.sm-receipt-brand svg{display:block;width:100%;height:auto;max-width:100%}.sm-receipt-paper img{max-width:100%;height:auto;object-fit:contain}.sm-receipt-detail,.sm-receipt-total{display:flex;justify-content:space-between;gap:4px;margin:7px 0}.sm-receipt-item{margin:9px 0}.sm-receipt-name{font-weight:800;overflow-wrap:anywhere;color:#000}.sm-receipt-detail{font-weight:600;color:#000}.sm-receipt-total{font-weight:900;color:#000}.sm-receipt-thanks{text-align:center}hr{border:0;border-top:1px dashed #777}</style></head><body><article class="paper">'+copy+(paper?paperHtml:"")+'</article></body></html>';
+    const printHtml='<!doctype html><html><head><meta charset="utf-8"><title>Cetak Struk</title><style>@page{size:58mm auto;margin:2mm}*{box-sizing:border-box}html,body{width:100%;margin:0;padding:0}body{font:13px/1.45 Arial,sans-serif;font-weight:600;letter-spacing:.12px;color:#000;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}.paper{width:100%;max-width:54mm;margin:0 auto;padding:0 1mm;overflow:visible}.sm-receipt-brand{display:block;width:100%;max-width:100%;margin:0 auto 3mm;text-align:center;overflow:visible}.sm-receipt-brand img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;margin:0 auto}.sm-receipt-brand svg{display:block;width:100%;height:auto;max-width:100%}.sm-receipt-paper img{max-width:100%;height:auto;object-fit:contain}.sm-receipt-detail,.sm-receipt-total{display:flex;justify-content:space-between;gap:4px;margin:7px 0}.sm-receipt-item{margin:9px 0}.sm-receipt-name{font-weight:800;overflow-wrap:anywhere;color:#000}.sm-receipt-detail{font-weight:600;color:#000}.sm-receipt-total{font-weight:900;color:#000}.sm-receipt-thanks{text-align:center}hr{border:0;border-top:1px dashed #777}</style></head><body><article class="paper">'+copy+(paper?paperHtml:"")+'</article>
+<style id="seamart-user-create-workflow-v1">
+.store-create-actions{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;margin-top:14px}
+.store-create-actions button{min-height:44px;font-weight:700}
+.store-create-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.store-create-steps span{padding:9px 7px;border:1px solid #d7e0e9;border-radius:9px;background:#f6f8fb;color:#64748b;text-align:center;font-size:12px;font-weight:700}
+.store-create-steps span.active{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
+.store-create-steps span.done{border-color:#16a34a;background:#f0fdf4;color:#15803d}
+.store-create-status{padding:12px 14px;border-radius:9px;background:#f1f5f9;font-weight:700;margin-top:12px}
+.store-create-status.success{background:#ecfdf5;color:#166534;border:1px solid #86efac}
+.store-create-status.error{background:#fef2f2;color:#991b1b;border:1px solid #fca5a5}
+@media(max-width:600px){.store-create-actions{grid-template-columns:1fr}.store-create-steps{grid-template-columns:1fr}.store-create-steps span{text-align:left}}
+</style>
+</body></html>';
    w.document.open();w.document.write(printHtml);w.document.close();w.focus();w.print();const b=document.getElementById('smPrintAgainBtn');if(b){b.textContent='Cetak Lagi';b.dataset.copy='1';}return;
   }
   if(choice==='windows'){
@@ -6899,7 +6912,7 @@ async function manageStoreUsers(){
  '<label class="store-create-label">Password awal<input id="newMemberPassword" class="field" type="password" minlength="10" maxlength="72" autocomplete="new-password" placeholder="Minimal 10 karakter" required></label>'+
  '<label class="store-create-label">Ulangi password<input id="newMemberPasswordConfirm" class="field" type="password" minlength="10" maxlength="72" autocomplete="new-password" placeholder="Ulangi password" required></label>'+
  '<label class="store-create-label">Peran<select id="newMemberRole" class="field"><option value="kasir">Kasir</option>'+(isOwner?'<option value="admin">Administrator</option>':'')+'</select></label>'+
- '<button id="createStoreMemberButton" class="btn-primary" type="submit">Buat Akun Pengguna</button><p id="createStoreMemberStatus" class="muted" role="status" aria-live="polite"></p></form></div>'+
+ '<div class="store-create-actions"><button id="createStoreMemberButton" class="btn-primary" type="submit">Buat Akun</button><button id="saveStoreMemberButton" class="btn-light" type="button" disabled>Simpan</button><button id="processStoreMemberButton" class="btn-light" type="button" disabled>Proses</button></div><div id="createStoreMemberSteps" class="store-create-steps" aria-live="polite"><span data-step="create">1. Buat akun</span><span data-step="save">2. Simpan ke toko</span><span data-step="process">3. Proses selesai</span></div><p id="createStoreMemberStatus" class="store-create-status muted" role="status" aria-live="assertive">Isi data pengguna, lalu tekan Buat Akun.</p></form></div>'+
  '<div class="panel store-member-list-panel"><div class="store-member-list-head"><h3>Daftar Pengguna Toko</h3><button class="btn-light store-member-refresh" onclick="manageStoreUsers()">Muat ulang</button></div><div id="storeUsersTable" class="muted">Memuat daftar pengguna…</div></div>';
  await loadStoreMembers();
 }
@@ -6938,16 +6951,22 @@ async function addStoreMember(){
  const confirmPassword=document.getElementById('newMemberPasswordConfirm')?.value||'';
  const role=document.getElementById('newMemberRole')?.value||'kasir';
  const button=document.getElementById('createStoreMemberButton');
+ const saveButton=document.getElementById('saveStoreMemberButton');
+ const processButton=document.getElementById('processStoreMemberButton');
  const status=document.getElementById('createStoreMemberStatus');
- if(!sb||!window.seamartStoreId){alert('Sesi toko belum tersedia. Silakan login ulang.');return;}
- if(name.length<2||name.length>80){if(status)status.textContent='Nama harus 2–80 karakter.';return;}
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){if(status)status.textContent='Format email tidak valid.';return;}
- if(password.length<10){if(status)status.textContent='Password minimal 10 karakter.';return;}
- if(password!==confirmPassword){if(status)status.textContent='Ulangi password harus sama.';return;}
- if(!['kasir','admin'].includes(role)){if(status)status.textContent='Peran tidak valid.';return;}
- if(role==='admin'&&!['owner','pemilik'].includes(String(window.seamartStoreRole||'').toLowerCase())){if(status)status.textContent='Hanya Pemilik yang dapat membuat Administrator.';return;}
+ const steps=document.getElementById('createStoreMemberSteps');
+ const setStep=(step,message)=>{if(steps)steps.querySelectorAll('[data-step]').forEach(el=>{el.classList.toggle('active',el.dataset.step===step);el.classList.toggle('done',['create','save','process'].indexOf(el.dataset.step)<['create','save','process'].indexOf(step));});if(status)status.textContent=message;};
+ const notify=(ok,message)=>{if(status){status.textContent=(ok?'✓ BERHASIL: ':'✕ GAGAL: ')+message;status.classList.toggle('success',ok);status.classList.toggle('error',!ok);}if(typeof window.showToast==='function')window.showToast(message,ok?'success':'error');};
+ if(!sb||!window.seamartStoreId){notify(false,'Sesi toko belum tersedia. Silakan login ulang.');return;}
+ if(name.length<2||name.length>80){notify(false,'Nama harus 2–80 karakter.');return;}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){notify(false,'Format email tidak valid.');return;}
+ if(password.length<10||password.length>72){notify(false,'Password harus 10–72 karakter.');return;}
+ if(password!==confirmPassword){notify(false,'Ulangi password harus sama.');return;}
+ if(!['kasir','admin'].includes(role)){notify(false,'Peran tidak valid.');return;}
+ if(role==='admin'&&!['owner','pemilik'].includes(String(window.seamartStoreRole||'').toLowerCase())){notify(false,'Hanya Pemilik yang dapat membuat Administrator.');return;}
  if(button){button.disabled=true;button.textContent='Membuat akun…';}
- if(status)status.textContent='Mengamankan pembuatan akun…';
+ if(saveButton)saveButton.disabled=true;if(processButton)processButton.disabled=true;
+ setStep('create','PROSES 1/3: Membuat akun login di Supabase Auth…');
  try{
   const {data,error}=await sb.functions.invoke('admin-create-user',{body:{name,email,password,role}});
   if(error){
@@ -6956,21 +6975,24 @@ async function addStoreMember(){
    throw new Error(detail);
   }
   if(!data?.success||!data?.user?.id)throw new Error(data?.error||'Server belum mengonfirmasi pembuatan akun.');
-  const nameInput=document.getElementById('newMemberName');
-  const emailInput=document.getElementById('newMemberEmail');
-  const passwordInput=document.getElementById('newMemberPassword');
-  const confirmInput=document.getElementById('newMemberPasswordConfirm');
-  if(nameInput)nameInput.value='';
-  if(emailInput)emailInput.value='';
-  if(passwordInput)passwordInput.value='';
-  if(confirmInput)confirmInput.value='';
-  if(status)status.textContent='Akun berhasil dibuat untuk '+data.user.email+'. ID pengguna: '+data.user.id;
+  setStep('save','PROSES 2/3: Akun dibuat. Menyimpan keanggotaan dan peran toko…');
+  if(saveButton){saveButton.disabled=false;saveButton.textContent='✓ Tersimpan';}
+  setStep('process','PROSES 3/3: Memuat ulang daftar pengguna…');
   await loadStoreMembers();
+  const root=document.getElementById('storeUsersTable');
+  if(root&&root.textContent.includes('Gagal memuat pengguna'))throw new Error('Akun dibuat, tetapi daftar pengguna gagal dimuat. Tekan Muat ulang untuk memeriksa hasilnya.');
+  document.getElementById('newMemberName').value='';
+  document.getElementById('newMemberEmail').value='';
+  document.getElementById('newMemberPassword').value='';
+  document.getElementById('newMemberPasswordConfirm').value='';
+  if(processButton){processButton.disabled=false;processButton.textContent='✓ Selesai';}
+  if(steps)steps.querySelectorAll('[data-step]').forEach(el=>{el.classList.add('done');el.classList.remove('active');});
+  notify(true,'Akun '+data.user.email+' berhasil dibuat, disimpan ke toko, dan siap digunakan untuk login.');
  }catch(e){
-  if(status)status.textContent=e?.message||'Gagal membuat akun pengguna.';
+  notify(false,e?.message||'Pembuatan akun pengguna gagal. Silakan coba lagi.');
  }finally{
   const currentButton=document.getElementById('createStoreMemberButton');
-  if(currentButton){currentButton.disabled=false;currentButton.textContent='Buat Akun Pengguna';}
+  if(currentButton){currentButton.disabled=false;currentButton.textContent='Buat Akun';}
  }
 }
 async function updateStoreMemberRole(id){
