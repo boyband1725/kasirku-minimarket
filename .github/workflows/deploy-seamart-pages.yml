@@ -6,6 +6,7 @@ on:
       - seamart-web-odoo
     paths:
       - 'index.html'
+      - 'CNAME'
       - 'toko.html'
       - 'SeaMart_Master_Barang_November_2026_Siap_Impor.csv'
       - 'web/**'
