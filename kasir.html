@@ -4867,6 +4867,13 @@ window.addEventListener('error', function(e) {
 <script>
 const KEY='seamart_web_preview_v1';
 let db=load(),cart=[];
+// Normalize local data from older SeaMart builds before any page renderer runs.
+// This prevents dashboard rendering from stopping when an older device backup
+// does not yet contain one of the newer collections.
+if(!db||typeof db!=='object'||Array.isArray(db))db={};
+db.products=Array.isArray(db.products)?db.products:[];
+db.moves=Array.isArray(db.moves)?db.moves:[];
+db.sales=Array.isArray(db.sales)?db.sales:[];
 db.users=Array.isArray(db.users)?db.users:[];
 if(!db.users.some(u=>u.username==='admin'))db.users.push({username:'admin',password:'admin123',nama:'Administrator',role:'admin'});
 if(!db.users.some(u=>u.username==='kasir'))db.users.push({username:'kasir',password:'kasir123',nama:'Kasir',role:'kasir'});
