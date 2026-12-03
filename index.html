@@ -4175,7 +4175,7 @@ async function refreshSeaMartCloudSales(){
  document.getElementById('sessionUser').textContent=currentUser.nama+' · '+(currentUser.role==='admin'?'Admin':'Kasir');
  document.getElementById('sessionAvatar').textContent=currentUser.nama.slice(0,1).toUpperCase();
  applySeaMartRoleAccess();
- document.getElementById('shiftAction').style.display='';updateShiftButton();page(currentUser.role==='kasir'?'kasir':'dashboard');
+ const shiftActionAfterLogin=document.getElementById('shiftAction');if(shiftActionAfterLogin)shiftActionAfterLogin.style.display='';updateShiftButton();page(currentUser.role==='kasir'?'kasir':'dashboard');
 }
 let seamartLoginBusy=false;
 function showSeaMartStartupError(message){
