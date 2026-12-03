@@ -50,7 +50,10 @@ Deno.serve(async (req: Request) => {
     if (name.length < 2 || name.length > 80) {
       return reply({ success: false, error: "Nama harus terdiri dari 2 sampai 80 karakter." }, 400);
     }
-    if (!/^[A-Za-z0-9][A-Za-z0-9._-]{2,29}$/.test(loginId)) {\n      return reply({ success: false, error: "ID pengguna harus 3–30 karakter: huruf, angka, titik, garis bawah, atau tanda hubung." }, 400);\n    }\n    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]{2,29}$/.test(loginId)) {
+      return reply({ success: false, error: "ID pengguna harus 3–30 karakter: huruf, angka, titik, garis bawah, atau tanda hubung." }, 400);
+    }
+    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return reply({ success: false, error: "Format email tidak valid." }, 400);
     }
     if (password.length < 10 || password.length > 72) {
@@ -88,7 +91,11 @@ Deno.serve(async (req: Request) => {
       return reply({ success: false, error: "Email tersebut sedang digunakan oleh akun admin ini." }, 409);
     }
 
-    const existingUsers = await adminClient.auth.admin.listUsers({ page: 1, perPage: 1000 });\n    if (existingUsers.error) return reply({ success: false, error: "Gagal memeriksa ID pengguna." }, 500);\n    if (existingUsers.data.users.some(u => String(u.user_metadata?.login_id || "").toLowerCase() === loginId.toLowerCase())) return reply({ success: false, error: "ID pengguna sudah digunakan. Pilih ID lain." }, 409);\n\n    // Create an immediately usable account. Password is sent only to Supabase Auth
+    const existingUsers = await adminClient.auth.admin.listUsers({ page: 1, perPage: 1000 });
+    if (existingUsers.error) return reply({ success: false, error: "Gagal memeriksa ID pengguna." }, 500);
+    if (existingUsers.data.users.some(u => String(u.user_metadata?.login_id || "").toLowerCase() === loginId.toLowerCase())) return reply({ success: false, error: "ID pengguna sudah digunakan. Pilih ID lain." }, 409);
+
+    // Create an immediately usable account. Password is sent only to Supabase Auth
     // and is never written to application tables, logs, or returned to the browser.
     const { data: created, error: createError } = await adminClient.auth.admin.createUser({
       email,
