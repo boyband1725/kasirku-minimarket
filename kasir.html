@@ -12072,6 +12072,39 @@ html,body{overscroll-behavior-y:none!important;-webkit-overflow-scrolling:touch}
  #loginroot .login-actions button{min-height:52px!important;font-size:16px!important}
 }
 
+
+/* Correct mobile login viewport: no turquoise surround and no clipped controls */
+html:has(#loginroot),body:has(#loginroot){background:#fff!important}
+#loginroot{
+ position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;
+ min-height:100dvh!important;background:#fff!important;overflow-y:auto!important;
+}
+#loginroot .seamart-login-screen{
+ position:relative!important;inset:auto!important;display:flex!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-height:100dvh!important;height:auto!important;max-height:none!important;
+ box-sizing:border-box!important;padding:20px 14px!important;
+ background:#fff!important;background-image:none!important;overflow:visible!important;
+}
+#loginroot .login-shell{
+ display:flex!important;flex-direction:column!important;flex:0 0 auto!important;
+ width:min(560px,100%)!important;height:auto!important;min-height:0!important;
+ max-height:none!important;margin:auto!important;overflow:visible!important;
+ border:1px solid #e5e7eb!important;border-radius:18px!important;background:#fff!important;
+ box-shadow:0 8px 28px rgba(15,23,42,.07)!important;
+}
+#loginroot .login-visual{background:#fff!important;background-image:none!important;overflow:visible!important;padding:24px 22px 6px!important}
+#loginroot .login-wave,#loginroot .login-visual:before,#loginroot .login-visual:after{display:none!important}
+#loginroot .login-form-panel{flex:0 0 auto!important;overflow:visible!important;padding:16px 26px 26px!important}
+@media(max-width:760px){
+ #loginroot .seamart-login-screen{justify-content:flex-start!important;padding:18px 12px!important}
+ #loginroot .login-shell{width:min(500px,100%)!important;margin:auto!important}
+ #loginroot .login-visual{padding:20px 18px 4px!important}
+ #loginroot .login-visual .login-brand{width:min(210px,72%)!important}
+ #loginroot .login-form-panel{padding:14px 20px 24px!important}
+ #loginroot .login-form-heading{margin-bottom:16px!important}
+}
+
 </style>
 <script id="seamart-tablet-final-detect">
 (function(){
