@@ -2,6 +2,7 @@
 # Publish literal slash-n and equal-button correction.
 name: Deploy SeaMart POS to GitHub Pages
 # Trigger deployment for final administrator mobile layout correction.
+# Trigger deployment for SeaMart all-white Odoo-style login polish.
 # Redeploy auto-close administrator menu fix.
 # Redeploy mobile administrator layout and blue cashier button fixes.
 # Trigger deployment after the administrator-menu and blue-header correction.
