@@ -12191,6 +12191,56 @@ html:has(#loginroot),body:has(#loginroot){background:#fff!important}
  #loginroot .login-form-heading{margin-bottom:16px!important}
 }
 
+
+/* SeaMart Master Barang: full-screen form on phone/tablet, never floating */
+#modalroot:has(.odoo-product-back){
+ position:fixed!important;inset:0!important;z-index:10050!important;
+}
+#modalroot .odoo-product-back{
+ position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;
+ min-height:100dvh!important;padding:0!important;margin:0!important;
+ display:flex!important;align-items:stretch!important;justify-content:stretch!important;
+ overflow:hidden!important;background:rgba(15,23,42,.18)!important;
+}
+#modalroot .odoo-product-modal{
+ display:flex!important;flex-direction:column!important;
+ width:min(980px,100vw)!important;max-width:980px!important;
+ height:100dvh!important;max-height:100dvh!important;min-height:0!important;
+ margin:0 auto!important;padding:0!important;border:0!important;border-radius:0!important;
+ overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;
+ box-shadow:none!important;background:#fff!important;
+}
+#modalroot .odoo-product-top{
+ position:relative!important;top:auto!important;flex:0 0 auto!important;
+ padding:18px 22px 14px!important;background:#fff!important;
+}
+#modalroot .odoo-product-kpis{flex:0 0 auto!important;margin:0 18px!important}
+#modalroot .odoo-product-main{min-height:0!important}
+#modalroot .odoo-product-tabs{
+ position:relative!important;top:auto!important;z-index:1!important;
+ flex:0 0 auto!important;margin:10px 18px 0!important;
+}
+#modalroot .odoo-product-tab{flex:0 0 auto!important}
+#modalroot .odoo-product-footer{
+ position:sticky!important;bottom:0!important;z-index:10!important;
+ flex:0 0 auto!important;margin-top:auto!important;
+ padding:12px 18px calc(12px + env(safe-area-inset-bottom))!important;
+ background:#fff!important;box-shadow:0 -5px 14px rgba(15,23,42,.06)!important;
+}
+@media(max-width:760px){
+ #modalroot .odoo-product-back{background:#fff!important}
+ #modalroot .odoo-product-modal{
+  width:100vw!important;max-width:100vw!important;height:100dvh!important;
+  max-height:100dvh!important;border-radius:0!important;
+ }
+ #modalroot .odoo-product-top{padding:16px 16px 12px!important}
+ #modalroot .odoo-product-kpis{margin:0 14px!important;gap:8px!important}
+ #modalroot .odoo-product-section{padding:14px 16px 8px!important}
+ #modalroot .odoo-product-tabs{margin:8px 14px 0!important}
+ #modalroot .odoo-product-tab{padding:14px 16px!important}
+ #modalroot .odoo-product-footer{padding:10px 14px calc(10px + env(safe-area-inset-bottom))!important}
+}
+
 /* Pages deploy trigger: use v4 artifact uploader */
 </style>
 <script id="seamart-tablet-final-detect">
