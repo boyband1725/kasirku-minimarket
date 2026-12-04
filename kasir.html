@@ -12466,6 +12466,43 @@ html:has(#loginroot),body:has(#loginroot){background:#fff!important}
  #modalroot .odoo-photo-tools{grid-template-columns:1fr}
 }
 
+
+/* Corrective pass: prevent tab collisions and restore usable modal proportions */
+#modalroot .odoo-product-modal{display:flex!important;flex-direction:column!important;min-height:0!important}
+#modalroot .odoo-product-top{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:16px!important;min-height:0!important;padding-bottom:16px!important}
+#modalroot .odoo-product-actions{flex:0 0 auto!important;margin:0!important}
+#modalroot .odoo-product-actions button{min-width:112px!important;min-height:46px!important}
+#modalroot .odoo-product-scroll{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding-bottom:18px!important}
+#modalroot .odoo-product-tabs{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:stretch!important;overflow-x:auto!important;overflow-y:hidden!important;gap:6px!important;scrollbar-width:thin!important;-webkit-overflow-scrolling:touch!important}
+#modalroot .odoo-product-tabs button{flex:1 0 0!important;min-width:0!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;line-height:1.25!important;padding:10px 8px!important}
+#modalroot .odoo-product-footer{position:relative!important;z-index:5!important;flex:0 0 auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;background:#fff!important;box-shadow:0 -8px 22px rgba(18,48,78,.06)!important}
+#modalroot .odoo-product-footer>div{display:flex!important;gap:10px!important}
+#modalroot .odoo-product-footer button{min-width:116px!important}
+#modalroot .odoo-general-grid{min-width:0!important}
+#modalroot .odoo-form-grid label{min-width:0!important}
+#modalroot .odoo-form-grid input{box-sizing:border-box!important;width:100%!important;min-width:0!important}
+@media(max-width:760px){
+ #modalroot .odoo-product-top{display:block!important;padding:14px 18px 12px!important}
+ #modalroot .odoo-product-actions{display:flex!important;justify-content:flex-end!important;margin-top:12px!important}
+ #modalroot .odoo-product-actions button{min-width:96px!important;min-height:42px!important}
+ #modalroot .odoo-product-scroll{padding:0 16px 16px!important}
+ #modalroot .odoo-product-tabs{display:flex!important;gap:7px!important;margin-bottom:14px!important;padding:5px!important}
+ #modalroot .odoo-product-tabs button{flex:0 0 auto!important;width:auto!important;min-width:max-content!important;max-width:none!important;padding:11px 14px!important;font-size:13px!important;white-space:nowrap!important}
+ #modalroot .odoo-product-footer{gap:8px!important;padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important}
+ #modalroot .odoo-product-footer>span{max-width:110px!important;font-size:12px!important;line-height:1.35!important}
+ #modalroot .odoo-product-footer>div{gap:8px!important}
+ #modalroot .odoo-product-footer button{min-width:0!important;width:clamp(104px,34vw,150px)!important;min-height:48px!important;padding:10px!important}
+ #modalroot .odoo-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #modalroot .odoo-general-grid .odoo-form-grid label[style*="grid-column:1/-1"]{grid-column:1/-1!important}
+}
+@media(max-width:420px){
+ #modalroot .odoo-product-top h2{font-size:21px!important}
+ #modalroot .odoo-product-sub{font-size:13px!important;line-height:1.45!important}
+ #modalroot .odoo-product-tabs button{font-size:12px!important;padding:10px 12px!important}
+ #modalroot .odoo-product-footer>span{max-width:88px!important;font-size:11px!important}
+ #modalroot .odoo-product-footer button{width:calc((100vw - 170px)/2)!important;max-width:132px!important;font-size:13px!important}
+}
+
 </style>
 <script id="seamart-tablet-final-detect">
 (function(){
