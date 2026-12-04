@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="seamart-build" content="20261203-01"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="seamart-build" content="20261204-tablet-v4"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SeaMart POS — Web</title>
 <style>
 :root{--ink:#20252b;--muted:#77808b;--line:#e8ebef;--bg:#f5f7f9;--green:#16845b;--green2:#e8f5ef;--nav:#202a34;--white:#fff;--shadow:0 5px 22px #17212b0b}
@@ -12059,5 +12059,128 @@ html.seamart-tablet body .scan-focus-btn{background:#eaf3fd!important;color:#155
   applyTabletMode();
   window.addEventListener("resize",applyTabletMode,{passive:true});
   window.addEventListener("orientationchange",function(){setTimeout(applyTabletMode,150)},{passive:true});
+})();
+</script>
+
+
+<style id="seamart-tablet-final-v4">
+/* Explicitly override legacy fullscreen POS fixed-height/overflow-hidden rules on tablets only. */
+html.seamart-tablet body.seamart-pos-fullscreen{background:#f3f7fc!important;overflow-y:auto!important;height:auto!important;min-height:100dvh!important;max-height:none!important;position:relative!important}
+html.seamart-tablet body.seamart-pos-fullscreen .app{height:auto!important;min-height:100dvh!important;overflow:visible!important}
+html.seamart-tablet body.seamart-pos-fullscreen .main{height:auto!important;min-height:0!important;overflow:visible!important}
+html.seamart-tablet body.seamart-pos-fullscreen .content{
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;position:relative!important;padding:0 0 28px!important;
+  background:#f3f7fc!important;
+}
+html.seamart-tablet body.seamart-pos-fullscreen #view{
+  height:auto!important;min-height:calc(100dvh - 64px)!important;max-height:none!important;
+  overflow:visible!important;position:relative!important;
+}
+html.seamart-tablet body.seamart-pos-fullscreen .ref-pos-nav{
+  background:linear-gradient(100deg,#064a9b,#0877df)!important;color:#fff!important;
+  box-shadow:0 2px 10px #123d7020!important;
+  position:sticky!important;top:0!important;z-index:25!important;
+}
+html.seamart-tablet body.seamart-pos-fullscreen .ref-pos-logo{
+  background:#fff!important;color:#075bb4!important;
+}
+html.seamart-tablet body.seamart-pos-fullscreen .ref-pos-links button{color:#eaf4ff!important}
+html.seamart-tablet body.seamart-pos-fullscreen .ref-pos-links button.active,
+html.seamart-tablet body.seamart-pos-fullscreen .ref-pos-links button:hover{
+  background:#fff!important;color:#075bb4!important;
+}
+html.seamart-tablet body.seamart-pos-fullscreen .ref-pos-user button{background:#ffffff24!important;color:#fff!important}
+html.seamart-tablet body.seamart-pos-fullscreen .odoo-pos-layout{
+  display:grid!important;grid-template-columns:minmax(0,1.65fr) minmax(300px,.95fr)!important;
+  grid-template-rows:auto!important;align-items:start!important;gap:12px!important;
+  width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+  padding:12px 14px 24px!important;overflow:visible!important;
+}
+html.seamart-tablet body.seamart-pos-fullscreen .odoo-category-panel{display:none!important}
+html.seamart-tablet body.seamart-pos-fullscreen .odoo-catalog-panel{
+  grid-column:1!important;grid-row:1!important;display:flex!important;
+  flex-direction:column!important;width:auto!important;height:auto!important;
+  min-height:560px!important;max-height:none!important;overflow:visible!important;
+  padding:12px!important;background:#fff!important;border:1px solid #dbe5f0!important;
+  border-radius:14px!important;box-shadow:0 4px 16px #173b6810!important;
+}
+html.seamart-tablet body.seamart-pos-fullscreen .odoo-catalog-top{
+  flex:0 0 auto!important;min-height:48px!important;height:auto!important;margin-bottom:10px!important;
+}
+html.seamart-tablet body.seamart-pos-fullscreen #posproducts{
+  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+  min-height:0!important;height:auto!important;max-height:none!important;overflow:visible!important;
+}
+html.seamart-tablet body.seamart-pos-fullscreen #posproducts .pos-products-grid{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-auto-rows:minmax(180px,auto)!important;align-content:start!important;
+  flex:0 0 auto!important;width:100%!important;min-height:0!important;height:auto!important;
+  max-height:65dvh!important;overflow-y:auto!important;overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;
+  gap:10px!important;padding:3px 4px 12px!important;
+}
+html.seamart-tablet body.seamart-pos-fullscreen #posproducts .odoo-product{
+  height:auto!important;min-height:180px!important;overflow:visible!important;
+  border:1px solid #dce6f2!important;border-radius:11px!important;
+  background:#fff!important;box-shadow:0 2px 8px #173b680c!important;
+}
+html.seamart-tablet body.seamart-pos-fullscreen #posproducts .odoo-product-image{
+  height:88px!important;min-height:88px!important;background:#f2f6fb!important;
+}
+html.seamart-tablet body.seamart-pos-fullscreen #posproducts .odoo-product-name{color:#183451!important}
+html.seamart-tablet body.seamart-pos-fullscreen #posproducts .odoo-product-price{
+  color:#075fbd!important;background:#eaf3fd!important;border-radius:8px!important;padding:6px!important;
+}
+html.seamart-tablet body.seamart-pos-fullscreen #posproducts .product-qty-control button.qty-plus{
+  background:#0875df!important;border-color:#0875df!important;color:#fff!important;
+}
+html.seamart-tablet body.seamart-pos-fullscreen .odoo-order-panel{
+  grid-column:2!important;grid-row:1!important;display:flex!important;
+  flex-direction:column!important;position:sticky!important;top:76px!important;
+  width:auto!important;height:auto!important;min-height:0!important;max-height:calc(100dvh - 88px)!important;
+  overflow-y:auto!important;overflow-x:hidden!important;align-self:start!important;
+  border:1px solid #dbe5f0!important;border-radius:14px!important;background:#fff!important;
+  box-shadow:0 4px 16px #173b6810!important;
+}
+html.seamart-tablet body.seamart-pos-fullscreen .odoo-order-lines{
+  max-height:34dvh!important;min-height:100px!important;overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;
+}
+html.seamart-tablet body.seamart-pos-fullscreen .odoo-checkout,
+html.seamart-tablet body.seamart-pos-fullscreen .btn-primary{
+  background:#086bd0!important;border-color:#086bd0!important;color:#fff!important;
+}
+html.seamart-tablet body.seamart-pos-fullscreen .pos-page-buttons button{
+  border-color:#d1dfef!important;color:#175b9f!important;background:#fff!important;
+}
+@media screen and (orientation:portrait){
+ html.seamart-tablet body.seamart-pos-fullscreen .odoo-pos-layout{grid-template-columns:minmax(0,1fr)!important}
+ html.seamart-tablet body.seamart-pos-fullscreen .odoo-catalog-panel{grid-column:1!important;grid-row:1!important}
+ html.seamart-tablet body.seamart-pos-fullscreen .odoo-order-panel{
+   grid-column:1!important;grid-row:2!important;position:relative!important;top:auto!important;
+   width:100%!important;max-height:none!important;overflow:visible!important;
+ }
+ html.seamart-tablet body.seamart-pos-fullscreen .odoo-order-lines{max-height:260px!important}
+}
+</style>
+<script id="seamart-tablet-final-detect-v4">
+(function(){
+ function detect(){
+   var ua=navigator.userAgent||"";
+   var android=/Android/i.test(ua);
+   var w=Math.max(window.innerWidth||0,document.documentElement.clientWidth||0,screen.width||0);
+   var isTablet=android && w>700;
+   document.documentElement.classList.toggle("seamart-tablet",isTablet);
+   if(isTablet){
+     document.documentElement.style.setProperty("overflow-y","auto","important");
+     document.body.style.setProperty("overflow-y","auto","important");
+     document.body.style.setProperty("height","auto","important");
+     document.body.style.setProperty("max-height","none","important");
+   }
+ }
+ detect();
+ window.addEventListener("resize",detect,{passive:true});
+ window.addEventListener("orientationchange",function(){setTimeout(detect,250)},{passive:true});
 })();
 </script>
