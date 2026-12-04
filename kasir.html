@@ -11824,3 +11824,83 @@ html,body{overscroll-behavior-y:none!important;-webkit-overflow-scrolling:touch}
   .scan-focus-btn{background:#eaf3fd!important;color:#155fae!important;border-color:#b9d2ee!important}
   .pill{background:#e8f1fc!important;color:#155fae!important}
 }
+
+
+/* TABLET HOTFIX v2 — detect touch tablets even when browser reports desktop-width viewport.
+   Scoped to 701px+ coarse-pointer devices; Android phones remain unchanged. */
+@media screen and (min-width:701px) and (max-width:1600px) and (hover:none) and (pointer:coarse){
+  html{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important}
+  html,body,body.seamart-pos-fullscreen{
+    height:auto!important;min-height:100dvh!important;max-height:none!important;
+    overflow-x:hidden!important;overflow-y:auto!important;position:relative!important;
+    touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important;
+    overscroll-behavior-y:auto!important;
+  }
+  body .app,body .main,body .content,body #view,
+  body.seamart-pos-fullscreen .app,body.seamart-pos-fullscreen .main,
+  body.seamart-pos-fullscreen .content,body.seamart-pos-fullscreen #view{
+    height:auto!important;min-height:0!important;max-height:none!important;
+    overflow:visible!important;position:relative!important;touch-action:pan-y!important;
+  }
+  body .app{display:flex!important;min-height:100dvh!important}
+  body .main{flex:1 1 auto!important;min-width:0!important}
+  body .content{padding:18px 20px 36px!important;background:#f4f7fb!important}
+  body .topbar{background:#fff!important;color:#173b68!important;border-bottom:1px solid #dce5ef!important}
+  body .topbar .crumb,body .topbar .user{color:#244d7b!important}
+  body .topbar .avatar{background:#e8f1fc!important;color:#1769c2!important}
+  body .odoo-pos-head h1,body .odoo-catalog-top h3{color:#173b68!important}
+  body .odoo-pos-layout{
+    display:grid!important;grid-template-columns:minmax(0,1.65fr) minmax(300px,.95fr)!important;
+    gap:14px!important;align-items:start!important;width:100%!important;
+  }
+  body .odoo-category-panel{
+    display:block!important;grid-column:1/-1!important;grid-row:1!important;
+    position:static!important;width:100%!important;background:#fff!important;
+    border:1px solid #dce5ef!important;border-radius:12px!important;
+    padding:10px 12px!important;overflow:visible!important;
+  }
+  body .odoo-category-heading{margin:0 0 7px!important;background:transparent!important}
+  body .odoo-category-heading .odoo-panel-label{display:block!important;color:#315d8d!important}
+  body #poscategories{
+    display:flex!important;flex-direction:row!important;gap:7px!important;
+    overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;
+    touch-action:pan-x!important;
+  }
+  body #poscategories .pos-category-row{flex:0 0 auto!important;width:auto!important}
+  body #poscategories .odoo-cat{
+    display:inline-flex!important;width:auto!important;min-height:40px!important;
+    background:#f5f8fc!important;color:#36516f!important;border:1px solid #e1e9f2!important;
+  }
+  body #poscategories .odoo-cat.active{background:#e7f1fd!important;color:#145da9!important;border-color:#9fc4ed!important}
+  body .odoo-catalog-panel{
+    display:block!important;grid-column:1!important;grid-row:2!important;min-width:0!important;
+    background:#fff!important;border:1px solid #dce5ef!important;border-radius:12px!important;
+    padding:14px!important;overflow:visible!important;
+  }
+  body .odoo-order-panel{
+    display:block!important;grid-column:2!important;grid-row:2!important;
+    position:sticky!important;top:76px!important;min-width:0!important;width:auto!important;
+    max-height:calc(100dvh - 90px)!important;overflow:auto!important;
+    background:#fff!important;border:1px solid #dce5ef!important;border-radius:12px!important;
+  }
+  body .odoo-order-lines{max-height:35vh!important;overflow-y:auto!important;touch-action:pan-y!important}
+  body .odoo-products{display:block!important;width:100%!important}
+  body .pos-featured,body .pos-all-products{display:block!important;width:100%!important}
+  body .pos-featured-grid,body .pos-products-grid,
+  body #posproducts .pos-featured-grid,body #posproducts .pos-products-grid{
+    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:10px!important;width:100%!important;
+  }
+  body .odoo-product{
+    min-width:0!important;width:100%!important;background:#fff!important;
+    border:1px solid #e0e8f1!important;border-radius:10px!important;
+    box-shadow:0 2px 8px rgba(24,55,92,.045)!important;
+  }
+  body .odoo-product-image{height:100px!important;background:#f2f6fb!important}
+  body .odoo-product-price{background:#eaf3fd!important;color:#155fae!important}
+  body .product-qty-control button{background:#edf4fc!important;color:#155fae!important;border-color:#c6d9ee!important}
+  body .product-qty-control button.qty-plus,body .btn-primary,body .odoo-checkout{
+    background:#1769c2!important;border-color:#1769c2!important;color:#fff!important;
+  }
+  body .scan-focus-btn{background:#eaf3fd!important;color:#155fae!important;border-color:#b9d2ee!important}
+}
