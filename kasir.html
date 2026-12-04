@@ -12346,6 +12346,59 @@ html:has(#loginroot),body:has(#loginroot){background:#fff!important}
  #modalroot .odoo-product-footer button{min-width:82px!important;padding:8px 10px!important}
 }
 
+
+/* Master Barang visual cleanup: photo panel, labels and controls */
+#modalroot .odoo-product-section .odoo-form-grid label{display:flex!important;flex-direction:column!important;align-items:stretch!important;min-width:0!important}
+#modalroot .odoo-product-section .odoo-form-grid label:has(#f_active){
+ grid-column:1/-1!important;display:flex!important;flex-direction:row!important;
+ align-items:center!important;justify-content:flex-start!important;gap:10px!important;
+ padding:12px 14px!important;border:1px solid #dce5ef!important;border-radius:10px!important;
+ background:#f8fbff!important;font-size:14px!important;line-height:1.4!important;
+}
+#modalroot #f_active{width:20px!important;height:20px!important;flex:0 0 20px!important;margin:0!important}
+#modalroot [data-product-panel="photo"]>div{
+ display:grid!important;grid-template-columns:minmax(0,260px) minmax(0,1fr)!important;
+ gap:22px!important;align-items:center!important;
+}
+#modalroot .odoo-photo-frame{
+ width:100%!important;max-width:260px!important;min-height:220px!important;
+ aspect-ratio:1/1!important;display:flex!important;align-items:center!important;
+ justify-content:center!important;overflow:hidden!important;border:1px solid #dbe4ee!important;
+ border-radius:14px!important;background:#f8fafc!important;margin:0 auto!important;
+}
+#modalroot .odoo-photo-frame img{display:block!important;width:100%!important;height:100%!important;max-height:260px!important;object-fit:contain!important}
+#modalroot [data-product-panel="photo"]>div>div:last-child{
+ display:grid!important;grid-template-columns:1fr!important;gap:12px!important;min-width:0!important;
+}
+#modalroot .odoo-photo-upload,
+#modalroot [data-product-panel="photo"] button{
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:48px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ padding:12px 16px!important;border:1px solid #cbdced!important;border-radius:10px!important;
+ background:#eff6fd!important;color:#24577f!important;font-size:14px!important;
+ font-weight:650!important;line-height:1.35!important;text-align:center!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;
+}
+#modalroot .odoo-photo-upload input{max-width:100%!important;font-size:12px!important}
+#modalroot [data-product-panel="photo"] .odoo-help{font-size:12px!important;line-height:1.5!important;color:#64748b!important}
+@media(max-width:760px){
+ #modalroot [data-product-panel="photo"]>div{
+  grid-template-columns:minmax(0,1fr)!important;gap:16px!important;
+ }
+ #modalroot .odoo-photo-frame{width:min(100%,230px)!important;max-width:230px!important;min-height:190px!important}
+ #modalroot [data-product-panel="photo"]>div>div:last-child{
+  grid-template-columns:1fr 1fr!important;gap:9px!important;
+ }
+ #modalroot .odoo-photo-upload{grid-column:1/-1!important}
+ #modalroot [data-product-panel="photo"] button{min-height:54px!important;padding:10px!important;font-size:13px!important}
+ #modalroot [data-product-panel="photo"] .odoo-help{grid-column:1/-1!important}
+ #modalroot .odoo-product-section .odoo-form-grid label:has(#f_active){font-size:13px!important}
+}
+@media(max-width:420px){
+ #modalroot [data-product-panel="photo"]>div>div:last-child{grid-template-columns:1fr!important}
+ #modalroot .odoo-photo-upload,#modalroot [data-product-panel="photo"] button{grid-column:1!important}
+}
+
 </style>
 <script id="seamart-tablet-final-detect">
 (function(){
