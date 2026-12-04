@@ -12184,3 +12184,28 @@ html.seamart-tablet body.seamart-pos-fullscreen .pos-page-buttons button{
  window.addEventListener("orientationchange",function(){setTimeout(detect,250)},{passive:true});
 })();
 </script>
+
+
+<style id="seamart-tablet-sticky-header-v5">
+/* Tablet: keep the global page header pinned while each page scrolls underneath. */
+@media screen and (min-width:701px) and (hover:none) and (pointer:coarse){
+ html.seamart-tablet body .app{height:auto!important;min-height:100dvh!important;overflow:visible!important}
+ html.seamart-tablet body .main{height:auto!important;min-height:0!important;overflow:visible!important}
+ html.seamart-tablet body .topbar{
+   position:sticky!important;top:0!important;z-index:1000!important;
+   flex:0 0 auto!important;width:100%!important;
+   background:#fff!important;color:#173b68!important;
+   border-bottom:1px solid #d9e5f2!important;
+   box-shadow:0 3px 12px rgba(20,55,95,.09)!important;
+ }
+ html.seamart-tablet body .content{overflow:visible!important;height:auto!important;max-height:none!important}
+ html.seamart-tablet body #view{overflow:visible!important;height:auto!important;max-height:none!important}
+ html.seamart-tablet body.seamart-pos-fullscreen .topbar{display:none!important}
+ html.seamart-tablet body.seamart-pos-fullscreen .ref-pos-nav{
+   position:sticky!important;top:0!important;z-index:1000!important;
+   background:linear-gradient(100deg,#064a9b,#0877df)!important;
+ }
+}
+/* Make tablet detection robust if Chrome reports desktop viewport metrics. */
+<script></script>
+</style>
