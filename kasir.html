@@ -3797,6 +3797,62 @@ body.seamart-pos-fullscreen .odoo-scan-hint{display:none!important}
  #view .stat strong{font-size:18px!important}
 }
 @media(min-width:761px){.mobile-brand,#seamartMobileBottomNav{display:none!important}}
+
+/* SeaMart Odoo-inspired white login + blue primary action */
+#loginroot .seamart-login-screen{
+ background:#fff!important;background-image:none!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ padding:20px!important;overflow-y:auto!important;
+}
+#loginroot .login-shell{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ width:min(560px,100%)!important;min-height:0!important;max-height:calc(100dvh - 40px)!important;
+ overflow-y:auto!important;background:#fff!important;border:1px solid #e5e7eb!important;
+ border-radius:22px!important;box-shadow:0 12px 36px rgba(15,23,42,.10)!important;
+}
+#loginroot .login-visual{
+ display:block!important;min-height:0!important;padding:26px 28px 8px!important;
+ background:#fff!important;color:#14243b!important;border:0!important;
+}
+#loginroot .login-visual .login-brand{width:min(220px,70%)!important;margin:0 auto 8px!important}
+#loginroot .login-visual .login-brand svg text:first-of-type{fill:#123b63!important}
+#loginroot .login-visual .login-brand svg text:nth-of-type(2){fill:#16a34a!important}
+#loginroot .login-visual h2{color:#596579!important;text-align:center!important;font-size:15px!important;margin:4px 0 0!important}
+#loginroot .login-features,#loginroot .login-wave{display:none!important}
+#loginroot .login-form-panel{
+ width:100%!important;max-width:none!important;padding:18px 34px 32px!important;
+ background:#fff!important;border:0!important;box-shadow:none!important;
+}
+#loginroot .login-form-heading{text-align:center!important;margin:0 0 22px!important}
+#loginroot .login-form-heading h2{color:#14243b!important;font-size:27px!important}
+#loginroot .login-form-heading p{color:#6b7280!important;font-size:14px!important}
+#loginroot .login-form-panel label{color:#263449!important;font-size:14px!important}
+#loginroot .login-form-panel input.field{
+ background:#fff!important;border:1px solid #d1d5db!important;border-radius:10px!important;
+ color:#172033!important;min-height:50px!important;font-size:15px!important;
+}
+#loginroot .login-form-panel input.field::placeholder{color:#8b929e!important;opacity:1!important}
+#loginroot .login-input-icon{color:#64748b!important}
+#loginroot .login-forgot button{color:#0969da!important}
+#loginroot #cloudLoginBtn,#loginroot .login-actions .btn-primary{
+ background:#0969da!important;background-image:none!important;border:1px solid #0969da!important;
+ color:#fff!important;border-radius:10px!important;min-height:52px!important;
+ box-shadow:0 3px 8px rgba(9,105,218,.18)!important;
+}
+#loginroot #cloudLoginBtn:hover{background:#0759bd!important}
+#loginroot .login-password-wrap button{color:#64748b!important}
+@media(max-width:600px){
+ #loginroot .seamart-login-screen{padding:12px!important}
+ #loginroot .login-shell{width:min(520px,100%)!important;max-height:calc(100dvh - 24px)!important;border-radius:18px!important}
+ #loginroot .login-visual{padding:22px 20px 6px!important}
+ #loginroot .login-form-panel{padding:16px 22px 24px!important}
+ #loginroot .login-form-heading h2{font-size:23px!important}
+}
+@media(min-width:601px) and (max-width:1100px){
+ #loginroot .login-shell{width:min(620px,92vw)!important}
+ #loginroot .login-form-panel{padding:20px 40px 34px!important}
+}
+
 </style>
 <script>
 window.__seamartRuntimeError = '';
@@ -4921,7 +4977,7 @@ db.suppliers=Array.isArray(db.suppliers)?db.suppliers:[];
 db.purchaseInvoices=Array.isArray(db.purchaseInvoices)?db.purchaseInvoices:[];
 let currentUser=null;
 let currentShift=()=>db.shifts.find(x=>x.status==='open'&&x.username===currentUser?.username);
-function showLogin(){const app=document.querySelector('.app');if(app)app.style.display='none';const root=document.getElementById('loginroot');if(!root){console.error('SeaMart: elemen loginroot tidak ditemukan.');return;}root.style.cssText='display:block!important;position:fixed!important;inset:0!important;z-index:99999!important;visibility:visible!important;opacity:1!important';root.innerHTML='<div class="login-screen seamart-login-screen"><div class="login-shell"><section class="login-visual"><div class="login-visual-content"><div class="login-brand" aria-label="Logo SeaMart"><svg viewBox="0 0 250 76" role="img" aria-label="SeaMart"><defs><linearGradient id="seaGlowLogin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6ff43"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs><path d="M154 13 Q190 -5 225 14 Q194 10 168 29 Q178 10 154 13Z" fill="url(#seaGlowLogin)"/><path d="M8 64 Q110 48 239 65 Q160 57 8 73Z" fill="url(#seaGlowLogin)"/><text x="8" y="55" font-size="51" font-weight="800" fill="#fff">Sea</text><text x="102" y="55" font-size="51" font-weight="800" fill="#a7ff24">Mart</text></svg></div><h2>Sistem Kasir &amp; Manajemen Toko</h2><div class="login-features"><div><span class="login-feature-icon">🛒</span><b>Kasir Cepat</b></div><div><span class="login-feature-icon">⬡</span><b>Kelola Barang</b></div><div><span class="login-feature-icon">▥</span><b>Laporan</b></div></div></div><div class="login-wave"></div></section><form class="login-card login-form-panel" onsubmit="event.preventDefault();doLogin()"><header class="login-form-heading"><h2>Login Admin / Kasir</h2><p>Masuk untuk menggunakan SeaMart POS</p></header><label>ID Pengguna / Email<div class="login-input-wrap"><span class="login-input-icon" aria-hidden="true">✉</span><input id="loginUser" class="field" type="text" autocomplete="username" required></div></label><label>Password<div class="login-password-wrap login-input-wrap"><span class="login-input-icon login-lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></span><input id="loginPass" class="field" type="password" autocomplete="current-password" required placeholder="Password"><button type="button" id="toggleLoginPassword" onclick="toggleLoginPasswordVisibility()" aria-label="Tampilkan password" title="Tampilkan password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-7 9.5-7 9.5 7 9.5 7-3.4 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/></svg></button></div></label><div class="login-forgot"><button type="button" id="forgotPasswordButton" onclick="requestPasswordReset()">Lupa password?</button></div><div class="login-actions"><button id="cloudLoginBtn" class="btn-primary" type="submit"><span class="login-submit-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M17 4h9v24h-9" /><path d="M3 16h17M14 10l6 6-6 6" /></svg></span> Log In</button></div><div class="login-or"><span></span>atau<span></span></div><p id="cloudLoginError" class="login-error"></p><p class="login-footnote">Login menggunakan akun SeaMart yang terdaftar.</p></form></div></div>';}
+function showLogin(){const app=document.querySelector('.app');if(app)app.style.display='none';const root=document.getElementById('loginroot');if(!root){console.error('SeaMart: elemen loginroot tidak ditemukan.');return;}root.style.cssText='display:block!important;position:fixed!important;inset:0!important;z-index:99999!important;visibility:visible!important;opacity:1!important';root.innerHTML='<div class="login-screen seamart-login-screen"><div class="login-shell"><section class="login-visual"><div class="login-visual-content"><div class="login-brand" aria-label="Logo SeaMart"><svg viewBox="0 0 250 76" role="img" aria-label="SeaMart"><defs><linearGradient id="seaGlowLogin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6ff43"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs><path d="M154 13 Q190 -5 225 14 Q194 10 168 29 Q178 10 154 13Z" fill="url(#seaGlowLogin)"/><path d="M8 64 Q110 48 239 65 Q160 57 8 73Z" fill="url(#seaGlowLogin)"/><text x="8" y="55" font-size="51" font-weight="800" fill="#fff">Sea</text><text x="102" y="55" font-size="51" font-weight="800" fill="#a7ff24">Mart</text></svg></div><h2>Sistem Kasir &amp; Manajemen Toko</h2><div class="login-features"><div><span class="login-feature-icon">🛒</span><b>Kasir Cepat</b></div><div><span class="login-feature-icon">⬡</span><b>Kelola Barang</b></div><div><span class="login-feature-icon">▥</span><b>Laporan</b></div></div></div><div class="login-wave"></div></section><form class="login-card login-form-panel" onsubmit="event.preventDefault();doLogin()"><header class="login-form-heading"><h2>Login Admin / Kasir</h2><p>Masuk untuk menggunakan SeaMart POS</p></header><label>ID Pengguna / Email<div class="login-input-wrap"><span class="login-input-icon" aria-hidden="true">✉</span><input id="loginUser" class="field" type="text" autocomplete="username" required placeholder="Masukkan ID Pengguna atau Email"></div></label><label>Password<div class="login-password-wrap login-input-wrap"><span class="login-input-icon login-lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></span><input id="loginPass" class="field" type="password" autocomplete="current-password" required placeholder="Password"><button type="button" id="toggleLoginPassword" onclick="toggleLoginPasswordVisibility()" aria-label="Tampilkan password" title="Tampilkan password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-7 9.5-7 9.5 7 9.5 7-3.4 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/></svg></button></div></label><div class="login-forgot"><button type="button" id="forgotPasswordButton" onclick="requestPasswordReset()">Lupa password?</button></div><div class="login-actions"><button id="cloudLoginBtn" class="btn-primary" type="submit"><span class="login-submit-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M17 4h9v24h-9" /><path d="M3 16h17M14 10l6 6-6 6" /></svg></span> Log In</button></div><div class="login-or"><span></span>atau<span></span></div><p id="cloudLoginError" class="login-error"></p><p class="login-footnote">Login menggunakan akun SeaMart yang terdaftar.</p></form></div></div>';}
 
 function cancelLogin(){if(history.length>1){history.back();return;}const root=document.getElementById("loginroot");root.innerHTML='<div class="login-screen"><div class="login-card" style="text-align:center"><h2>Login dibatalkan</h2><p class="muted">Anda tidak jadi membuka SeaMart. Silakan tutup tab browser ini.</p><button class="btn-primary" style="width:100%" onclick="showLogin()">Kembali ke Login</button></div></div>';}
 function toggleLoginPasswordVisibility(){const input=document.getElementById("loginPass"),button=document.getElementById("toggleLoginPassword");if(!input||!button)return;const show=input.type==="password";input.type=show?"text":"password";button.innerHTML=show?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0112 5c5.2 0 9 5.2 9 7a8.8 8.8 0 01-2.2 3.4M6.2 6.2C3.9 7.7 3 10.4 3 12c0 1.8 3.8 7 9 7 1.3 0 2.5-.4 3.6-1"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-7 9.5-7 9.5 7 9.5 7-3.4 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/></svg>';button.setAttribute("aria-label",show?"Sembunyikan password":"Tampilkan password");button.title=show?"Sembunyikan password":"Tampilkan password";}
