@@ -3996,6 +3996,99 @@ body.seamart-pos-fullscreen .odoo-scan-hint{display:none!important}
  #modalroot .odoo-product-kpis b{font-size:15px!important}
  #modalroot .odoo-product-tabs button{font-size:9px!important}
 }
+
+/* SeaMart mobile product editor — layout aligned to approved reference image #2 */
+@media(max-width:760px){
+ #modalroot .odoo-product-back{
+  position:fixed!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:12px!important;overflow:hidden!important;background:#eaf0f7!important;
+ }
+ #modalroot .odoo-product-modal{
+  display:flex!important;flex-direction:column!important;width:100%!important;max-width:100%!important;
+  height:calc(100dvh - 24px)!important;max-height:calc(100dvh - 24px)!important;min-height:0!important;
+  overflow:hidden!important;border:1px solid #e3e8ef!important;border-radius:26px!important;
+  background:#fff!important;box-shadow:0 14px 38px #172b4518!important;
+ }
+ #modalroot .odoo-product-brand{display:none!important}
+ #modalroot .odoo-product-top{
+  position:relative!important;top:auto!important;flex:0 0 auto!important;display:flex!important;align-items:center!important;
+  justify-content:space-between!important;gap:10px!important;padding:24px 22px 18px!important;
+  border-bottom:1px solid #e8edf2!important;background:#fff!important;
+ }
+ #modalroot .odoo-product-top>div:first-child{min-width:0!important;flex:1!important}
+ #modalroot .odoo-breadcrumb,#modalroot .odoo-product-sub{display:none!important}
+ #modalroot .odoo-product-top h2{
+  display:flex!important;align-items:center!important;gap:12px!important;margin:0!important;
+  color:#172b45!important;font-size:clamp(20px,5vw,27px)!important;font-weight:800!important;line-height:1.2!important;
+ }
+ #modalroot .odoo-product-title-icon{display:inline-flex!important;width:42px!important;height:42px!important;flex:0 0 42px!important;color:#0872d2!important}
+ #modalroot .odoo-product-title-icon svg{width:100%!important;height:100%!important}
+ #modalroot .mobile-product-close{
+  display:grid!important;place-items:center!important;flex:0 0 48px!important;width:48px!important;height:48px!important;
+  border:0!important;border-radius:50%!important;background:#f0f3f7!important;color:#344054!important;
+  font-size:30px!important;line-height:1!important;
+ }
+ #modalroot .odoo-product-actions{display:none!important}
+ #modalroot .odoo-product-scroll{
+  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0!important;
+  overflow-y:auto!important;overscroll-behavior:contain!important;padding:0 22px!important;
+ }
+ #modalroot .odoo-product-kpis{display:none!important}
+ #modalroot .odoo-product-tabs{
+  position:sticky!important;top:0!important;z-index:4!important;display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;margin:0!important;padding:8px 0 0!important;
+  border-bottom:1px solid #e3e8ef!important;background:#fff!important;
+ }
+ #modalroot .odoo-product-tabs button{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:5px!important;min-width:0!important;min-height:78px!important;padding:8px 3px 10px!important;
+  border:0!important;border-bottom:4px solid transparent!important;border-radius:0!important;
+  background:transparent!important;color:#667085!important;font-size:14px!important;font-weight:700!important;
+ }
+ #modalroot .odoo-product-tabs button.active{color:#086dcc!important;border-bottom-color:#086dcc!important}
+ #modalroot .odoo-product-tabs .sm-tab-icon{font-size:25px!important;line-height:1.1!important}
+ #modalroot .odoo-product-tab{padding:18px 0 24px!important}
+ #modalroot .odoo-section-title{margin:0 0 18px!important;padding-bottom:12px!important;border-bottom:1px solid #e8edf2!important;
+  color:#25364a!important;font-size:18px!important;font-weight:800!important}
+ #modalroot .odoo-general-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+ #modalroot .odoo-general-grid>div:first-child{min-width:0!important}
+ #modalroot .odoo-general-grid>div:first-child .odoo-form-grid{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important;
+ }
+ #modalroot .odoo-general-grid .odoo-form-grid label{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important;
+  color:#172b45!important;font-size:16px!important;font-weight:750!important;
+ }
+ #modalroot .odoo-general-grid .odoo-form-grid .field{
+  width:100%!important;height:62px!important;min-height:62px!important;padding:14px 16px!important;
+  border:1px solid #cbd5e1!important;border-radius:15px!important;background:#fbfcfe!important;
+  color:#111827!important;font-size:19px!important;
+ }
+ #modalroot .odoo-general-photo{display:none!important}
+ #modalroot .odoo-active-label{padding:8px 0!important;font-size:17px!important}
+ #modalroot .odoo-product-footer{
+  position:relative!important;inset:auto!important;flex:0 0 auto!important;display:flex!important;justify-content:stretch!important;
+  min-height:0!important;margin:0!important;padding:14px 22px calc(16px + env(safe-area-inset-bottom))!important;
+  border-top:1px solid #e8edf2!important;background:#fff!important;
+ }
+ #modalroot .odoo-product-footer>span,#modalroot .odoo-product-footer .btn-light{display:none!important}
+ #modalroot .odoo-product-footer>div{display:flex!important;width:100%!important;flex:1 1 100%!important}
+ #modalroot .odoo-product-footer button#productSaveButton{
+  display:block!important;width:100%!important;min-width:0!important;min-height:70px!important;
+  border:0!important;border-radius:17px!important;background:#086dcc!important;color:#fff!important;
+  font-size:23px!important;font-weight:800!important;box-shadow:none!important;
+ }
+}
+@media(max-width:420px){
+ #modalroot .odoo-product-top{padding:20px 16px 15px!important}
+ #modalroot .odoo-product-top h2{font-size:21px!important}
+ #modalroot .odoo-product-title-icon{width:38px!important;height:38px!important;flex-basis:38px!important}
+ #modalroot .mobile-product-close{width:44px!important;height:44px!important;flex-basis:44px!important}
+ #modalroot .odoo-product-scroll{padding:0 16px!important}
+ #modalroot .odoo-product-tabs button{min-height:72px!important;font-size:13px!important}
+ #modalroot .odoo-product-footer{padding-left:16px!important;padding-right:16px!important}
+}
+
 </style>
 <script>
 window.__seamartRuntimeError = '';
