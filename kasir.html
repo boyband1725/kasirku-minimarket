@@ -6624,7 +6624,7 @@ function productModal(id){
   <div class="modal odoo-product-modal" role="dialog" aria-modal="true" aria-label="Form Master Barang SeaMart" style="width:min(980px,96vw);max-width:980px;max-height:92vh;overflow:auto;padding:24px">
    <div class="odoo-product-brand"><div class="odoo-brand-mark" aria-label="SeaMart"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 10h6l4 22h21l5-16H16" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="39" r="2.8" fill="currentColor"/><circle cx="36" cy="39" r="2.8" fill="currentColor"/><path d="M21 20h15M24 15v10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="odoo-brand-name">SeaMart <b>POS</b></div><button type="button" class="odoo-brand-close" aria-label="Tutup" onclick="cancelProductEdit()">×</button></div>
    <div class="odoo-product-top">
-    <div><div class="odoo-breadcrumb">Master Barang <span>›</span> ${id?'Detail Barang':'Barang Baru'}</div><h2><span class="odoo-product-title-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 4 43 14v20L24 44 5 34V14L24 4Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="m5 14 19 11 19-11M24 25v19M15 9l19 11M17 21v8l5 4v-8" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></span>${id?'Detail Master Barang':'Tambah Master Barang'}</h2><div class="odoo-product-sub">Satu formulir untuk identitas, harga, stok, dan foto barang SeaMart.</div></div><button type="button" class="mobile-product-close" aria-label="Tutup" onclick="cancelProductEdit()">×</button>
+    <div><div class="odoo-breadcrumb">Master Barang <span>›</span> ${id?'Detail Barang':'Barang Baru'}</div><h2><span class="odoo-product-title-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 4 43 14v20L24 44 5 34V14L24 4Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="m5 14 19 11 19-11M24 25v19M15 9l19 11M17 21v8l5 4v-8" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></span>${id?'Ubah Data Barang':'Tambah Barang'}</h2><div class="odoo-product-sub">Satu formulir untuk identitas, harga, stok, dan foto barang SeaMart.</div></div><button type="button" class="mobile-product-close" aria-label="Tutup" onclick="cancelProductEdit()">×</button>
     <div class="odoo-product-actions"><button class="btn-light mobile-product-cancel" type="button" onclick="cancelProductEdit()">Batal</button><button class="btn-primary mobile-product-save" id="productMobileSaveButton" type="button" onclick="saveProduct('${p.id}')">Simpan</button><button class="btn-light desktop-product-edit" id="productEditButton" type="button" onclick="setProductEditMode(true)">Ubah</button></div>
    </div>
    <div class="odoo-product-scroll">
@@ -6635,10 +6635,10 @@ function productModal(id){
     <div><small>Status</small><b>${p.active===false?'Nonaktif':'Aktif'}</b><span>Visibilitas barang</span></div>
    </div>
    <div class="odoo-product-tabs" role="tablist" aria-label="Bagian data barang">
-    <button type="button" class="active" data-product-tab="general" onclick="switchProductTab('general')">Info</button>
-    <button type="button" data-product-tab="prices" onclick="switchProductTab('prices')">Harga</button>
-    <button type="button" data-product-tab="inventory" onclick="switchProductTab('inventory')">Stok</button>
-    <button type="button" data-product-tab="photo" onclick="switchProductTab('photo')">Foto</button>
+    <button type="button" class="active" data-product-tab="general" onclick="switchProductTab('general')"><span class="sm-tab-icon">ⓘ</span><span>Informasi</span></button>
+    <button type="button" data-product-tab="prices" onclick="switchProductTab('prices')"><span class="sm-tab-icon">◇</span><span>Harga</span></button>
+    <button type="button" data-product-tab="inventory" onclick="switchProductTab('inventory')"><span class="sm-tab-icon">▱</span><span>Stok</span></button>
+    <button type="button" data-product-tab="photo" onclick="switchProductTab('photo')"><span class="sm-tab-icon">▧</span><span>Foto</span></button>
    </div>
    <section class="odoo-product-tab active" data-product-panel="general">
     <div class="odoo-general-grid">
@@ -6647,9 +6647,9 @@ function productModal(id){
       <div class="odoo-form-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
        <label>Kode Barang<input id="f_kode" class="field" value="${esc(p.kode||'')}" placeholder="Kode Odoo"></label>
        <label>Barcode<div class="odoo-barcode-field"><input id="f_barcode" class="field" value="${esc(p.barcode||'')}" placeholder="Scan atau ketik barcode"><button type="button" class="odoo-barcode-focus" aria-label="Aktifkan input barcode" title="Siap menerima scanner" onclick="document.getElementById('f_barcode').focus()">▥</button></div></label>
-       <label>Kelompok Barang<input id="f_kategori" class="field" value="${esc(p.kategori||'Umum')}" placeholder="Kelompok barang"></label>
        <label style="grid-column:1/-1">Nama Barang<input id="f_nama" class="field odoo-name-input" value="${esc(p.nama)}" placeholder="Nama barang"></label>
-       <label class="odoo-active-label"><input id="f_active" type="checkbox" ${p.active!==false?'checked':''}> <span>Aktif di Kasir dan Toko Online</span></label>
+       <label>Kelompok Barang<input id="f_kategori" class="field" value="${esc(p.kategori||'Umum')}" placeholder="Kelompok barang"></label>
+       <label class="odoo-active-label"><input id="f_active" type="checkbox" ${p.active!==false?'checked':''}> <span>Aktif</span></label>
       </div>
      </div>
      <div class="odoo-general-photo">
@@ -13253,5 +13253,56 @@ html.sm-keyboard-open #modalroot .odoo-product-scroll{scroll-padding-bottom:180p
  html.sm-keyboard-open #modalroot .odoo-product-sub{display:none!important}
 }
 @media screen and (min-width:761px){#modalroot .mobile-product-close{display:none!important}}
+</style>
+<style id="seamart-mobile-reference-form">
+@media (max-width:760px){
+ #modalroot .odoo-product-back{position:fixed!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:12px!important;overflow:hidden!important;background:#eef2f7!important}
+ #modalroot .odoo-product-modal{width:calc(100vw - 32px)!important;max-width:620px!important;height:calc(100dvh - 28px)!important;max-height:calc(100dvh - 28px)!important;min-height:0!important;margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;border:1px solid #edf1f5!important;border-radius:24px!important;background:#fff!important;box-shadow:0 12px 32px rgba(24,52,80,.12)!important}
+ #modalroot .odoo-product-brand{display:none!important}
+ #modalroot .odoo-product-top{position:relative!important;top:auto!important;flex:0 0 auto!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;min-height:78px!important;padding:14px 18px!important;border-bottom:1px solid #e9edf2!important;background:#fff!important}
+ #modalroot .odoo-product-top>div:first-child{flex:1 1 auto!important;min-width:0!important}
+ #modalroot .odoo-product-top .odoo-breadcrumb,#modalroot .odoo-product-top .odoo-product-sub{display:none!important}
+ #modalroot .odoo-product-top h2{display:flex!important;align-items:center!important;gap:12px!important;margin:0!important;color:#142b45!important;font-size:22px!important;line-height:1.2!important;font-weight:800!important}
+ #modalroot .odoo-product-title-icon{display:inline-flex!important;width:38px!important;height:38px!important;flex:0 0 38px!important;color:#086bd0!important}
+ #modalroot .mobile-product-close{display:flex!important;flex:0 0 40px!important;width:40px!important;height:40px!important;align-items:center!important;justify-content:center!important;border:0!important;border-radius:50%!important;background:#f1f3f6!important;color:#4b5563!important;font-size:29px!important;line-height:1!important}
+ #modalroot .odoo-product-actions{display:none!important}
+ #modalroot .odoo-product-scroll{flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;padding:12px 18px 18px!important;background:#fff!important}
+ #modalroot .odoo-product-kpis{display:none!important}
+ #modalroot .odoo-product-tabs{position:sticky!important;top:0!important;z-index:20!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;margin:0 0 18px!important;padding:0!important;border:0!important;border-bottom:1px solid #e4e9ef!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}
+ #modalroot .odoo-product-tabs button{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-width:0!important;height:88px!important;padding:8px 2px 12px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#626c7a!important;font-size:14px!important;line-height:1.15!important;font-weight:650!important;white-space:nowrap!important}
+ #modalroot .odoo-product-tabs button .sm-tab-icon{display:block!important;font-size:30px!important;line-height:1!important;font-weight:500!important}
+ #modalroot .odoo-product-tabs button.active{color:#086bd0!important;background:#fff!important;box-shadow:none!important}
+ #modalroot .odoo-product-tabs button.active:after{content:""!important;position:absolute!important;left:0!important;right:0!important;bottom:-1px!important;height:4px!important;border-radius:4px 4px 0 0!important;background:#0875df!important}
+ #modalroot .odoo-product-tab{padding:0 0 20px!important}
+ #modalroot .odoo-product-tab .odoo-section-title{margin:0 0 12px!important;padding:0 0 9px!important;border-bottom:1px solid #edf0f4!important;color:#26364a!important;font-size:15px!important;font-weight:800!important}
+ #modalroot .odoo-general-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+ #modalroot .odoo-general-grid>div:first-child{min-width:0!important}
+ #modalroot .odoo-general-grid .odoo-form-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:13px!important}
+ #modalroot .odoo-general-grid .odoo-form-grid label{display:flex!important;grid-column:1/-1!important;flex-direction:column!important;gap:7px!important;min-width:0!important;color:#172b42!important;font-size:15px!important;font-weight:750!important}
+ #modalroot .odoo-product-tab .field{box-sizing:border-box!important;width:100%!important;min-width:0!important;height:52px!important;min-height:52px!important;padding:10px 14px!important;border:1.5px solid #d7dce3!important;border-radius:13px!important;background:#fbfcfe!important;color:#101820!important;font-size:18px!important;font-weight:500!important;box-shadow:none!important}
+ #modalroot .odoo-product-tab .field:focus{border-color:#1675d1!important;outline:0!important;box-shadow:0 0 0 3px rgba(22,117,209,.12)!important}
+ #modalroot .odoo-barcode-field{display:flex!important;gap:8px!important;width:100%!important}
+ #modalroot .odoo-barcode-field .field{flex:1 1 auto!important;min-width:0!important}
+ #modalroot .odoo-barcode-focus{flex:0 0 52px!important;width:52px!important;border:0!important;border-radius:12px!important;background:#edf5ff!important;color:#0870cf!important;font-size:22px!important}
+ #modalroot .odoo-active-label{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;margin-top:3px!important;padding:5px 0 8px!important;border:0!important;background:transparent!important;color:#182536!important;font-size:17px!important;font-weight:500!important}
+ #modalroot .odoo-active-label input{appearance:none!important;-webkit-appearance:none!important;position:relative!important;width:52px!important;height:30px!important;flex:0 0 52px!important;margin:0!important;border:0!important;border-radius:18px!important;background:#cbd3dd!important}
+ #modalroot .odoo-active-label input:checked{background:#0875df!important}
+ #modalroot .odoo-active-label input:before{content:""!important;position:absolute!important;top:4px!important;left:4px!important;width:22px!important;height:22px!important;border-radius:50%!important;background:#fff!important;transition:transform .15s ease!important}
+ #modalroot .odoo-active-label input:checked:before{transform:translateX(22px)!important}
+ #modalroot .odoo-general-photo{display:none!important}
+ #modalroot .odoo-product-footer{position:relative!important;bottom:auto!important;z-index:25!important;display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:stretch!important;padding:12px 18px calc(12px + env(safe-area-inset-bottom))!important;border-top:1px solid #e8edf2!important;background:#fff!important;box-shadow:none!important}
+ #modalroot .odoo-product-footer>span{display:none!important}
+ #modalroot .odoo-product-footer>div{display:block!important;width:100%!important}
+ #modalroot .odoo-product-footer button[onclick="cancelProductEdit()"]{display:none!important}
+ #modalroot .odoo-product-footer #productSaveButton{display:flex!important;width:100%!important;min-height:58px!important;align-items:center!important;justify-content:center!important;border:0!important;border-radius:14px!important;background:#0871dc!important;color:#fff!important;font-size:19px!important;font-weight:800!important;box-shadow:none!important}
+ #modalroot .odoo-product-footer #productSaveButton:before{content:"▣"!important;margin-right:12px!important;font-size:23px!important;line-height:1!important}
+ #modalroot .odoo-product-footer #productSaveButton:disabled{opacity:.5!important}
+ html.sm-keyboard-open #modalroot .odoo-product-top{min-height:58px!important;padding:8px 14px!important}
+ html.sm-keyboard-open #modalroot .odoo-product-top h2{font-size:18px!important}
+ html.sm-keyboard-open #modalroot .odoo-product-title-icon{width:30px!important;height:30px!important;flex-basis:30px!important}
+ html.sm-keyboard-open #modalroot .odoo-product-tabs button{height:62px!important;font-size:12px!important}
+ html.sm-keyboard-open #modalroot .odoo-product-tabs button .sm-tab-icon{font-size:22px!important}
+}
+@media (min-width:761px){#modalroot .mobile-product-close{display:none!important}}
 </style>
 </body></html>
