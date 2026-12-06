@@ -4169,6 +4169,31 @@ body.seamart-pos-fullscreen .odoo-scan-hint{display:none!important}
  .desktop-quick-wrap{display:none!important}
 }
 
+
+/* Desktop POS workspace stays inside the viewport below the global header.
+   Only inner product/cart panes scroll; touch layouts are untouched. */
+@media screen and (min-width:1101px) and (hover:hover) and (pointer:fine){
+ body:has(#odooPosLayout){overflow:hidden!important}
+ .main:has(#odooPosLayout){height:100vh!important;min-height:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+ .main:has(#odooPosLayout)>.topbar{flex:0 0 64px!important}
+ .main:has(#odooPosLayout)>.content{flex:1 1 auto!important;min-height:0!important;height:calc(100vh - 64px)!important;max-width:none!important;width:100%!important;margin:0!important;padding:0 18px 12px!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+ .content:has(#odooPosLayout) #view{flex:1 1 auto!important;min-height:0!important;height:100%!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+ #view:has(#odooPosLayout) .seamart-mobile-sticky-shell{flex:0 0 auto!important;position:relative!important;top:auto!important;z-index:5!important}
+ #view:has(#odooPosLayout) .odoo-pos-head{display:none!important}
+ #view:has(#odooPosLayout) #odooPosLayout{flex:1 1 auto!important;min-height:0!important;height:100%!important;overflow:hidden!important;grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important}
+ #view:has(#odooPosLayout) .odoo-category-panel,
+ #view:has(#odooPosLayout) .odoo-catalog-panel,
+ #view:has(#odooPosLayout) .odoo-order-panel{min-height:0!important;height:100%!important;max-height:100%!important;overflow:hidden!important}
+ #view:has(#odooPosLayout) .odoo-catalog-panel{display:flex!important;flex-direction:column!important}
+ #view:has(#odooPosLayout) .odoo-catalog-top{flex:0 0 auto!important}
+ #view:has(#odooPosLayout) #posproducts{flex:1 1 auto!important;min-height:0!important;height:auto!important;overflow:auto!important;overscroll-behavior:contain!important}
+ #view:has(#odooPosLayout) #posproducts .sm-pos-table-wrap{height:100%!important;max-height:100%!important;overflow:auto!important}
+ #view:has(#odooPosLayout) .odoo-order-panel{display:flex!important;flex-direction:column!important}
+ #view:has(#odooPosLayout) .odoo-order-head{flex:0 0 auto!important}
+ #view:has(#odooPosLayout) .odoo-order-body{flex:1 1 auto!important;min-height:0!important;overflow:auto!important;overscroll-behavior:contain!important}
+ #view:has(#odooPosLayout) .odoo-order-lines{max-height:none!important;min-height:90px!important;overflow:auto!important}
+}
+
 </style>
 <script>
 window.__seamartRuntimeError = '';
