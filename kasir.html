@@ -5634,6 +5634,18 @@ body .main>.topbar .avatar{width:44px!important;height:44px!important;min-width:
 .sm-global-search-result{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:12px 10px;border:0;border-bottom:1px solid #edf1f6;background:#fff;color:#203653}
 .sm-global-search-result:active{background:#f0f6fc}
 .sm-global-search-result span{display:flex;flex-direction:column;gap:4px;min-width:0}.sm-global-search-result strong{font-size:14px}.sm-global-search-result small{font-size:11px;color:#64748b}.sm-global-search-result>b{white-space:nowrap;font-size:12px;color:#26704f}
+</style><style id="sm-menu-search-overlay-style">
+#smMenuSearchOverlay{display:none;position:fixed;inset:0;z-index:100001}
+.sm-menu-search-shade{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top,12px) + 28px) 14px 20px;background:rgba(17,31,50,.42);overflow:auto}
+.sm-menu-search-dialog{width:min(520px,100%);padding:17px;background:#fff;border:1px solid #dce5ef;border-radius:18px;box-shadow:0 18px 55px rgba(18,38,63,.22);color:#243b5a}
+.sm-menu-search-dialog header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;font-size:19px}
+.sm-menu-search-dialog header button{width:36px;height:36px;border:0;border-radius:50%;background:#f0f4f8;color:#243b5a;font-size:25px}
+#smMenuSearchInput{display:block;width:100%;height:48px;box-sizing:border-box;padding:0 13px;border:1px solid #b9cadd;border-radius:11px;background:#fff;font-size:16px;outline:none}
+#smMenuSearchInput:focus{border-color:#1768b1;box-shadow:0 0 0 3px rgba(23,104,177,.12)}
+#smMenuSearchResults{max-height:55vh;overflow:auto;margin-top:10px}
+.sm-menu-search-empty{margin:0;padding:17px 8px;text-align:center;color:#718096;font-size:14px}
+.sm-menu-search-result{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 9px;border:0;border-bottom:1px solid #e9eef4;background:#fff;text-align:left;color:#243b5a}
+.sm-menu-search-result span{display:flex;flex-direction:column;gap:4px}.sm-menu-search-result strong{font-size:15px}.sm-menu-search-result small{font-size:12px;color:#6b7b90}.sm-menu-search-result>b{font-size:25px;color:#1768b1}
 </style></head>
 <body>
 <div class="app">
@@ -6360,7 +6372,7 @@ const receiptRupiah=n=>Number(n||0).toLocaleString('id-ID');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dateNow=()=>new Date().toLocaleString('id-ID');function toggleMobileMenu(){document.body.classList.toggle('mobile-menu-open')}
 function closeMobileMenu(){document.body.classList.remove('mobile-menu-open')}
-function toggleAppLauncher(){const el=document.getElementById("appLauncherBackdrop");if(el)el.classList.toggle("open")}function closeAppLauncher(){document.getElementById("appLauncherBackdrop")?.classList.remove("open")}function openAppPage(p){const routes=["dashboard","kasir","produk","ubahbarang","stok","penjualan","akun","aruskas","pengaturan","pesanan"];if(!routes.includes(p)){alert("Menu SeaMart tidak ditemukan.");return}closeAppLauncher();page(p)}
+function toggleAppLauncher(){const el=document.getElementById("appLauncherBackdrop");if(el)el.classList.toggle("open")}function closeAppLauncher(){document.getElementById("appLauncherBackdrop")?.classList.remove("open")}function openAppPage(p){const routes=["dashboard","kasir","produk","ubahbarang","stok","supplier","penjualan","akun","aruskas","pengaturan","pesanan"];if(!routes.includes(p)){alert("Menu SeaMart tidak ditemukan.");return}closeAppLauncher();page(p)}
 function showSeaMartConfirm(message,onConfirm,title='Konfirmasi'){const root=document.getElementById('modalroot');if(!root)return;root.innerHTML=`<div class="modalback" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="smConfirmTitle" style="width:min(420px,100%);padding:0!important;overflow:hidden"><header style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;background:#0868bd;color:#fff"><h2 id="smConfirmTitle" style="margin:0!important;color:#fff!important;font-size:19px!important">${esc(title)}</h2><span aria-hidden="true" style="font-size:22px">ⓘ</span></header><div style="padding:20px;color:#33485d;font-size:15px;line-height:1.6">${esc(message)}</div><div class="actions" style="padding:0 20px 20px;margin:0"><button type="button" class="btn-light" onclick="closeModal()">Batal</button><button type="button" class="btn-primary" id="smConfirmAccept">Oke</button></div></section></div>`;document.getElementById('smConfirmAccept')?.addEventListener('click',()=>{closeModal();onConfirm?.();});}
 function exitPosToMenu(){if(currentUser&&String(currentUser.role||'').toLowerCase()==='kasir'&&!currentShift()){showSeaMartConfirm('Sesi kasir sudah ditutup. Keluar dari akun sekarang?',()=>logout(),'Keluar dari Akun');return;}const target=window.seamartLastPage&&window.seamartLastPage!=='kasir'?window.seamartLastPage:'dashboard';page(target);}
 function page(p){if(!currentUser){showLogin();return}if(currentUser.role==='kasir'&&p!=='kasir'){alert('Akun kasir hanya dapat membuka menu Kasir.');return}if(p==='kasir'&&!currentShift()){window.seamartPendingCashierOpen=true;toggleCashierShift();return}if(p==='kasir'&&window.seamartCurrentPage!=='kasir')window.seamartLastPage=window.seamartCurrentPage||'dashboard';window.seamartCurrentPage=p;document.body.classList.toggle('seamart-pos-fullscreen',p==='kasir');document.querySelector('.app')?.classList.toggle('odoo-inventory',['produk','stok','supplier'].includes(p));document.querySelectorAll('[data-invnav]').forEach(b=>b.classList.toggle('active',b.dataset.invnav===({dashboard:'overview',stok:'operations',produk:'products',penjualan:'reporting',pengaturan:'configuration'}[p])));if(p==='kasir'&&!requireOpenShift())return;document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.getElementById('crumb').textContent=({dashboard:'Dashboard',kasir:'Kasir / Point of Sale',produk:'MASTER BARANG',stok:'Stok & Mutasi',supplier:'Data Supplier',penjualan:'Laporan Penjualan',pengaturan:'Pengaturan & Data',akun:'Daftar Akun (COA)', aruskas:'Arus Kas',pesanan:'Pesanan Online'})[p];({dashboard:dashboard,kasir:pos,produk:products,ubahbarang:editProductsPage,stok:stock,supplier:suppliersPage,penjualan:sales,pengaturan:settings,akun:accounts, aruskas:cashFlowPage,pesanan:onlineOrdersPage}[p])()}
@@ -6390,29 +6402,36 @@ document.addEventListener('keydown',function(e){
 });
 function focusPosSearch(){const el=document.getElementById('posbarcode');if(el){el.focus();el.select?.();}}
 function openSeaMartGlobalSearch(){
- const backdrop=document.getElementById('appLauncherBackdrop');
- if(!backdrop){openAppPage('dashboard');return;}
- backdrop.classList.add('open');
- const launcher=backdrop.querySelector('.app-launcher');
- if(!launcher)return;
- let search=document.getElementById('smMenuFilter');
- if(!search){
-  search=document.createElement('input');search.id='smMenuFilter';search.type='search';search.placeholder='Cari menu...';search.setAttribute('aria-label','Cari daftar menu');
-  search.style.cssText='display:block;width:calc(100% - 32px);height:46px;margin:12px 16px 8px;padding:0 14px;border:1px solid #cbd8e6;border-radius:12px;background:#fff;color:#243b61;font-size:15px;box-sizing:border-box;outline:none';
-  const nav=launcher.querySelector('.launcher-list');
-  if(nav)launcher.insertBefore(search,nav);
-  search.addEventListener('input',()=>filterSeaMartMenuList(search.value));
+ let root=document.getElementById('smMenuSearchOverlay');
+ if(!root){
+  root=document.createElement('div');root.id='smMenuSearchOverlay';
+  root.innerHTML='<div class="sm-menu-search-shade" onclick="if(event.target===this)closeSeaMartGlobalSearch()"><section class="sm-menu-search-dialog" role="dialog" aria-modal="true" aria-label="Cari menu SeaMart"><header><strong>Cari Menu</strong><button type="button" aria-label="Tutup" onclick="closeSeaMartGlobalSearch()">×</button></header><input id="smMenuSearchInput" type="search" autocomplete="off" placeholder="Cari nama menu atau fitur..." oninput="renderSeaMartMenuSearch(this.value)"><div id="smMenuSearchResults" aria-live="polite"><p class="sm-menu-search-empty">Ketik nama menu, misalnya Kasir, Stok, atau Laporan</p></div></section></div>';
+  document.body.appendChild(root);
  }
- search.value='';
- filterSeaMartMenuList('');
- setTimeout(()=>search.focus(),80);
+ root.style.display='block';const input=document.getElementById('smMenuSearchInput');
+ if(input){input.value='';renderSeaMartMenuSearch('');setTimeout(()=>input.focus(),70);}
 }
-function filterSeaMartMenuList(value){
+function closeSeaMartGlobalSearch(){const root=document.getElementById('smMenuSearchOverlay');if(root)root.style.display='none';}
+function renderSeaMartMenuSearch(value){
+ const box=document.getElementById('smMenuSearchResults');if(!box)return;
  const q=String(value||'').trim().toLocaleLowerCase('id-ID');
- document.querySelectorAll('#appLauncherBackdrop .launcher-row').forEach(row=>{
-  row.style.display=!q||row.textContent.toLocaleLowerCase('id-ID').includes(q)?'flex':'none';
- });
+ if(!q){box.innerHTML='<p class="sm-menu-search-empty">Ketik nama menu, misalnya Kasir, Stok, atau Laporan</p>';return;}
+ const menus=[
+  {name:'Dashboard',desc:'Ringkasan dan performa toko',route:'dashboard',keys:'beranda overview'},
+  {name:'Point of Sale',desc:'Kasir dan transaksi penjualan',route:'kasir',keys:'kasir pos transaksi penjualan'},
+  {name:'Master Barang',desc:'Data produk, harga, barcode, dan stok',route:'produk',keys:'barang produk inventory item'},
+  {name:'Stok & Mutasi',desc:'Barang masuk, keluar, dan penyesuaian stok',route:'stok',keys:'stok persediaan mutasi stock opname'},
+  {name:'Laporan Penjualan',desc:'Rekap transaksi dan laporan penjualan',route:'penjualan',keys:'laporan sales rekap'},
+  {name:'Daftar Akun',desc:'Bagan akun dan COA',route:'akun',keys:'akun coa accounting'},
+  {name:'Arus Kas',desc:'Kas masuk, kas keluar, dan saldo',route:'aruskas',keys:'arus kas cash flow keuangan'},
+  {name:'Pesanan Online',desc:'Kelola pesanan dari toko online',route:'pesanan',keys:'order pesanan online'},
+  {name:'Pengaturan & Data',desc:'Pengaturan aplikasi dan data toko',route:'pengaturan',keys:'setting konfigurasi data'},
+  {name:'Data Supplier',desc:'Daftar pemasok dan pemasok barang',route:'supplier',keys:'supplier pemasok vendor'}
+ ];
+ const matches=menus.filter(m=>(m.name+' '+m.desc+' '+m.keys).toLocaleLowerCase('id-ID').includes(q));
+ box.innerHTML=matches.length?matches.map(m=>'<button type="button" class="sm-menu-search-result" onclick="closeSeaMartGlobalSearch();page(\''+m.route+'\')"><span><strong>'+esc(m.name)+'</strong><small>'+esc(m.desc)+'</small></span><b>›</b></button>').join(''):'<p class="sm-menu-search-empty">Menu tidak ditemukan</p>';
 }
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('smMenuSearchOverlay')?.style.display==='block')closeSeaMartGlobalSearch();});
 function closeSeaMartGlobalSearch(){const root=document.getElementById('smGlobalSearchRoot');if(root)root.style.display='none';document.body.classList.remove('sm-global-search-open');}
 function renderSeaMartGlobalSearchResults(value){
  const box=document.getElementById('smGlobalSearchResults');if(!box)return;
