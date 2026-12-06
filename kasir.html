@@ -6428,7 +6428,7 @@ function renderSeaMartMenuSearch(value){
   {name:'Pengaturan & Data',desc:'Pengaturan aplikasi dan data toko',route:'pengaturan',keys:'setting konfigurasi data'},
   {name:'Data Supplier',desc:'Daftar pemasok dan pemasok barang',route:'supplier',keys:'supplier pemasok vendor'}
  ];
- const matches=menus.filter(m=>(m.name+' '+m.desc+' '+m.keys).toLocaleLowerCase('id-ID').includes(q));
+ const matches=menus.filter(m=>(m.name+' '+m.keys).toLocaleLowerCase('id-ID').includes(q));
  box.innerHTML=matches.length?matches.map(m=>'<button type="button" class="sm-menu-search-result" onclick="closeSeaMartGlobalSearch();page(\''+m.route+'\')"><span><strong>'+esc(m.name)+'</strong><small>'+esc(m.desc)+'</small></span><b>›</b></button>').join(''):'<p class="sm-menu-search-empty">Menu tidak ditemukan</p>';
 }
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('smMenuSearchOverlay')?.style.display==='block')closeSeaMartGlobalSearch();});
