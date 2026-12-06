@@ -4314,6 +4314,14 @@ body.seamart-pos-fullscreen .odoo-scan-hint{display:none!important}
  }
 }
 
+
+/* Desktop POS: remove the secondary cashier/navigation strip; keep the main white app header. */
+@media screen and (min-width:1101px) and (hover:hover) and (pointer:fine){
+ body:has(#odooPosLayout) #view>.seamart-mobile-sticky-shell .ref-pos-nav{
+   display:none!important;
+ }
+}
+
 </style>
 <script>
 window.__seamartRuntimeError = '';
