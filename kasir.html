@@ -6432,7 +6432,7 @@ function renderSeaMartMenuSearch(value){
  box.innerHTML=matches.length?matches.map(m=>'<button type="button" class="sm-menu-search-result" onclick="closeSeaMartGlobalSearch();page(\''+m.route+'\')"><span><strong>'+esc(m.name)+'</strong><small>'+esc(m.desc)+'</small></span><b>›</b></button>').join(''):'<p class="sm-menu-search-empty">Menu tidak ditemukan</p>';
 }
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('smMenuSearchOverlay')?.style.display==='block')closeSeaMartGlobalSearch();});
-function closeSeaMartGlobalSearch(){const root=document.getElementById('smGlobalSearchRoot');if(root)root.style.display='none';document.body.classList.remove('sm-global-search-open');}
+function closeSeaMartGlobalSearch(){const root=document.getElementById('smMenuSearchOverlay');if(root){root.style.display='none';const input=document.getElementById('smMenuSearchInput');if(input)input.blur();}}
 function renderSeaMartGlobalSearchResults(value){
  const box=document.getElementById('smGlobalSearchResults');if(!box)return;
  const q=String(value||'').trim().toLocaleLowerCase('id-ID');
