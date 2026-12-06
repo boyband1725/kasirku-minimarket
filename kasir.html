@@ -5795,6 +5795,36 @@ html body #loginroot .login-footnote{margin:14px 0 0!important;padding-top:11px!
  html body #loginroot .login-form-heading h2{font-size:21px!important}
 }
 </style>
+<style id="seamart-pc-header-fix">
+@media screen and (min-width:821px){
+ body .main>.topbar{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;width:100%!important;height:64px!important;min-height:64px!important;box-sizing:border-box!important;padding:0 22px!important;overflow:visible!important;background:#fff!important;color:#26384d!important;border-bottom:1px solid #e5e9ef!important;box-shadow:0 2px 8px rgba(30,50,75,.04)!important}
+ body .main>.topbar .topbar-left{display:flex!important;align-items:center!important;justify-content:flex-start!important;flex:0 1 auto!important;gap:14px!important;width:auto!important;min-width:0!important}
+ body .main>.topbar .mobile-menu-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;width:auto!important;min-width:76px!important;height:38px!important;min-height:38px!important;padding:0 12px!important;margin:0!important;border:1px solid #dce3eb!important;border-radius:9px!important;background:#f7f9fc!important;color:#243b5a!important;font-size:13px!important;font-weight:700!important;line-height:1!important;white-space:nowrap!important}
+ body .main>.topbar .mobile-brand{display:flex!important;align-items:baseline!important;gap:5px!important;flex:0 0 auto!important;white-space:nowrap!important;color:#213b5c!important;font-size:18px!important}
+ body .main>.topbar .mobile-brand-icon{display:none!important}
+ body .main>.topbar .mobile-brand strong{font-size:19px!important;font-weight:800!important;letter-spacing:-.4px!important}
+ body .main>.topbar .mobile-brand>span:last-child{font-size:9px!important;font-weight:800!important;letter-spacing:1px!important;color:#7c8796!important}
+ body .main>.topbar .crumb{display:none!important}
+ body .main>.topbar .user{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex:1 1 auto!important;min-width:0!important;gap:9px!important;margin:0 0 0 auto!important;white-space:nowrap!important}
+ body .main>.topbar .user #seamartRefreshBtn{display:inline-flex!important;align-items:center!important;justify-content:center!important;order:0!important;flex:0 0 auto!important;width:auto!important;min-width:88px!important;max-width:none!important;height:36px!important;min-height:36px!important;padding:0 11px!important;margin:0!important;border:1px solid #dce3eb!important;border-radius:8px!important;background:#f7f9fc!important;color:#344b68!important;font-size:12px!important;font-weight:650!important}
+ body .main>.topbar .user #seamartRefreshStatus,body .main>.topbar .user #sessionUser{display:none!important}
+ body .main>.topbar .user .sm-live-search,body .main>.topbar .user .sm-order-notify-btn{display:grid!important;place-items:center!important;flex:0 0 38px!important;width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;padding:8px!important;border:1px solid #e0e6ed!important;border-radius:9px!important;background:#fff!important;color:#294b75!important}
+ body .main>.topbar .user .sm-live-search svg{width:20px!important;height:20px!important}
+ body .main>.topbar .user .sm-order-notify-wrap{display:inline-flex!important;flex:0 0 auto!important}
+ body .main>.topbar .user .mobile-cart-trigger{display:none!important}
+ body .main>.topbar .user button[onclick="accountSettings()"],body .main>.topbar .user button[onclick="logout()"]{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;height:36px!important;min-height:36px!important;padding:0 12px!important;margin:0!important;border:1px solid #dce3eb!important;border-radius:8px!important;background:#fff!important;color:#344b68!important;font-size:12px!important;font-weight:650!important;line-height:1!important;white-space:nowrap!important}
+ body .main>.topbar .user .avatar{display:grid!important;place-items:center!important;flex:0 0 36px!important;width:36px!important;min-width:36px!important;height:36px!important;border-radius:50%!important;background:#294b83!important;color:#fff!important;font-size:13px!important}
+}
+@media screen and (min-width:821px) and (max-width:1000px){
+ body .main>.topbar{gap:9px!important;padding:0 12px!important}
+ body .main>.topbar .topbar-left{gap:8px!important}
+ body .main>.topbar .mobile-menu-btn{min-width:66px!important;padding:0 8px!important;font-size:12px!important}
+ body .main>.topbar .mobile-brand strong{font-size:17px!important}
+ body .main>.topbar .user{gap:5px!important}
+ body .main>.topbar .user #seamartRefreshBtn{min-width:76px!important;padding:0 7px!important;font-size:11px!important}
+ body .main>.topbar .user button[onclick="accountSettings()"],body .main>.topbar .user button[onclick="logout()"]{padding:0 8px!important;font-size:11px!important}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -7789,83 +7819,7 @@ function printPurchaseInvoice(inv){
  if(!w)return alert('Izinkan pop-up browser untuk mencetak faktur.');
  const rows=(inv.items||[]).map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.name)+'</td><td>'+x.qty+'</td><td>'+formatMoveAmount(x.cost)+'</td><td>'+formatMoveAmount(x.qty*x.cost)+'</td></tr>').join('');
  const html='<!doctype html><html><head><meta charset="utf-8"><title>Faktur Pembelian</title><style>body{font:14px Arial;padding:28px}h1{text-align:center;color:#087443}table{width:100%;border-collapse:collapse;margin-top:24px}th,td{border:1px solid #bbb;padding:9px}.total{text-align:right;font-size:20px;font-weight:bold;margin-top:20px}</style>'+
-'<style id="seamart-pc-header-fix">
-/* PC/tablet-width header: do not inherit the compressed phone header */
-@media screen and (min-width:821px){
- body .main>.topbar{
-  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;
-  gap:18px!important;width:100%!important;height:64px!important;min-height:64px!important;
-  box-sizing:border-box!important;padding:0 22px!important;overflow:visible!important;
-  background:#fff!important;color:#26384d!important;border-bottom:1px solid #e5e9ef!important;
-  box-shadow:0 2px 8px rgba(30,50,75,.04)!important
- }
- body .main>.topbar .topbar-left{
-  display:flex!important;align-items:center!important;justify-content:flex-start!important;
-  flex:0 1 auto!important;gap:14px!important;width:auto!important;min-width:0!important
- }
- body .main>.topbar .mobile-menu-btn{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  flex:0 0 auto!important;width:auto!important;min-width:76px!important;height:38px!important;min-height:38px!important;
-  padding:0 12px!important;margin:0!important;border:1px solid #dce3eb!important;border-radius:9px!important;
-  background:#f7f9fc!important;color:#243b5a!important;font-size:13px!important;font-weight:700!important;
-  line-height:1!important;white-space:nowrap!important
- }
- body .main>.topbar .mobile-brand{
-  display:flex!important;align-items:baseline!important;gap:5px!important;flex:0 0 auto!important;
-  white-space:nowrap!important;color:#213b5c!important;font-size:18px!important
- }
- body .main>.topbar .mobile-brand-icon{display:none!important}
- body .main>.topbar .mobile-brand strong{font-size:19px!important;font-weight:800!important;letter-spacing:-.4px!important}
- body .main>.topbar .mobile-brand>span:last-child{font-size:9px!important;font-weight:800!important;letter-spacing:1px!important;color:#7c8796!important}
- body .main>.topbar .crumb{display:none!important}
- body .main>.topbar .user{
-  display:flex!important;align-items:center!important;justify-content:flex-end!important;flex:1 1 auto!important;
-  min-width:0!important;gap:9px!important;margin:0 0 0 auto!important;white-space:nowrap!important
- }
- body .main>.topbar .user #seamartRefreshBtn{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;order:0!important;
-  flex:0 0 auto!important;width:auto!important;min-width:88px!important;max-width:none!important;
-  height:36px!important;min-height:36px!important;padding:0 11px!important;margin:0!important;
-  border:1px solid #dce3eb!important;border-radius:8px!important;background:#f7f9fc!important;
-  color:#344b68!important;font-size:12px!important;font-weight:650!important
- }
- body .main>.topbar .user #seamartRefreshStatus,
- body .main>.topbar .user #sessionUser{display:none!important}
- body .main>.topbar .user .sm-live-search,
- body .main>.topbar .user .sm-order-notify-btn{
-  display:grid!important;place-items:center!important;flex:0 0 38px!important;
-  width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;
-  padding:8px!important;border:1px solid #e0e6ed!important;border-radius:9px!important;
-  background:#fff!important;color:#294b75!important
- }
- body .main>.topbar .user .sm-live-search svg{width:20px!important;height:20px!important}
- body .main>.topbar .user .sm-order-notify-wrap{display:inline-flex!important;flex:0 0 auto!important}
- body .main>.topbar .user .mobile-cart-trigger{display:none!important}
- body .main>.topbar .user button[onclick="accountSettings()"],
- body .main>.topbar .user button[onclick="logout()"]{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  flex:0 0 auto!important;width:auto!important;min-width:0!important;height:36px!important;min-height:36px!important;
-  padding:0 12px!important;margin:0!important;border:1px solid #dce3eb!important;border-radius:8px!important;
-  background:#fff!important;color:#344b68!important;font-size:12px!important;font-weight:650!important;
-  line-height:1!important;white-space:nowrap!important
- }
- body .main>.topbar .user .avatar{
-  display:grid!important;place-items:center!important;flex:0 0 36px!important;
-  width:36px!important;min-width:36px!important;height:36px!important;
-  border-radius:50%!important;background:#294b83!important;color:#fff!important;font-size:13px!important
- }
-}
-@media screen and (min-width:821px) and (max-width:1000px){
- body .main>.topbar{gap:9px!important;padding:0 12px!important}
- body .main>.topbar .topbar-left{gap:8px!important}
- body .main>.topbar .mobile-menu-btn{min-width:66px!important;padding:0 8px!important;font-size:12px!important}
- body .main>.topbar .mobile-brand strong{font-size:17px!important}
- body .main>.topbar .user{gap:5px!important}
- body .main>.topbar .user #seamartRefreshBtn{min-width:76px!important;padding:0 7px!important;font-size:11px!important}
- body .main>.topbar .user button[onclick="accountSettings()"],
- body .main>.topbar .user button[onclick="logout()"]{padding:0 8px!important;font-size:11px!important}
-}
-</style>
+'<
 </head><body><h1>SEAMART</h1><h2>FAKTUR PEMBELIAN</h2>No. Faktur: '+esc(inv.number)+'<br>Tanggal: '+esc(inv.date)+'<br>Supplier: <b>'+esc(inv.supplier)+'</b><table><thead><tr><th>No</th><th>Barang</th><th>Qty</th><th>Harga Beli</th><th>Subtotal</th></tr></thead><tbody>'+rows+'</tbody></table><div class="total">TOTAL: '+formatMoveAmount(inv.total)+'</div><p>Catatan: '+esc(inv.note||'-')+'</p><br><br>Supplier, ____________________<br><br><br>Penerima, ____________________</body></html>';
   w.document.open();w.document.write(html);w.document.close();
  w.onload=()=>w.print();
