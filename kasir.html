@@ -5522,6 +5522,87 @@ window.addEventListener('error', function(e) {
  html body #modalroot .odoo-product-footer.sm-compact-actions button{height:38px!important;min-height:38px!important;font-size:11px!important}
 }
 </style>
+
+<style id="seamart-active-shift-mobile-polish-v1">
+/* Active cashier info: compact, balanced phone layout. Desktop/tablet styling is preserved. */
+@media screen and (max-width:520px){
+ html body .sm-active-shift-backdrop{
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;
+  justify-content:center!important;padding:10px!important;overflow-y:auto!important;
+ }
+ html body .sm-active-shift-modal{
+  box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
+  width:100%!important;max-width:440px!important;max-height:calc(100dvh - 20px)!important;
+  min-height:0!important;overflow:hidden!important;border-radius:19px!important;
+ }
+ html body .sm-active-shift-head{
+  flex:0 0 auto!important;min-height:66px!important;padding:10px 13px!important;gap:8px!important;
+ }
+ html body .sm-active-shift-brand{gap:9px!important}
+ html body .sm-active-shift-brandmark{width:36px!important;height:36px!important;font-size:21px!important;border-radius:11px!important}
+ html body .sm-active-shift-brand strong{font-size:10px!important;letter-spacing:1.1px!important}
+ html body .sm-active-shift-head h2{
+  margin-top:2px!important;font-size:16px!important;line-height:1.15!important;
+  white-space:nowrap!important;
+ }
+ html body .sm-active-shift-close{width:34px!important;height:34px!important;flex-basis:34px!important;font-size:22px!important;border-radius:10px!important}
+ html body .sm-active-shift-body{
+  flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;padding:11px 12px calc(12px + env(safe-area-inset-bottom))!important;
+ }
+ html body .sm-active-shift-status{
+  width:max-content!important;max-width:100%!important;margin:0 auto 10px!important;
+  padding:7px 12px!important;font-size:11px!important;gap:8px!important;
+ }
+ html body .sm-active-shift-dot{width:9px!important;height:9px!important}
+ html body .sm-active-shift-info{
+  padding:10px!important;border-radius:15px!important;
+ }
+ html body .sm-active-shift-user{
+  grid-template-columns:46px minmax(0,1fr)!important;gap:9px!important;
+ }
+ html body .sm-active-shift-avatar{width:46px!important;height:46px!important;font-size:24px!important}
+ html body .sm-active-shift-fields{
+  grid-template-columns:34px 7px minmax(0,1fr)!important;
+  gap:6px 3px!important;font-size:12px!important;line-height:1.25!important;
+ }
+ html body .sm-active-shift-fields b{font-size:12px!important;line-height:1.3!important;overflow-wrap:anywhere!important;word-break:break-word!important}
+ html body .sm-active-shift-times{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;
+  margin-top:10px!important;padding-top:10px!important;
+ }
+ html body .sm-active-shift-time{
+  box-sizing:border-box!important;min-width:0!important;min-height:62px!important;
+  padding:7px!important;gap:6px!important;border-radius:11px!important;
+ }
+ html body .sm-active-shift-icon{width:29px!important;height:29px!important;flex:0 0 29px!important;font-size:15px!important;border-radius:9px!important}
+ html body .sm-active-shift-time small{font-size:10px!important;line-height:1.2!important}
+ html body .sm-active-shift-time strong{margin-top:3px!important;font-size:11px!important;line-height:1.25!important;overflow-wrap:anywhere!important}
+ html body .sm-active-shift-revenue{
+  gap:10px!important;margin-top:10px!important;padding:10px 12px!important;border-radius:14px!important;
+ }
+ html body .sm-active-shift-revenue-icon{
+  width:37px!important;height:37px!important;flex:0 0 37px!important;font-size:23px!important;
+ }
+ html body .sm-active-shift-revenue small{font-size:10px!important;line-height:1.25!important}
+ html body .sm-active-shift-revenue strong{margin-top:2px!important;font-size:27px!important;line-height:1.1!important}
+ html body .sm-active-shift-actions{
+  grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:11px!important;
+ }
+ html body .sm-active-shift-actions button{
+  box-sizing:border-box!important;min-width:0!important;min-height:42px!important;
+  padding:7px 6px!important;border-radius:10px!important;font-size:12px!important;line-height:1.15!important;
+ }
+}
+@media screen and (max-width:380px){
+ html body .sm-active-shift-body{padding-left:10px!important;padding-right:10px!important}
+ html body .sm-active-shift-fields{grid-template-columns:30px 6px minmax(0,1fr)!important;font-size:11px!important}
+ html body .sm-active-shift-fields b{font-size:11px!important}
+ html body .sm-active-shift-time{gap:5px!important;padding:6px!important}
+ html body .sm-active-shift-time strong{font-size:10px!important}
+ html body .sm-active-shift-actions button{font-size:11px!important}
+}
+</style>
 </head>
 <body>
 <div class="app">
