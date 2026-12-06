@@ -6390,10 +6390,28 @@ document.addEventListener('keydown',function(e){
 });
 function focusPosSearch(){const el=document.getElementById('posbarcode');if(el){el.focus();el.select?.();}}
 function openSeaMartGlobalSearch(){
- let root=document.getElementById('smGlobalSearchRoot');
- if(!root){root=document.createElement('div');root.id='smGlobalSearchRoot';root.innerHTML='<div class="sm-global-search-backdrop" onclick="if(event.target===this)closeSeaMartGlobalSearch()"><section class="sm-global-search-box" role="dialog" aria-modal="true" aria-label="Pencarian SeaMart"><div class="sm-global-search-head"><strong>Cari di SeaMart</strong><button type="button" aria-label="Tutup" onclick="closeSeaMartGlobalSearch()">×</button></div><input id="smGlobalSearchInput" type="search" autocomplete="off" placeholder="Cari nama barang, kode, atau barcode..." oninput="renderSeaMartGlobalSearchResults(this.value)"><div id="smGlobalSearchResults" class="sm-global-search-results"><div class="sm-global-search-hint">Ketik nama barang, kode, atau barcode untuk mencari</div></div></section></div>';document.body.appendChild(root);}
- root.style.display='block';document.body.classList.add('sm-global-search-open');
- const input=document.getElementById('smGlobalSearchInput');if(input){input.value='';renderSeaMartGlobalSearchResults('');setTimeout(()=>input.focus(),60);}
+ const backdrop=document.getElementById('appLauncherBackdrop');
+ if(!backdrop){openAppPage('dashboard');return;}
+ backdrop.classList.add('open');
+ const launcher=backdrop.querySelector('.app-launcher');
+ if(!launcher)return;
+ let search=document.getElementById('smMenuFilter');
+ if(!search){
+  search=document.createElement('input');search.id='smMenuFilter';search.type='search';search.placeholder='Cari menu...';search.setAttribute('aria-label','Cari daftar menu');
+  search.style.cssText='display:block;width:calc(100% - 32px);height:46px;margin:12px 16px 8px;padding:0 14px;border:1px solid #cbd8e6;border-radius:12px;background:#fff;color:#243b61;font-size:15px;box-sizing:border-box;outline:none';
+  const nav=launcher.querySelector('.launcher-list');
+  if(nav)launcher.insertBefore(search,nav);
+  search.addEventListener('input',()=>filterSeaMartMenuList(search.value));
+ }
+ search.value='';
+ filterSeaMartMenuList('');
+ setTimeout(()=>search.focus(),80);
+}
+function filterSeaMartMenuList(value){
+ const q=String(value||'').trim().toLocaleLowerCase('id-ID');
+ document.querySelectorAll('#appLauncherBackdrop .launcher-row').forEach(row=>{
+  row.style.display=!q||row.textContent.toLocaleLowerCase('id-ID').includes(q)?'flex':'none';
+ });
 }
 function closeSeaMartGlobalSearch(){const root=document.getElementById('smGlobalSearchRoot');if(root)root.style.display='none';document.body.classList.remove('sm-global-search-open');}
 function renderSeaMartGlobalSearchResults(value){
