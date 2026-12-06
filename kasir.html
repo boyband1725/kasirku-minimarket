@@ -5646,7 +5646,88 @@ body .main>.topbar .avatar{width:44px!important;height:44px!important;min-width:
 .sm-menu-search-empty{margin:0;padding:17px 8px;text-align:center;color:#718096;font-size:14px}
 .sm-menu-search-result{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 9px;border:0;border-bottom:1px solid #e9eef4;background:#fff;text-align:left;color:#243b5a}
 .sm-menu-search-result span{display:flex;flex-direction:column;gap:4px}.sm-menu-search-result strong{font-size:15px}.sm-menu-search-result small{font-size:12px;color:#6b7b90}.sm-menu-search-result>b{font-size:25px;color:#1768b1}
-</style></head>
+</style><style id="seamart-odoo-login-style">
+/* SeaMart login — clean Odoo-inspired single-card layout */
+#loginroot .login-screen,
+#loginroot .seamart-login-screen{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-height:100dvh!important;height:100dvh!important;
+ box-sizing:border-box!important;overflow-y:auto!important;padding:24px 16px!important;
+ background:#f4f5f7!important;
+ background-image:radial-gradient(ellipse at 50% 0%,#e8eef8 0%,#f4f5f7 58%)!important;
+}
+#loginroot .login-shell{
+ display:grid!important;grid-template-columns:1fr!important;grid-template-rows:auto auto!important;
+ align-items:stretch!important;gap:0!important;
+ width:min(430px,calc(100vw - 32px))!important;min-width:0!important;
+ min-height:0!important;height:auto!important;max-height:calc(100dvh - 32px)!important;
+ margin:auto!important;padding:0!important;overflow-y:auto!important;
+ background:#fff!important;border:1px solid #e3e6eb!important;border-radius:12px!important;
+ box-shadow:0 12px 36px rgba(31,41,55,.10)!important;
+}
+#loginroot .login-visual{
+ display:block!important;min-height:0!important;height:auto!important;
+ padding:30px 30px 4px!important;margin:0!important;
+ background:#fff!important;color:#1f2937!important;text-align:center!important;
+ border:0!important;overflow:visible!important;
+}
+#loginroot .login-visual-content{display:flex!important;flex-direction:column!important;align-items:center!important;gap:0!important}
+#loginroot .login-visual .login-brand{width:172px!important;max-width:75%!important;margin:0 auto 10px!important}
+#loginroot .login-visual .login-brand svg{filter:none!important}
+#loginroot .login-visual .login-brand svg text:first-of-type{fill:#17365d!important}
+#loginroot .login-visual .login-brand svg text:last-of-type{fill:#20a45a!important}
+#loginroot .login-visual h2{margin:0!important;color:#737b87!important;font-size:13px!important;font-weight:500!important;letter-spacing:.1px!important}
+#loginroot .login-features,#loginroot .login-wave{display:none!important}
+#loginroot .login-form-panel.login-card{
+ display:block!important;flex:none!important;width:100%!important;max-width:none!important;
+ max-height:none!important;overflow:visible!important;box-sizing:border-box!important;
+ margin:0!important;padding:22px 30px 30px!important;
+ background:#fff!important;border:0!important;border-radius:0 0 12px 12px!important;
+ box-shadow:none!important;
+}
+#loginroot .login-form-heading{margin:0 0 22px!important;text-align:left!important}
+#loginroot .login-form-heading h2{margin:0 0 5px!important;color:#253247!important;font-size:23px!important;font-weight:650!important;letter-spacing:-.4px!important}
+#loginroot .login-form-heading p{margin:0!important;color:#7a8492!important;font-size:13px!important;font-weight:400!important}
+#loginroot .login-form-panel label{display:block!important;margin:0 0 15px!important;color:#39465a!important;font-size:13px!important;font-weight:600!important}
+#loginroot .login-input-wrap{position:relative!important;margin-top:7px!important}
+#loginroot .login-form-panel input.field{
+ width:100%!important;height:46px!important;min-height:46px!important;box-sizing:border-box!important;
+ margin:0!important;padding:10px 44px 10px 42px!important;
+ border:1px solid #cfd4dc!important;border-radius:6px!important;
+ background:#fff!important;color:#263445!important;font-size:14px!important;
+ box-shadow:none!important;outline:none!important;
+}
+#loginroot .login-form-panel input.field:focus{border-color:#477fc5!important;box-shadow:0 0 0 2px rgba(71,127,197,.12)!important}
+#loginroot .login-input-icon{position:absolute!important;left:13px!important;top:50%!important;transform:translateY(-50%)!important;color:#7d8795!important;font-size:16px!important;z-index:2!important}
+#loginroot .login-password-wrap button{position:absolute!important;right:5px!important;top:50%!important;transform:translateY(-50%)!important;width:36px!important;height:36px!important;display:grid!important;place-items:center!important;border:0!important;border-radius:5px!important;background:transparent!important;color:#7d8795!important;padding:7px!important}
+#loginroot .login-password-wrap button svg{width:21px!important;height:21px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#loginroot .login-forgot{display:flex!important;justify-content:flex-end!important;margin:-3px 0 18px!important}
+#loginroot .login-forgot button{border:0!important;background:transparent!important;color:#2767b2!important;font-size:12px!important;font-weight:600!important;padding:3px 0!important}
+#loginroot .login-actions{margin:0!important}
+#loginroot .login-actions button,
+#loginroot .login-card .btn-primary{
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;
+ width:100%!important;min-height:46px!important;height:46px!important;margin:0!important;padding:10px 16px!important;
+ border:1px solid #2563c7!important;border-radius:6px!important;
+ background:#2563c7!important;color:#fff!important;
+ box-shadow:none!important;font-size:15px!important;font-weight:650!important;
+}
+#loginroot .login-actions button:hover{background:#1f56ad!important}
+#loginroot .login-submit-icon svg{width:22px!important;height:22px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#loginroot .login-or{display:none!important}
+#loginroot .login-error{margin:10px 0 0!important;color:#c0392b!important;font-size:12px!important}
+#loginroot .login-footnote{margin:16px 0 0!important;padding-top:13px!important;border-top:1px solid #edf0f3!important;color:#87909c!important;text-align:center!important;font-size:11px!important}
+@media(max-width:600px){
+ #loginroot .login-screen,#loginroot .seamart-login-screen{padding:18px 16px!important}
+ #loginroot .login-shell{width:min(430px,calc(100vw - 32px))!important;max-height:calc(100dvh - 36px)!important}
+ #loginroot .login-visual{padding:25px 22px 2px!important}
+ #loginroot .login-visual .login-brand{width:158px!important}
+ #loginroot .login-form-panel.login-card{padding:20px 22px 25px!important}
+ #loginroot .login-form-heading{margin-bottom:19px!important}
+ #loginroot .login-form-heading h2{font-size:21px!important}
+}
+</style>
+</head>
 <body>
 <div class="app">
 <aside class="sidebar">
