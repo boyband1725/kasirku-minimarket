@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="seamart-build" content="20261205-master-detail-reference-v1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="seamart-build" content="20261207-desktop-header-v1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SeaMart POS — Web</title>
 <style>
 :root{--ink:#20252b;--muted:#77808b;--line:#e8ebef;--bg:#f5f7f9;--green:#16845b;--green2:#e8f5ef;--nav:#202a34;--white:#fff;--shadow:0 5px 22px #17212b0b}
@@ -4087,6 +4087,61 @@ body.seamart-pos-fullscreen .odoo-scan-hint{display:none!important}
  #modalroot .odoo-product-scroll{padding:0 16px!important}
  #modalroot .odoo-product-tabs button{min-height:72px!important;font-size:13px!important}
  #modalroot .odoo-product-footer{padding-left:16px!important;padding-right:16px!important}
+}
+
+
+
+/* Desktop-only header cleanup — intentionally excludes touch/mobile layouts */
+@media (min-width:761px) and (hover:hover) and (pointer:fine){
+  .main>header.topbar{
+    min-height:76px!important;height:76px!important;
+    padding:0 30px!important;gap:22px!important;
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    background:#fff!important;border-bottom:1px solid #e5eaf0!important;
+    box-shadow:0 2px 10px #142b4510!important;overflow:visible!important;
+  }
+  .main>header.topbar .topbar-left{
+    display:flex!important;align-items:center!important;gap:18px!important;
+    min-width:0!important;flex:1 1 auto!important;
+  }
+  .main>header.topbar .mobile-menu-btn{display:none!important}
+  .main>header.topbar .mobile-brand{
+    display:flex!important;align-items:center!important;gap:8px!important;
+    flex:0 0 auto!important;white-space:nowrap!important;
+    color:#123d78!important;font-size:22px!important;line-height:1!important;
+  }
+  .main>header.topbar .mobile-brand-icon{
+    display:grid!important;place-items:center!important;width:42px!important;height:42px!important;
+    border-radius:11px!important;background:#eaf4ff!important;font-size:25px!important;
+  }
+  .main>header.topbar .mobile-brand strong{font-size:23px!important;font-weight:850!important;letter-spacing:-.7px!important}
+  .main>header.topbar .mobile-brand>span:last-child{font-size:15px!important;font-weight:650!important;color:#50647d!important}
+  .main>header.topbar .crumb{
+    display:block!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;
+    white-space:nowrap!important;padding-left:18px!important;border-left:1px solid #e5eaf0!important;
+    color:#536477!important;font-size:14px!important;font-weight:650!important;
+  }
+  .main>header.topbar .user{
+    display:flex!important;align-items:center!important;justify-content:flex-end!important;
+    gap:10px!important;flex:0 0 auto!important;min-width:0!important;white-space:nowrap!important;
+  }
+  .main>header.topbar .user>*{flex-shrink:0!important}
+  .main>header.topbar #seamartRefreshBtn,
+  .main>header.topbar .user>button[onclick="accountSettings()"],
+  .main>header.topbar .user>button[onclick="logout()"]{
+    min-height:40px!important;padding:0 14px!important;border-radius:9px!important;
+    border:1px solid #dce4ed!important;background:#fff!important;color:#23364d!important;
+  }
+  .main>header.topbar .user>button[onclick="accountSettings()"]:hover,
+  .main>header.topbar .user>button[onclick="logout()"]:hover,
+  .main>header.topbar #seamartRefreshBtn:hover{background:#f3f7fc!important;border-color:#b9cce2!important}
+  .main>header.topbar .sm-live-search,
+  .main>header.topbar .sm-order-notify-btn{
+    width:42px!important;height:42px!important;min-width:42px!important;
+    display:grid!important;place-items:center!important;border:1px solid #dce4ed!important;
+    border-radius:10px!important;background:#fff!important;
+  }
+  .main>header.topbar #sessionUser{max-width:150px!important;overflow:hidden!important;text-overflow:ellipsis!important}
 }
 
 </style>
