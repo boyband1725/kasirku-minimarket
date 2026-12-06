@@ -14477,5 +14477,64 @@ html.sm-keyboard-open #modalroot .odoo-product-scroll{scroll-padding-bottom:180p
   .odoo-order-body{padding:9px!important}
 }
 
+
+/* Desktop POS: fill the usable monitor area edge-to-edge; keep touch layouts unchanged. */
+@media screen and (min-width:1101px) and (hover:hover) and (pointer:fine){
+ html:has(body #odooPosLayout), body:has(#odooPosLayout){
+   width:100%!important;height:100%!important;min-height:100%!important;
+ }
+ body:has(#odooPosLayout){overflow:hidden!important}
+ body:has(#odooPosLayout) .app{
+   display:flex!important;width:100%!important;height:100dvh!important;min-height:0!important;
+   max-height:100dvh!important;overflow:hidden!important;
+ }
+ body:has(#odooPosLayout) .main{
+   display:flex!important;flex:1 1 0!important;flex-direction:column!important;
+   width:100%!important;min-width:0!important;max-width:none!important;
+   height:100dvh!important;min-height:0!important;max-height:100dvh!important;overflow:hidden!important;
+ }
+ body:has(#odooPosLayout) .main>header.topbar{
+   position:relative!important;top:auto!important;left:auto!important;right:auto!important;
+   flex:0 0 64px!important;width:100%!important;height:64px!important;min-height:64px!important;
+   box-sizing:border-box!important;
+ }
+ body:has(#odooPosLayout) .main>.content{
+   display:flex!important;flex:1 1 0!important;flex-direction:column!important;
+   width:100%!important;max-width:none!important;min-width:0!important;
+   height:auto!important;min-height:0!important;max-height:none!important;
+   margin:0!important;padding:12px 16px 78px!important;box-sizing:border-box!important;
+   overflow:hidden!important;
+ }
+ body:has(#odooPosLayout) .content>#view{
+   display:flex!important;flex:1 1 0!important;flex-direction:column!important;
+   width:100%!important;max-width:none!important;min-width:0!important;
+   height:100%!important;min-height:0!important;max-height:none!important;
+   margin:0!important;padding:0!important;overflow:hidden!important;box-sizing:border-box!important;
+ }
+ body:has(#odooPosLayout) #view>.seamart-mobile-sticky-shell{display:none!important;flex:0 0 0!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+ body:has(#odooPosLayout) #view>#odooPosLayout{
+   display:grid!important;flex:1 1 0!important;
+   grid-template-columns:minmax(0,2fr) minmax(340px,.95fr)!important;
+   grid-template-rows:minmax(0,1fr)!important;gap:14px!important;
+   align-items:stretch!important;align-content:stretch!important;
+   width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+   max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;
+   overflow:hidden!important;box-sizing:border-box!important;
+ }
+ body:has(#odooPosLayout) #odooPosLayout>.odoo-catalog-panel,
+ body:has(#odooPosLayout) #odooPosLayout>.odoo-order-panel{
+   display:flex!important;flex-direction:column!important;
+   width:100%!important;min-width:0!important;min-height:0!important;
+   height:100%!important;max-height:100%!important;margin:0!important;
+   overflow:hidden!important;box-sizing:border-box!important;
+ }
+ body:has(#odooPosLayout) #odooPosLayout>.odoo-catalog-panel{grid-column:1!important;grid-row:1!important}
+ body:has(#odooPosLayout) #odooPosLayout>.odoo-order-panel{grid-column:2!important;grid-row:1!important}
+ body:has(#odooPosLayout) #odooPosLayout .odoo-catalog-top{flex:0 0 auto!important}
+ body:has(#odooPosLayout) #odooPosLayout #posproducts{flex:1 1 0!important;width:100%!important;min-height:0!important;height:auto!important;overflow:auto!important}
+ body:has(#odooPosLayout) #odooPosLayout .odoo-order-body{display:flex!important;flex:1 1 0!important;flex-direction:column!important;min-height:0!important;height:auto!important;overflow:auto!important}
+ body:has(#odooPosLayout) #odooPosLayout .odoo-order-lines{flex:1 1 auto!important;min-height:70px!important;max-height:none!important;overflow:auto!important}
+}
+
 </style>
 </body></html>
