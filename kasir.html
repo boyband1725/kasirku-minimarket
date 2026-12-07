@@ -7017,6 +7017,36 @@ body:not(.seamart-pos-fullscreen) > .app > .main > header.topbar {
 }
 </style>
 
+<style id="seamart-phone-header-compact-sticky-v4">
+@media screen and (max-width:600px){
+ html,body{min-height:100%;overflow-x:hidden!important}
+ body{overflow-y:auto!important}
+ html body .app{min-height:100dvh!important;overflow:visible!important}
+ html body .app>.main{min-height:100dvh!important;overflow:visible!important}
+ html body .app>.main>header.topbar{box-sizing:border-box!important;position:sticky!important;position:-webkit-sticky!important;top:0!important;z-index:10000!important;display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;width:100%!important;height:58px!important;min-height:58px!important;max-height:58px!important;margin:0!important;padding:0 8px!important;overflow:visible!important;background:#fff!important;box-shadow:0 2px 8px rgba(20,40,70,.07)!important}
+ html body .app>.main>header.topbar>.topbar-left{box-sizing:border-box!important;display:flex!important;flex:0 0 auto!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;width:auto!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;overflow:visible!important}
+ html body .app>.main>header.topbar>.topbar-left>.mobile-menu-btn{box-sizing:border-box!important;display:inline-flex!important;flex:0 0 72px!important;width:72px!important;min-width:72px!important;max-width:72px!important;height:38px!important;min-height:38px!important;margin:0!important;padding:0 5px!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important;font-size:12px!important}
+ html body .app>.main>header.topbar>.topbar-left>.mobile-brand{box-sizing:border-box!important;display:flex!important;flex:0 0 auto!important;width:auto!important;min-width:max-content!important;max-width:none!important;align-items:baseline!important;gap:0!important;margin:0!important;padding:0!important;overflow:visible!important;white-space:nowrap!important;line-height:1!important}
+ html body .app>.main>header.topbar>.topbar-left>.mobile-brand .mobile-brand-icon,html body .app>.main>header.topbar>.topbar-left>.mobile-brand>span:last-child{display:none!important}
+ html body .app>.main>header.topbar>.topbar-left>.mobile-brand strong{display:inline!important;flex:none!important;font-size:16px!important;font-weight:850!important;letter-spacing:-.45px!important;white-space:nowrap!important;color:#203b63!important}
+ html body .app>.main>header.topbar>.user{box-sizing:border-box!important;display:flex!important;flex:0 0 auto!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;width:auto!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;overflow:visible!important}
+ html body .app>.main>header.topbar>.user>#seamartRefreshBtn,html body .app>.main>header.topbar>.user>.sm-live-search{box-sizing:border-box!important;display:inline-flex!important;position:static!important;flex:0 0 34px!important;width:34px!important;min-width:34px!important;max-width:34px!important;height:36px!important;min-height:36px!important;margin:0!important;padding:0!important;align-items:center!important;justify-content:center!important}
+ html body .app>.main>header.topbar>.user>#seamartRefreshBtn svg,html body .app>.main>header.topbar>.user>.sm-live-search svg{display:block!important;width:21px!important;height:21px!important}
+ html body .app>.main>header.topbar>.user>.sm-admin-menu-wrap{display:inline-flex!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;margin:0!important;padding:0!important}
+ html body .app>.main>header.topbar>.user>.sm-admin-menu-wrap>.sm-admin-shortcut{display:inline-flex!important;flex:0 0 auto!important;width:auto!important;min-width:60px!important;height:36px!important;min-height:36px!important;margin:0!important;padding:0 6px!important;align-items:center!important;justify-content:center!important;gap:4px!important;font-size:11px!important;white-space:nowrap!important}
+ html body .app>.main>header.topbar>.user>.sm-order-notify-wrap{display:none!important}
+}
+@media screen and (max-width:360px){
+ html body .app>.main>header.topbar{gap:5px!important;padding:0 6px!important}
+ html body .app>.main>header.topbar>.topbar-left{gap:5px!important}
+ html body .app>.main>header.topbar>.topbar-left>.mobile-menu-btn{flex-basis:66px!important;width:66px!important;min-width:66px!important;max-width:66px!important;font-size:11px!important}
+ html body .app>.main>header.topbar>.topbar-left>.mobile-brand strong{font-size:15px!important}
+ html body .app>.main>header.topbar>.user{gap:3px!important}
+ html body .app>.main>header.topbar>.user>#seamartRefreshBtn,html body .app>.main>header.topbar>.user>.sm-live-search{flex-basis:32px!important;width:32px!important;min-width:32px!important;max-width:32px!important}
+ html body .app>.main>header.topbar>.user>.sm-admin-menu-wrap>.sm-admin-shortcut{min-width:56px!important;padding:0 4px!important}
+}
+</style>
+
 </head>
 <body>
 <div class="app">
@@ -8918,73 +8948,7 @@ async function printReceiptNow(id,isCopy=false){
     const logoSrc='data:image/jpeg;base64,'+logoBase64;
     const logoAt=paperHtml.indexOf(logoSrc);
     if(logoAt>=0)paperHtml=paperHtml.slice(0,logoAt)+'data:image/png;base64,'+thermalLogoBase64+paperHtml.slice(logoAt+logoSrc.length);
-    const printHtml='<!doctype html><html><head><meta charset="utf-8"><title>Cetak Struk</title><style>@page{size:58mm auto;margin:2mm}*{box-sizing:border-box}html,body{width:100%;margin:0;padding:0}body{font:13px/1.45 Arial,sans-serif;font-weight:600;letter-spacing:.12px;color:#000;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}.paper{width:100%;max-width:54mm;margin:0 auto;padding:0 1mm;overflow:visible}.sm-receipt-brand{display:block;width:100%;max-width:100%;margin:0 auto 3mm;text-align:center;overflow:visible}.sm-receipt-brand img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;margin:0 auto}.sm-receipt-brand svg{display:block;width:100%;height:auto;max-width:100%}.sm-receipt-paper img{max-width:100%;height:auto;object-fit:contain}.sm-receipt-detail,.sm-receipt-total{display:flex;justify-content:space-between;gap:4px;margin:7px 0}.sm-receipt-item{margin:9px 0}.sm-receipt-name{font-weight:800;overflow-wrap:anywhere;color:#000}.sm-receipt-detail{font-weight:600;color:#000}.sm-receipt-total{font-weight:900;color:#000}.sm-receipt-thanks{text-align:center}hr{border:0;border-top:1px dashed #777}</style></head><body><article class="paper">'+copy+(paper?paperHtml:"")+'</article><style id="seamart-phone-header-compact-sticky-v3">
-/* Phone only: compact action spacing and keep the SeaMart header visible while scrolling. */
-@media screen and (max-width:600px){
- html body .app{overflow:visible!important;min-height:100dvh!important}
- html body .app>.main{overflow:visible!important;min-width:0!important}
- html body .app>.main>header.topbar{
-  box-sizing:border-box!important;position:sticky!important;top:0!important;z-index:1000!important;
-  display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
-  justify-content:flex-start!important;gap:8px!important;
-  width:100%!important;height:58px!important;min-height:58px!important;max-height:58px!important;
-  margin:0!important;padding:0 8px!important;overflow:visible!important;
-  background:#fff!important;box-shadow:0 2px 8px rgba(20,40,70,.07)!important;
- }
- html body .app>.main>header.topbar>.topbar-left{
-  display:flex!important;flex:0 1 auto!important;flex-flow:row nowrap!important;
-  align-items:center!important;justify-content:flex-start!important;gap:8px!important;
-  width:auto!important;min-width:0!important;margin:0!important;padding:0!important;overflow:visible!important;
- }
- html body .app>.main>header.topbar>.topbar-left>.mobile-menu-btn{
-  display:inline-flex!important;flex:0 0 72px!important;width:72px!important;min-width:72px!important;max-width:72px!important;
-  height:38px!important;min-height:38px!important;margin:0!important;padding:0 5px!important;
-  align-items:center!important;justify-content:center!important;white-space:nowrap!important;font-size:12px!important;
- }
- html body .app>.main>header.topbar>.topbar-left>.mobile-brand{
-  display:flex!important;flex:0 0 auto!important;width:auto!important;min-width:max-content!important;max-width:none!important;
-  align-items:baseline!important;gap:0!important;margin:0!important;padding:0!important;overflow:visible!important;white-space:nowrap!important;
- }
- html body .app>.main>header.topbar>.topbar-left>.mobile-brand .mobile-brand-icon,
- html body .app>.main>header.topbar>.topbar-left>.mobile-brand>span:last-child{display:none!important}
- html body .app>.main>header.topbar>.topbar-left>.mobile-brand strong{
-  display:inline!important;flex:none!important;font-size:16px!important;font-weight:850!important;
-  letter-spacing:-.45px!important;white-space:nowrap!important;color:#203b63!important;
- }
- html body .app>.main>header.topbar>.user{
-  display:flex!important;flex:0 0 auto!important;flex-flow:row nowrap!important;
-  align-items:center!important;justify-content:flex-start!important;gap:5px!important;
-  width:auto!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;overflow:visible!important;
- }
- html body .app>.main>header.topbar>.user>#seamartRefreshBtn,
- html body .app>.main>header.topbar>.user>.sm-live-search{
-  display:inline-flex!important;position:static!important;flex:0 0 34px!important;
-  width:34px!important;min-width:34px!important;max-width:34px!important;height:36px!important;min-height:36px!important;
-  margin:0!important;padding:0!important;align-items:center!important;justify-content:center!important;
- }
- html body .app>.main>header.topbar>.user>#seamartRefreshBtn svg,
- html body .app>.main>header.topbar>.user>.sm-live-search svg{display:block!important;width:21px!important;height:21px!important}
- html body .app>.main>header.topbar>.user>.sm-admin-menu-wrap{
-  display:inline-flex!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;margin:0!important;padding:0!important;
- }
- html body .app>.main>header.topbar>.user>.sm-admin-menu-wrap>.sm-admin-shortcut{
-  display:inline-flex!important;flex:0 0 auto!important;width:auto!important;min-width:60px!important;height:36px!important;min-height:36px!important;
-  margin:0!important;padding:0 6px!important;align-items:center!important;justify-content:center!important;gap:4px!important;
-  font-size:11px!important;white-space:nowrap!important;
- }
- html body .app>.main>header.topbar>.user>.sm-order-notify-wrap{display:none!important}
-}
-@media screen and (max-width:360px){
- html body .app>.main>header.topbar{gap:5px!important;padding:0 6px!important}
- html body .app>.main>header.topbar>.topbar-left{gap:5px!important}
- html body .app>.main>header.topbar>.topbar-left>.mobile-menu-btn{flex-basis:66px!important;width:66px!important;min-width:66px!important;max-width:66px!important;font-size:11px!important}
- html body .app>.main>header.topbar>.topbar-left>.mobile-brand strong{font-size:15px!important}
- html body .app>.main>header.topbar>.user{gap:3px!important}
- html body .app>.main>header.topbar>.user>#seamartRefreshBtn,html body .app>.main>header.topbar>.user>.sm-live-search{flex-basis:32px!important;width:32px!important;min-width:32px!important;max-width:32px!important}
- html body .app>.main>header.topbar>.user>.sm-admin-menu-wrap>.sm-admin-shortcut{min-width:56px!important;padding:0 4px!important}
-}
-</style>
-</body></html>';
+    const printHtml='<!doctype html><html><head><meta charset="utf-8"><title>Cetak Struk</title><style>@page{size:58mm auto;margin:2mm}*{box-sizing:border-box}html,body{width:100%;margin:0;padding:0}body{font:13px/1.45 Arial,sans-serif;font-weight:600;letter-spacing:.12px;color:#000;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}.paper{width:100%;max-width:54mm;margin:0 auto;padding:0 1mm;overflow:visible}.sm-receipt-brand{display:block;width:100%;max-width:100%;margin:0 auto 3mm;text-align:center;overflow:visible}.sm-receipt-brand img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;margin:0 auto}.sm-receipt-brand svg{display:block;width:100%;height:auto;max-width:100%}.sm-receipt-paper img{max-width:100%;height:auto;object-fit:contain}.sm-receipt-detail,.sm-receipt-total{display:flex;justify-content:space-between;gap:4px;margin:7px 0}.sm-receipt-item{margin:9px 0}.sm-receipt-name{font-weight:800;overflow-wrap:anywhere;color:#000}.sm-receipt-detail{font-weight:600;color:#000}.sm-receipt-total{font-weight:900;color:#000}.sm-receipt-thanks{text-align:center}hr{border:0;border-top:1px dashed #777}</style></head><body><article class="paper">'+copy+(paper?paperHtml:"")+'</article></body></html>';
    w.document.open();w.document.write(printHtml);w.document.close();w.focus();w.print();const b=document.getElementById('smPrintAgainBtn');if(b){b.textContent='Cetak Lagi';b.dataset.copy='1';}return;
   }
   if(choice==='windows'){
