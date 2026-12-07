@@ -11,14 +11,23 @@
   <title>SeaMart POS — Dashboard Kasir</title>
   <link rel="canonical" href="./kasir.html">
   <script>
-    // Halaman utama SeaMart selalu membuka dashboard kasir.
-    // Parameter versi membantu menghindari cache redirect lama di browser.
-    location.replace(new URL('./kasir.html?v=20261208-supabase-cdn-refresh-03', location.href).href);
+    // Keep Android app parameters when redirecting to the POS page.
+    // Without these, the WebView is mistaken for a regular browser.
+    (function () {
+      var target = new URL('./kasir.html', window.location.href);
+      target.searchParams.set('v', '20261208-android-webview-fix-04');
+      var incoming = new URLSearchParams(window.location.search);
+      ['seamartPlatform', 'seamartAppVersion'].forEach(function (key) {
+        var value = incoming.get(key);
+        if (value) target.searchParams.set(key, value);
+      });
+      window.location.replace(target.toString());
+    })();
   </script>
 </head>
 <body style="font-family:system-ui,sans-serif;padding:24px;color:#173326">
   <h2>SeaMart POS</h2>
   <p>Membuka dashboard kasir…</p>
-  <p><a href="./kasir.html?v=20261208-supabase-cdn-refresh-03">Klik di sini jika halaman tidak berpindah otomatis.</a></p>
+  <p><a href="./kasir.html?v=20261208-android-webview-fix-04">Klik di sini jika halaman tidak berpindah otomatis.</a></p>
 </body>
 </html>
