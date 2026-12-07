@@ -6531,6 +6531,50 @@ html body #loginroot .login-footnote{margin:14px 0 0!important;padding-top:11px!
 }
 </style>
 
+
+<style id="seamart-sticky-header-admin-menu-v1">
+/* Keep the main navigation fixed while dashboard/content scrolls on tablet and desktop. */
+@media screen and (min-width: 701px) {
+  html, body { height: 100%; }
+  body { overflow: hidden; }
+  body > .app {
+    height: 100dvh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+  body > .app > .main {
+    height: 100dvh !important;
+    min-height: 0 !important;
+    max-height: 100dvh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain !important;
+  }
+  body > .app > .main > header.topbar {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 10000 !important;
+    flex: 0 0 64px !important;
+    min-height: 64px !important;
+  }
+  #smAdminMenuPanel .sm-admin-account {
+    width: 100% !important;
+    height: 40px !important;
+    margin-top: 8px !important;
+    padding: 0 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: #edf5ff !important;
+    color: #1759a5 !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="app">
@@ -6556,8 +6600,8 @@ html body #loginroot .login-footnote{margin:14px 0 0!important;padding-top:11px!
 <button type="button" class="sm-admin-shortcut" aria-label="Menu admin" aria-expanded="false" title="Akun administrator" onclick="event.preventDefault();event.stopPropagation();toggleSeaMartAdminMenu(event)"><span class="sm-admin-user-icon">♙</span><span>AD</span><span class="sm-admin-chevron">⌄</span></button>
 <div class="sm-admin-menu-panel" id="smAdminMenuPanel" hidden>
 <div class="sm-admin-menu-name"><small>Nama admin login</small><strong id="smAdminLoggedName">Admin</strong></div>
-<button type="button" class="sm-admin-logout" onclick="event.preventDefault();event.stopPropagation();closeSeaMartAdminMenu();logout()">⇥ &nbsp; Keluar</button>
-</div></div><div class="sm-order-notify-wrap"><button type="button" id="smOrderNotifyBtn" class="sm-order-notify-btn" onclick="toggleOrderNotifications()" aria-label="Notifikasi pesanan" title="Notifikasi pesanan"><span aria-hidden="true">🔔</span><b id="smOrderNotifyBadge" hidden>0</b></button><div id="smOrderNotifyPanel" class="sm-order-notify-panel" hidden><div class="sm-order-notify-head"><strong>Notifikasi Pesanan</strong><div class="sm-order-notify-tools"><button type="button" onclick="testSeaMartOrderAlarm()">🔊 Tes bunyi alarm</button><button type="button" onclick="stopSeaMartOrderAlarm()">Hentikan alarm</button><button type="button" onclick="clearOrderNotifications()">Tandai dibaca</button></div><div class="sm-order-voice-settings"><label for="smOrderVoiceSelect">Suara pengumuman (laki-laki tegas)</label><select id="smOrderVoiceSelect" onchange="setSeaMartNotificationVoice(this.value)"><option value="">Memuat pilihan suara…</option></select><button type="button" onclick="testSelectedSeaMartVoice()">▶ Coba suara</button></div></div><div id="smOrderNotifyItems" class="sm-order-notify-items"><div class="sm-order-notify-empty">Belum ada pesanan baru.</div></div></div></div><button type="button" class="mobile-cart-trigger" id="mobileCartTrigger" onclick="toggleMobileCart()" aria-label="Buka keranjang" aria-expanded="false"><span aria-hidden="true">🛒</span><b id="mobileCartCount">0</b></button><button class="btn-light" onclick="accountSettings()">Akun Saya</button><button class="btn-light" onclick="logout()">Keluar</button><div class="avatar" id="sessionAvatar">S</div></div></header><nav id="seamartMobileBottomNav" aria-label="Navigasi utama">
+<button type="button" class="sm-admin-account" onclick="event.preventDefault();event.stopPropagation();closeSeaMartAdminMenu();accountSettings()">⚙ &nbsp; Akun Saya</button><button type="button" class="sm-admin-logout" onclick="event.preventDefault();event.stopPropagation();closeSeaMartAdminMenu();logout()">⇥ &nbsp; Keluar</button>
+</div></div><div class="sm-order-notify-wrap"><button type="button" id="smOrderNotifyBtn" class="sm-order-notify-btn" onclick="toggleOrderNotifications()" aria-label="Notifikasi pesanan" title="Notifikasi pesanan"><span aria-hidden="true">🔔</span><b id="smOrderNotifyBadge" hidden>0</b></button><div id="smOrderNotifyPanel" class="sm-order-notify-panel" hidden><div class="sm-order-notify-head"><strong>Notifikasi Pesanan</strong><div class="sm-order-notify-tools"><button type="button" onclick="testSeaMartOrderAlarm()">🔊 Tes bunyi alarm</button><button type="button" onclick="stopSeaMartOrderAlarm()">Hentikan alarm</button><button type="button" onclick="clearOrderNotifications()">Tandai dibaca</button></div><div class="sm-order-voice-settings"><label for="smOrderVoiceSelect">Suara pengumuman (laki-laki tegas)</label><select id="smOrderVoiceSelect" onchange="setSeaMartNotificationVoice(this.value)"><option value="">Memuat pilihan suara…</option></select><button type="button" onclick="testSelectedSeaMartVoice()">▶ Coba suara</button></div></div><div id="smOrderNotifyItems" class="sm-order-notify-items"><div class="sm-order-notify-empty">Belum ada pesanan baru.</div></div></div></div><button type="button" class="mobile-cart-trigger" id="mobileCartTrigger" onclick="toggleMobileCart()" aria-label="Buka keranjang" aria-expanded="false"><span aria-hidden="true">🛒</span><b id="mobileCartCount">0</b></button><div class="avatar" id="sessionAvatar">S</div></div></header><nav id="seamartMobileBottomNav" aria-label="Navigasi utama">
 <button type="button" class="active" onclick="page('dashboard');document.querySelectorAll('#seamartMobileBottomNav button').forEach(b=>b.classList.toggle('active',b===this))"><span>⌂</span><small>Dashboard</small></button>
 <button type="button" onclick="page('kasir');document.querySelectorAll('#seamartMobileBottomNav button').forEach(b=>b.classList.toggle('active',b===this))"><span>▣</span><small>Kasir</small></button>
 <button type="button" onclick="page('produk');document.querySelectorAll('#seamartMobileBottomNav button').forEach(b=>b.classList.toggle('active',b===this))"><span>◇</span><small>Barang</small></button>
