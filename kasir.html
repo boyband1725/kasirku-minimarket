@@ -6712,6 +6712,60 @@ html body #loginroot .login-footnote{margin:14px 0 0!important;padding-top:11px!
   }
 }
 </style>
+
+<style id="seamart-all-pages-sticky-except-cashier-v1">
+/* Keep the application header fixed during page scrolling on every workspace.
+   The cashier is intentionally excluded because it uses its own full-screen POS layout. */
+body:not(.seamart-pos-fullscreen) > .app > .main > header.topbar {
+  position:sticky!important;
+  position:-webkit-sticky!important;
+  top:0!important;
+  z-index:2147482000!important;
+  background:#fff!important;
+  flex:0 0 64px!important;
+}
+/* On touch tablets, make the workspace itself the scroll owner so sticky works
+   consistently on Dashboard, Inventory, Products, Reports, Settings, etc. */
+@media screen and (min-width:701px) and (max-width:1600px) and (hover:none) and (pointer:coarse) {
+  html.seamart-tablet body:not(.seamart-pos-fullscreen) > .app {
+    display:block!important;
+    height:100dvh!important;
+    min-height:0!important;
+    max-height:100dvh!important;
+    overflow:hidden!important;
+  }
+  html.seamart-tablet body:not(.seamart-pos-fullscreen) > .app > .main {
+    display:flex!important;
+    flex-direction:column!important;
+    width:100%!important;
+    height:100dvh!important;
+    min-height:0!important;
+    max-height:100dvh!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior-y:contain!important;
+    -webkit-overflow-scrolling:touch!important;
+    position:relative!important;
+  }
+  html.seamart-tablet body:not(.seamart-pos-fullscreen) > .app > .main > header.topbar {
+    position:sticky!important;
+    top:0!important;
+    flex:0 0 64px!important;
+    height:64px!important;
+    min-height:64px!important;
+    max-height:64px!important;
+    width:100%!important;
+    z-index:2147482000!important;
+    background:#fff!important;
+    transform:none!important;
+  }
+  html.seamart-tablet body:not(.seamart-pos-fullscreen) > .app > .main > .content {
+    flex:0 0 auto!important;
+    min-height:0!important;
+    overflow:visible!important;
+  }
+}
+</style>
 </head>
 <body>
 <div class="app">
