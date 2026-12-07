@@ -4358,8 +4358,19 @@ window.__seamartShowRuntimeError = function(message) {
   if (target) target.textContent = window.__seamartRuntimeError;
 };
 window.addEventListener('error', function(e) {
-  window.__seamartShowRuntimeError((e.message || 'Kesalahan JavaScript') + (e.filename ? ' · ' + e.filename.split('/').pop() : '') + (e.lineno ? ' · baris ' + e.lineno : ''));
-});
+  var detail = e.message || 'Kesalahan JavaScript';
+  if (e.filename) detail += ' · ' + e.filename.split('/').pop();
+  if (e.lineno) detail += ' · baris ' + e.lineno;
+  if (e.error && e.error.stack) detail += ' · ' + String(e.error.stack).slice(0, 900);
+  if (e.target && e.target !== window && e.target.src) detail += ' · Sumber: ' + e.target.src;
+  // Cross-origin script exceptions are often masked by browsers as only "Script error."
+  // Include the active external script URLs so the failing dependency can be identified.
+  if (detail === 'Script error.') {
+    var sources = Array.from(document.scripts).filter(function(script) { return !!script.src; }).map(function(script) { return script.src; });
+    if (sources.length) detail += ' · Skrip eksternal aktif: ' + sources.join(' | ');
+  }
+  window.__seamartShowRuntimeError(detail);
+}, true);
 window.addEventListener('unhandledrejection', function(e) {
   var reason = e.reason;
   window.__seamartShowRuntimeError('Proses async gagal: ' + (reason && reason.message ? reason.message : String(reason || 'Unknown error')));
