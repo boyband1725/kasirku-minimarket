@@ -980,7 +980,7 @@ class MainActivity : ComponentActivity() {
         ViewCompat.requestApplyInsets(root)
 
         // Buka halaman kasir SeaMart POS, bukan halaman toko online.
-        webView.loadUrl("https://seamartstore.id/kasir")
+        webView.loadUrl("https://seamartstore.id/kasir?seamartPlatform=android&seamartAppVersion=1.0")
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
