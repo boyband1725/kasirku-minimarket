@@ -6370,6 +6370,27 @@ html body #loginroot .login-footnote{margin:14px 0 0!important;padding-top:11px!
  html body #modalroot .odoo-product-scroll{padding-left:10px!important;padding-right:10px!important}
 }
 </style>
+
+<style id="seamart-menu-brand-match-header">
+/* Menu wordmark matches the compact header wordmark */
+#appLauncherBackdrop .launcher-brand{gap:10px!important}
+#appLauncherBackdrop .launcher-brand strong{
+ font-size:20px!important;font-weight:800!important;letter-spacing:-.55px!important;
+ color:#142b4b!important;line-height:1!important
+}
+#appLauncherBackdrop .launcher-brand strong span,
+#appLauncherBackdrop .launcher-brand strong em{color:#142b4b!important;font-style:normal!important}
+#appLauncherBackdrop .launcher-brand strong small{
+ display:inline-block!important;margin-left:3px!important;
+ color:#738195!important;font-size:10px!important;font-weight:700!important;
+ letter-spacing:1.2px!important;vertical-align:middle!important
+}
+@media(max-width:600px){
+ #appLauncherBackdrop .launcher-brand strong{font-size:19px!important}
+ #appLauncherBackdrop .launcher-brand strong small{font-size:9px!important}
+}
+</style>
+
 </head>
 <body>
 <div class="app">
@@ -6400,7 +6421,7 @@ html body #loginroot .login-footnote{margin:14px 0 0!important;padding-top:11px!
 </nav><div class="odoo-appnav" id="inventoryAppNav"><span class="appnav-title">Inventory</span><button type="button" data-invnav="overview" onclick="page('dashboard')">Overview</button><button type="button" data-invnav="operations" onclick="page('stok')">Operations</button><button type="button" data-invnav="products" onclick="page('produk')">Products</button><button type="button" data-invnav="reporting" onclick="page('penjualan')">Reporting</button><button type="button" data-invnav="configuration" onclick="page('pengaturan')">Configuration</button></div><div class="app-launcher-backdrop" id="appLauncherBackdrop" onclick="closeAppLauncher()"><section class="app-launcher" role="dialog" aria-label="Daftar menu SeaMart" onclick="event.stopPropagation()">
 <div class="launcher-brand">
  <div class="launcher-brandmark" aria-hidden="true"><svg viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19h34l-3-11H10L7 19Z"/><path d="M9 19v22h30V19M17 41V27h14v14"/><path d="M7 19c0 5 8 5 8 0 0 5 9 5 9 0 0 5 9 5 9 0 0 5 8 5 8 0"/></svg></div>
- <strong><span>Sea</span><em>Mart</em> POS</strong>
+ <strong><span>Sea</span><em>Mart</em> <small>POS</small></strong>
  <button class="launcher-close" type="button" aria-label="Tutup menu" onclick="closeAppLauncher()">×</button>
 </div>
 <nav class="launcher-list" aria-label="Menu utama SeaMart">
