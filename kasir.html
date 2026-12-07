@@ -6410,6 +6410,37 @@ html body #loginroot .login-footnote{margin:14px 0 0!important;padding-top:11px!
 }
 </style>
 
+
+<style id="seamart-admin-account-menu">
+.sm-admin-menu-wrap{position:relative!important;display:inline-flex!important;flex:0 0 auto!important}
+.main>header.topbar .user .sm-admin-shortcut{
+ width:auto!important;min-width:76px!important;height:42px!important;min-height:42px!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;
+ margin-left:5px!important;padding:0 10px!important;border:1px solid #0756ad!important;border-radius:10px!important;
+ background:#0756ad!important;color:#fff!important;font-size:13px!important;font-weight:800!important;
+}
+.sm-admin-user-icon{font-size:17px!important;line-height:1}
+.sm-admin-chevron{font-size:15px!important;margin-left:1px}
+.sm-admin-menu-panel{
+ position:absolute!important;right:0!important;top:calc(100% + 8px)!important;z-index:99999!important;
+ width:220px!important;padding:10px!important;border:1px solid #e1e7ef!important;border-radius:12px!important;
+ background:#fff!important;box-shadow:0 10px 30px rgba(20,40,65,.18)!important;color:#203247!important;
+}
+.sm-admin-menu-panel[hidden]{display:none!important}
+.sm-admin-menu-name{padding:7px 9px 11px!important;border-bottom:1px solid #edf0f4!important;overflow-wrap:anywhere!important}
+.sm-admin-menu-name small{display:block!important;margin-bottom:4px!important;color:#7a8796!important;font-size:10px!important;font-weight:650!important}
+.sm-admin-menu-name strong{display:block!important;color:#203247!important;font-size:14px!important;font-weight:800!important}
+.sm-admin-logout{
+ width:100%!important;height:40px!important;margin-top:8px!important;padding:0 10px!important;
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ border:0!important;border-radius:8px!important;background:#fff1f1!important;color:#bd3434!important;
+ font-size:13px!important;font-weight:800!important;
+}
+@media(max-width:600px){
+ .main>header.topbar .user .sm-admin-shortcut{height:38px!important;min-height:38px!important;min-width:68px!important;padding:0 8px!important;font-size:12px!important}
+ .sm-admin-menu-panel{width:205px!important}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -6431,7 +6462,12 @@ html body #loginroot .login-footnote{margin:14px 0 0!important;padding-top:11px!
  <div class="sidefoot">SeaMart POS · Web Preview</div>
 </aside>
 <main class="main">
- <header class="topbar"><div class="topbar-left"><button class="mobile-menu-btn" type="button" onclick="toggleAppLauncher()" aria-label="Buka daftar menu">☰ Menu</button><div class="mobile-brand" aria-label="SeaMart POS"><span class="mobile-brand-icon">🛒</span><strong>SeaMart</strong><span>POS</span></div><div class="crumb" id="crumb">Dashboard</div></div><div class="user"><button type="button" class="btn-light" id="seamartRefreshBtn" onclick="refreshSeaMartNow()" title="Ambil data terbaru tanpa memuat ulang halaman">↻ Refresh</button><span id="seamartRefreshStatus" aria-live="polite">Siap</span><span id="sessionUser">Belum login</span><button type="button" class="sm-live-search" aria-label="Cari" title="Cari" onclick="openSeaMartGlobalSearch()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><button type="button" class="sm-admin-shortcut" aria-label="Administrator" title="Administrator Pengguna" onclick="window.manageStoreUsers()">AD</button><div class="sm-order-notify-wrap"><button type="button" id="smOrderNotifyBtn" class="sm-order-notify-btn" onclick="toggleOrderNotifications()" aria-label="Notifikasi pesanan" title="Notifikasi pesanan"><span aria-hidden="true">🔔</span><b id="smOrderNotifyBadge" hidden>0</b></button><div id="smOrderNotifyPanel" class="sm-order-notify-panel" hidden><div class="sm-order-notify-head"><strong>Notifikasi Pesanan</strong><div class="sm-order-notify-tools"><button type="button" onclick="testSeaMartOrderAlarm()">🔊 Tes bunyi alarm</button><button type="button" onclick="stopSeaMartOrderAlarm()">Hentikan alarm</button><button type="button" onclick="clearOrderNotifications()">Tandai dibaca</button></div><div class="sm-order-voice-settings"><label for="smOrderVoiceSelect">Suara pengumuman (laki-laki tegas)</label><select id="smOrderVoiceSelect" onchange="setSeaMartNotificationVoice(this.value)"><option value="">Memuat pilihan suara…</option></select><button type="button" onclick="testSelectedSeaMartVoice()">▶ Coba suara</button></div></div><div id="smOrderNotifyItems" class="sm-order-notify-items"><div class="sm-order-notify-empty">Belum ada pesanan baru.</div></div></div></div><button type="button" class="mobile-cart-trigger" id="mobileCartTrigger" onclick="toggleMobileCart()" aria-label="Buka keranjang" aria-expanded="false"><span aria-hidden="true">🛒</span><b id="mobileCartCount">0</b></button><button class="btn-light" onclick="accountSettings()">Akun Saya</button><button class="btn-light" onclick="logout()">Keluar</button><div class="avatar" id="sessionAvatar">S</div></div></header><nav id="seamartMobileBottomNav" aria-label="Navigasi utama">
+ <header class="topbar"><div class="topbar-left"><button class="mobile-menu-btn" type="button" onclick="toggleAppLauncher()" aria-label="Buka daftar menu">☰ Menu</button><div class="mobile-brand" aria-label="SeaMart POS"><span class="mobile-brand-icon">🛒</span><strong>SeaMart</strong><span>POS</span></div><div class="crumb" id="crumb">Dashboard</div></div><div class="user"><button type="button" class="btn-light" id="seamartRefreshBtn" onclick="refreshSeaMartNow()" title="Ambil data terbaru tanpa memuat ulang halaman">↻ Refresh</button><span id="seamartRefreshStatus" aria-live="polite">Siap</span><span id="sessionUser">Belum login</span><button type="button" class="sm-live-search" aria-label="Cari" title="Cari" onclick="openSeaMartGlobalSearch()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><div class="sm-admin-menu-wrap">
+<button type="button" class="sm-admin-shortcut" aria-label="Menu admin" aria-expanded="false" title="Akun administrator" onclick="toggleSeaMartAdminMenu()"><span class="sm-admin-user-icon">♙</span><span>Admin</span><span class="sm-admin-chevron">⌄</span></button>
+<div class="sm-admin-menu-panel" id="smAdminMenuPanel" hidden>
+<div class="sm-admin-menu-name"><small>Nama admin login</small><strong id="smAdminLoggedName">Admin</strong></div>
+<button type="button" class="sm-admin-logout" onclick="closeSeaMartAdminMenu();logout()">⇥ &nbsp; Keluar</button>
+</div></div><div class="sm-order-notify-wrap"><button type="button" id="smOrderNotifyBtn" class="sm-order-notify-btn" onclick="toggleOrderNotifications()" aria-label="Notifikasi pesanan" title="Notifikasi pesanan"><span aria-hidden="true">🔔</span><b id="smOrderNotifyBadge" hidden>0</b></button><div id="smOrderNotifyPanel" class="sm-order-notify-panel" hidden><div class="sm-order-notify-head"><strong>Notifikasi Pesanan</strong><div class="sm-order-notify-tools"><button type="button" onclick="testSeaMartOrderAlarm()">🔊 Tes bunyi alarm</button><button type="button" onclick="stopSeaMartOrderAlarm()">Hentikan alarm</button><button type="button" onclick="clearOrderNotifications()">Tandai dibaca</button></div><div class="sm-order-voice-settings"><label for="smOrderVoiceSelect">Suara pengumuman (laki-laki tegas)</label><select id="smOrderVoiceSelect" onchange="setSeaMartNotificationVoice(this.value)"><option value="">Memuat pilihan suara…</option></select><button type="button" onclick="testSelectedSeaMartVoice()">▶ Coba suara</button></div></div><div id="smOrderNotifyItems" class="sm-order-notify-items"><div class="sm-order-notify-empty">Belum ada pesanan baru.</div></div></div></div><button type="button" class="mobile-cart-trigger" id="mobileCartTrigger" onclick="toggleMobileCart()" aria-label="Buka keranjang" aria-expanded="false"><span aria-hidden="true">🛒</span><b id="mobileCartCount">0</b></button><button class="btn-light" onclick="accountSettings()">Akun Saya</button><button class="btn-light" onclick="logout()">Keluar</button><div class="avatar" id="sessionAvatar">S</div></div></header><nav id="seamartMobileBottomNav" aria-label="Navigasi utama">
 <button type="button" class="active" onclick="page('dashboard');document.querySelectorAll('#seamartMobileBottomNav button').forEach(b=>b.classList.toggle('active',b===this))"><span>⌂</span><small>Dashboard</small></button>
 <button type="button" onclick="page('kasir');document.querySelectorAll('#seamartMobileBottomNav button').forEach(b=>b.classList.toggle('active',b===this))"><span>▣</span><small>Kasir</small></button>
 <button type="button" onclick="page('produk');document.querySelectorAll('#seamartMobileBottomNav button').forEach(b=>b.classList.toggle('active',b===this))"><span>◇</span><small>Barang</small></button>
@@ -7165,6 +7201,29 @@ document.addEventListener('keydown',function(e){
  if(e.key==='Delete'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)){e.preventDefault();removeSelectedCartLine();return}
 });
 function focusPosSearch(){const el=document.getElementById('posbarcode');if(el){el.focus();el.select?.();}}
+
+function toggleSeaMartAdminMenu(){
+ const panel=document.getElementById('smAdminMenuPanel');
+ const trigger=document.querySelector('.sm-admin-shortcut');
+ if(!panel)return;
+ const opening=panel.hidden;
+ const session=document.getElementById('sessionUser');
+ const name=document.getElementById('smAdminLoggedName');
+ if(name)name.textContent=(session?.textContent||'Admin').trim()||'Admin';
+ panel.hidden=!opening;
+ if(trigger)trigger.setAttribute('aria-expanded',String(opening));
+}
+function closeSeaMartAdminMenu(){
+ const panel=document.getElementById('smAdminMenuPanel');
+ const trigger=document.querySelector('.sm-admin-shortcut');
+ if(panel)panel.hidden=true;
+ if(trigger)trigger.setAttribute('aria-expanded','false');
+}
+document.addEventListener('click',function(event){
+ const wrap=document.querySelector('.sm-admin-menu-wrap');
+ if(wrap&&!wrap.contains(event.target))closeSeaMartAdminMenu();
+});
+
 function openSeaMartGlobalSearch(){
  let root=document.getElementById('smMenuSearchOverlay');
  if(!root){
