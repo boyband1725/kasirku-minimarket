@@ -87,10 +87,7 @@ jobs:
       - name: Upload website
         uses: actions/upload-pages-artifact@v4
         with:
-          name: seamart-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: .
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
-        with:
-          artifact_name: seamart-pages-${{ github.run_id }}-${{ github.run_attempt }}
