@@ -6597,6 +6597,51 @@ html body #loginroot .login-footnote{margin:14px 0 0!important;padding-top:11px!
 
 
 
+
+<style id="seamart-dashboard-header-only-v2">
+/* Dashboard tablet header only. Do not change POS/cashier layout. */
+@media screen and (min-width:701px) {
+  body.seamart-dashboard > .app > .main > header.topbar {
+    position:sticky!important;
+    position:-webkit-sticky!important;
+    top:0!important;
+    z-index:1000!important;
+    background:#fff!important;
+    width:100%!important;
+  }
+  body.seamart-dashboard > .app > .main > header.topbar > .user {
+    display:flex!important;
+    align-items:center!important;
+    gap:12px!important;
+    flex:0 0 auto!important;
+    margin-left:auto!important;
+  }
+  body.seamart-dashboard > .app > .main > header.topbar > .user > #seamartRefreshBtn {
+    order:1!important;
+    display:inline-flex!important;
+  }
+  body.seamart-dashboard > .app > .main > header.topbar > .user > #seamartRefreshStatus,
+  body.seamart-dashboard > .app > .main > header.topbar > .user > #sessionUser,
+  body.seamart-dashboard > .app > .main > header.topbar > .user > #sessionAvatar,
+  body.seamart-dashboard > .app > .main > header.topbar > .user > #mobileCartTrigger {
+    display:none!important;
+  }
+  body.seamart-dashboard > .app > .main > header.topbar > .user > .sm-live-search {
+    order:2!important;
+    display:inline-flex!important;
+  }
+  body.seamart-dashboard > .app > .main > header.topbar > .user > .sm-order-notify-wrap {
+    order:3!important;
+    display:flex!important;
+  }
+  body.seamart-dashboard > .app > .main > header.topbar > .user > .sm-admin-menu-wrap {
+    order:4!important;
+    display:flex!important;
+    margin-left:0!important;
+    flex:0 0 auto!important;
+  }
+}
+</style>
 </head>
 <body>
 <div class="app">
