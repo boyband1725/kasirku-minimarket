@@ -6675,6 +6675,45 @@ html body #loginroot .login-footnote{margin:14px 0 0!important;padding-top:11px!
   }
 }
 </style>
+
+<style id="seamart-tablet-real-header-scroll-fix">
+/* The tablet landscape UI hides .topbar and uses the sticky shell inside #view.
+   Make that actual visible header sticky in the real scrolling container. */
+@media screen and (min-width:700px) and (max-width:1600px) and (orientation:landscape) {
+  html, body, body.seamart-pos-fullscreen {
+    height:100%!important;
+    min-height:0!important;
+    max-height:100%!important;
+    overflow:hidden!important;
+  }
+  body.seamart-pos-fullscreen #view,
+  body:has(#odooPosLayout) #view {
+    display:flex!important;
+    flex-direction:column!important;
+    height:100dvh!important;
+    min-height:0!important;
+    max-height:100dvh!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior-y:contain!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+  body.seamart-pos-fullscreen #view > .seamart-mobile-sticky-shell,
+  body:has(#odooPosLayout) #view > .seamart-mobile-sticky-shell {
+    position:sticky!important;
+    top:0!important;
+    left:auto!important;
+    right:auto!important;
+    flex:0 0 56px!important;
+    width:100%!important;
+    min-height:56px!important;
+    max-height:56px!important;
+    z-index:2147482500!important;
+    background:#fff!important;
+    isolation:isolate!important;
+  }
+}
+</style>
 </head>
 <body>
 <div class="app">
