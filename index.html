@@ -7061,6 +7061,27 @@ html body #appLauncherBackdrop .launcher-row:hover,html body #appLauncherBackdro
 #appLauncherBackdrop .launcher-row:hover,#appLauncherBackdrop .launcher-row.active{background:#eaf3ff!important;color:#064f9d!important}
 @media(max-width:600px){#appLauncherBackdrop{inset:58px 0 0!important;padding:9px 10px 14px!important}#appLauncherBackdrop>.app-launcher{width:min(370px,calc(100vw - 20px))!important;max-height:min(68vh,540px)!important;padding:8px 10px!important;border-radius:14px!important}#appLauncherBackdrop .launcher-brand{height:39px!important;min-height:39px!important}#appLauncherBackdrop .launcher-brand strong{font-size:15px!important}#appLauncherBackdrop .launcher-row{min-height:39px!important;height:39px!important;padding:4px 7px!important}#appLauncherBackdrop .launcher-row b{font-size:12px!important}#appLauncherBackdrop .launcher-row>span{font-size:17px!important}}
 </style>
+
+<style id="seamart-tablet-cart-cleanup">
+/* Tablet/PC only: keep Subtotal and Bayar; remove preset cash amounts and duplicate Total display.
+   Mobile layout (under 768px) is intentionally untouched. */
+@media screen and (min-width: 768px) {
+  #view #odooPosLayout .seamart-cart-total-footer .totalrow.grand,
+  #view #odooPosLayout #cartScreenKeyboard .seamart-payment-summary .seamart-summary-row:first-child {
+    display: none !important;
+  }
+  #view #odooPosLayout .seamart-cash-shortcuts,
+  #view #odooPosLayout .cash-shortcuts,
+  #view #odooPosLayout .cash-quick-buttons,
+  #view #odooPosLayout .quick-cash-buttons,
+  #view #odooPosLayout .quick-cash,
+  #view #odooPosLayout .cash-quick-amounts,
+  #view #odooPosLayout [data-cash-quick] {
+    display: none !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="app">
