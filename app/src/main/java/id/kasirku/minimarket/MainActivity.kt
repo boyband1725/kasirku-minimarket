@@ -3,8 +3,10 @@ package id.kasirku.minimarket
 import android.annotation.SuppressLint
 import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import android.view.WindowManager
 import android.webkit.CookieManager
+import android.webkit.ConsoleMessage
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
@@ -62,6 +64,10 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     factory = { context ->
                         WebView(context).apply {
+                            if (android.os.Build.VERSION.SDK_INT >= 26) {
+                                val webViewPackage = WebView.getCurrentWebViewPackage()
+                                Log.i("SeaMartWebView", "System WebView: ${webViewPackage?.versionName ?: "unknown"}")
+                            }
                             settings.javaScriptEnabled = true
                             settings.domStorageEnabled = true
                             settings.databaseEnabled = true
@@ -77,6 +83,7 @@ class MainActivity : ComponentActivity() {
 
                             webViewClient = object : WebViewClient() {
                                 override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {
+                                    Log.i("SeaMartWebView", "Page started: $url")
                                     isLoading = true
                                     loadError = null
                                 }
@@ -90,6 +97,7 @@ class MainActivity : ComponentActivity() {
                                     request: WebResourceRequest,
                                     error: WebResourceError
                                 ) {
+                                    Log.e("SeaMartWebView", "Resource load failed: ${request.url} | ${error.description} | code=${error.errorCode}")
                                     if (request.isForMainFrame) {
                                         isLoading = false
                                         loadError = "Halaman gagal dimuat: ${error.description} (kode ${error.errorCode}). Periksa koneksi internet lalu coba lagi."
@@ -101,6 +109,7 @@ class MainActivity : ComponentActivity() {
                                     request: WebResourceRequest,
                                     errorResponse: android.webkit.WebResourceResponse
                                 ) {
+                                    Log.e("SeaMartWebView", "HTTP ${errorResponse.statusCode}: ${request.url}")
                                     if (request.isForMainFrame) {
                                         isLoading = false
                                         loadError = "Server mengirim HTTP ${errorResponse.statusCode}. Coba muat ulang beberapa saat lagi."
@@ -114,6 +123,14 @@ class MainActivity : ComponentActivity() {
                             }
 
                             webChromeClient = object : WebChromeClient() {
+                                override fun onConsoleMessage(message: ConsoleMessage): Boolean {
+                                    Log.e(
+                                        "SeaMartWebView",
+                                        "JS ${message.messageLevel()}: ${message.message()} (${message.sourceId()}:${message.lineNumber()})"
+                                    )
+                                    return true
+                                }
+
                                 override fun onShowFileChooser(
                                     view: WebView,
                                     filePathCallback: ValueCallback<Array<Uri>>,
