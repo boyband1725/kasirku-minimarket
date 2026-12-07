@@ -7047,6 +7047,24 @@ body:not(.seamart-pos-fullscreen) > .app > .main > header.topbar {
 }
 </style>
 
+
+<style id="seamart-mobile-hide-ref-pos-nav-v1">
+/* HP: hilangkan bar biru navigasi internal pada halaman Kasir saja. */
+@media screen and (max-width:700px){
+  body.seamart-pos-fullscreen .seamart-mobile-sticky-shell .ref-pos-nav{
+    display:none!important;
+    visibility:hidden!important;
+    height:0!important;
+    min-height:0!important;
+    max-height:0!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    overflow:hidden!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="app">
