@@ -6640,6 +6640,28 @@ html body #loginroot .login-footnote{margin:14px 0 0!important;padding-top:11px!
 
 
 
+
+<style id="seamart-dashboard-header-sticky-only">
+/* Dashboard only: pin the normal SeaMart header on tablet landscape.
+   This selector is inactive on the cashier/POS page and on phones. */
+@media screen and (min-width:701px) and (max-width:1100px) {
+  body.seamart-dashboard .main > .topbar {
+    position:fixed!important;
+    top:0!important;
+    left:0!important;
+    right:0!important;
+    width:100%!important;
+    height:64px!important;
+    min-height:64px!important;
+    box-sizing:border-box!important;
+    z-index:10000!important;
+    background:#fff!important;
+  }
+  body.seamart-dashboard .main {
+    padding-top:64px!important;
+  }
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -7375,7 +7397,7 @@ function closeMobileMenu(){document.body.classList.remove('mobile-menu-open')}
 function toggleAppLauncher(){const el=document.getElementById("appLauncherBackdrop");if(el)el.classList.toggle("open")}function closeAppLauncher(){document.getElementById("appLauncherBackdrop")?.classList.remove("open")}function openAppPage(p){const routes=["dashboard","kasir","produk","ubahbarang","stok","supplier","penjualan","akun","aruskas","pengaturan","pesanan"];if(!routes.includes(p)){alert("Menu SeaMart tidak ditemukan.");return}closeAppLauncher();page(p)}
 function showSeaMartConfirm(message,onConfirm,title='Konfirmasi'){const root=document.getElementById('modalroot');if(!root)return;root.innerHTML=`<div class="modalback" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="smConfirmTitle" style="width:min(420px,100%);padding:0!important;overflow:hidden"><header style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;background:#0868bd;color:#fff"><h2 id="smConfirmTitle" style="margin:0!important;color:#fff!important;font-size:19px!important">${esc(title)}</h2><span aria-hidden="true" style="font-size:22px">ⓘ</span></header><div style="padding:20px;color:#33485d;font-size:15px;line-height:1.6">${esc(message)}</div><div class="actions" style="padding:0 20px 20px;margin:0"><button type="button" class="btn-light" onclick="closeModal()">Batal</button><button type="button" class="btn-primary" id="smConfirmAccept">Oke</button></div></section></div>`;document.getElementById('smConfirmAccept')?.addEventListener('click',()=>{closeModal();onConfirm?.();});}
 function exitPosToMenu(){if(currentUser&&String(currentUser.role||'').toLowerCase()==='kasir'&&!currentShift()){showSeaMartConfirm('Sesi kasir sudah ditutup. Keluar dari akun sekarang?',()=>logout(),'Keluar dari Akun');return;}const target=window.seamartLastPage&&window.seamartLastPage!=='kasir'?window.seamartLastPage:'dashboard';page(target);}
-function page(p){if(!currentUser){showLogin();return}if(currentUser.role==='kasir'&&p!=='kasir'){alert('Akun kasir hanya dapat membuka menu Kasir.');return}if(p==='kasir'&&!currentShift()){window.seamartPendingCashierOpen=true;toggleCashierShift();return}if(p==='kasir'&&window.seamartCurrentPage!=='kasir')window.seamartLastPage=window.seamartCurrentPage||'dashboard';window.seamartCurrentPage=p;document.body.classList.toggle('seamart-pos-fullscreen',p==='kasir');document.querySelector('.app')?.classList.toggle('odoo-inventory',['produk','stok','supplier'].includes(p));document.querySelectorAll('[data-invnav]').forEach(b=>b.classList.toggle('active',b.dataset.invnav===({dashboard:'overview',stok:'operations',produk:'products',penjualan:'reporting',pengaturan:'configuration'}[p])));if(p==='kasir'&&!requireOpenShift())return;document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.getElementById('crumb').textContent=({dashboard:'Dashboard',kasir:'Kasir / Point of Sale',produk:'MASTER BARANG',stok:'Stok & Mutasi',supplier:'Data Supplier',penjualan:'Laporan Penjualan',pengaturan:'Pengaturan & Data',akun:'Daftar Akun (COA)', aruskas:'Arus Kas',pesanan:'Pesanan Online'})[p];({dashboard:dashboard,kasir:pos,produk:products,ubahbarang:editProductsPage,stok:stock,supplier:suppliersPage,penjualan:sales,pengaturan:settings,akun:accounts, aruskas:cashFlowPage,pesanan:onlineOrdersPage}[p])()}
+function page(p){if(!currentUser){showLogin();return}if(currentUser.role==='kasir'&&p!=='kasir'){alert('Akun kasir hanya dapat membuka menu Kasir.');return}if(p==='kasir'&&!currentShift()){window.seamartPendingCashierOpen=true;toggleCashierShift();return}if(p==='kasir'&&window.seamartCurrentPage!=='kasir')window.seamartLastPage=window.seamartCurrentPage||'dashboard';window.seamartCurrentPage=p;document.body.classList.toggle('seamart-pos-fullscreen',p==='kasir');document.body.classList.toggle('seamart-dashboard',p==='dashboard');document.querySelector('.app')?.classList.toggle('odoo-inventory',['produk','stok','supplier'].includes(p));document.querySelectorAll('[data-invnav]').forEach(b=>b.classList.toggle('active',b.dataset.invnav===({dashboard:'overview',stok:'operations',produk:'products',penjualan:'reporting',pengaturan:'configuration'}[p])));if(p==='kasir'&&!requireOpenShift())return;document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.getElementById('crumb').textContent=({dashboard:'Dashboard',kasir:'Kasir / Point of Sale',produk:'MASTER BARANG',stok:'Stok & Mutasi',supplier:'Data Supplier',penjualan:'Laporan Penjualan',pengaturan:'Pengaturan & Data',akun:'Daftar Akun (COA)', aruskas:'Arus Kas',pesanan:'Pesanan Online'})[p];({dashboard:dashboard,kasir:pos,produk:products,ubahbarang:editProductsPage,stok:stock,supplier:suppliersPage,penjualan:sales,pengaturan:settings,akun:accounts, aruskas:cashFlowPage,pesanan:onlineOrdersPage}[p])()}
 document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{page(b.dataset.page);closeMobileMenu()});
 let seamartLastPage='dashboard';
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.page!=='kasir')seamartLastPage=b.dataset.page;}));
