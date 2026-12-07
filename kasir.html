@@ -2,7 +2,7 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="seamart-build" content="20261207-tablet-search-scan-v1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="seamart-build" content="20261208-supabase-login-cdn-v1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SeaMart POS — Web</title>
 <style>
 :root{--ink:#20252b;--muted:#77808b;--line:#e8ebef;--bg:#f5f7f9;--green:#16845b;--green2:#e8f5ef;--nav:#202a34;--white:#fff;--shadow:0 5px 22px #17212b0b}
@@ -7155,7 +7155,38 @@ body:not(.seamart-pos-fullscreen) > .app > .main > header.topbar {
 </div>
 <div id="modalroot"></div><div id="loginroot"></div>
 <input id="csvfile" type="file" accept=".csv,text/csv" class="hidden">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" crossorigin="anonymous" onerror="(function(){var fallback=document.createElement('script');fallback.src='https://unpkg.com/@supabase/supabase-js@2';fallback.crossOrigin='anonymous';fallback.onerror=function(){var status=document.getElementById('cloudLoginError');if(status)status.textContent='Pustaka login gagal dimuat. Periksa koneksi internet lalu muat ulang halaman.';};document.head.appendChild(fallback);})()"></script>
+<script>
+(function(){
+  var version='2.120.0';
+  var urls=[
+    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@'+version,
+    'https://unpkg.com/@supabase/supabase-js@'+version
+  ];
+  function showFailure(){
+    var status=document.getElementById('cloudLoginError');
+    if(status)status.textContent='Pustaka login Supabase gagal dimuat dari CDN. Periksa koneksi internet lalu muat ulang halaman.';
+    window.__seamartSupabaseLoadError=true;
+  }
+  function load(index){
+    if(window.supabase&&typeof window.supabase.createClient==='function')return;
+    if(index>=urls.length){showFailure();return;}
+    var script=document.createElement('script');
+    script.src=urls[index];
+    script.crossOrigin='anonymous';
+    script.onload=function(){
+      if(window.supabase&&typeof window.supabase.createClient==='function'){
+        window.__seamartSupabaseReady=true;
+      }else{
+        script.remove();
+        load(index+1);
+      }
+    };
+    script.onerror=function(){script.remove();load(index+1);};
+    document.head.appendChild(script);
+  }
+  load(0);
+})();
+</script>
 <script>
 const KEY='seamart_web_preview_v1';
 let db=load(),cart=[];
