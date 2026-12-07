@@ -6766,6 +6766,36 @@ body:not(.seamart-pos-fullscreen) > .app > .main > header.topbar {
   }
 }
 </style>
+<style id="seamart-header-actions-right-v2">
+/* Header actions are grouped on the right on every non-cashier workspace. AD is last. */
+.main>header.topbar{display:flex!important;align-items:center!important;justify-content:space-between!important}
+.main>header.topbar>.topbar-left{flex:1 1 auto!important;min-width:0!important}
+.main>header.topbar>.user{display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ flex:0 0 auto!important;min-width:0!important;gap:8px!important;margin-left:auto!important;flex-wrap:nowrap!important}
+.main>header.topbar>.user>#seamartRefreshBtn{display:inline-flex!important;order:1!important;position:static!important;
+ flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;
+ align-items:center!important;justify-content:center!important;margin:0!important;padding:0!important}
+.main>header.topbar>.user>.sm-live-search{display:grid!important;order:2!important;flex:0 0 40px!important;
+ width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important}
+.main>header.topbar>.user>.sm-order-notify-wrap{display:inline-flex!important;order:3!important;flex:0 0 40px!important;
+ width:40px!important;min-width:40px!important}
+.main>header.topbar>.user>.sm-order-notify-wrap>#smOrderNotifyBtn{display:grid!important;width:40px!important;
+ min-width:40px!important;height:40px!important;min-height:40px!important}
+.main>header.topbar>.user>#mobileCartTrigger{order:4!important}
+.main>header.topbar>.user>#sessionAvatar{order:5!important}
+.main>header.topbar>.user>.sm-admin-menu-wrap{display:inline-flex!important;order:6!important;flex:0 0 auto!important;margin-left:2px!important}
+.main>header.topbar>.user>.sm-admin-menu-wrap>.sm-admin-shortcut{white-space:nowrap!important}
+.main>header.topbar>.user>#seamartRefreshStatus,
+.main>header.topbar>.user>#sessionUser{display:none!important}
+@media(max-width:760px){
+ .main>header.topbar>.user{gap:4px!important}
+ .main>header.topbar>.user>#seamartRefreshBtn,
+ .main>header.topbar>.user>.sm-live-search,
+ .main>header.topbar>.user>.sm-order-notify-wrap,
+ .main>header.topbar>.user>.sm-order-notify-wrap>#smOrderNotifyBtn{flex-basis:34px!important;width:34px!important;min-width:34px!important;height:36px!important;min-height:36px!important}
+ .main>header.topbar>.user>.sm-admin-menu-wrap>.sm-admin-shortcut{height:36px!important;min-height:36px!important;padding:0 7px!important}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -9712,23 +9742,27 @@ function settings(){document.getElementById('view').innerHTML=`<div class="pageh
 const initialShiftAction=document.getElementById('shiftAction');if(initialShiftAction)initialShiftAction.style.display='none';showLogin();
 if(!document.getElementById('view').innerHTML.trim()){document.getElementById('view').innerHTML='<div class="panel"><h3>Dashboard belum tampil</h3><p class="muted">Aplikasi berhasil dibuka, tetapi isi dashboard belum dirender. Silakan kirim screenshot pesan ini.</p></div>';}
 
-// Place Refresh directly beside Menu on desktop; restore original mobile layout.
+// Keep all header actions grouped on the right; AD is always the last control.
 (function(){
- function placeSeaMartRefresh(){
-  const left=document.querySelector('.topbar-left'),user=document.querySelector('.topbar .user');
-  const menu=left?.querySelector('.mobile-menu-btn'),crumb=left?.querySelector('.crumb');
-  const refresh=document.getElementById('seamartRefreshBtn'),status=document.getElementById('seamartRefreshStatus');
-  if(!left||!user||!menu||!refresh||!status)return;
-  if(window.matchMedia('(min-width:1101px)').matches){
-   left.insertBefore(refresh,crumb||null);
-   left.insertBefore(status,crumb||null);
-  }else{
-   user.insertBefore(refresh,document.getElementById('sessionUser')||null);
-   user.insertBefore(status,document.getElementById('sessionUser')||null);
-  }
+ function arrangeSeaMartHeaderActions(){
+  const user=document.querySelector('.main > header.topbar > .user');
+  if(!user)return;
+  const refresh=document.getElementById('seamartRefreshBtn');
+  const status=document.getElementById('seamartRefreshStatus');
+  const session=document.getElementById('sessionUser');
+  const search=user.querySelector('.sm-live-search');
+  const bell=user.querySelector('.sm-order-notify-wrap');
+  const cart=document.getElementById('mobileCartTrigger');
+  const avatar=document.getElementById('sessionAvatar');
+  const admin=user.querySelector('.sm-admin-menu-wrap');
+  [refresh,search,bell,cart,avatar,admin].forEach(function(el){if(el)user.appendChild(el);});
+  if(status)status.hidden=true;
+  if(session)session.hidden=true;
  }
- placeSeaMartRefresh();
- window.addEventListener('resize',placeSeaMartRefresh);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrangeSeaMartHeaderActions,{once:true});
+ else arrangeSeaMartHeaderActions();
+ window.addEventListener('load',arrangeSeaMartHeaderActions,{once:true});
+ window.addEventListener('resize',arrangeSeaMartHeaderActions);
 })();
 restoreSeaMartSession();
 </script>
