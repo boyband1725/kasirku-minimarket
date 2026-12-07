@@ -6321,6 +6321,54 @@ html body #loginroot .login-footnote{margin:14px 0 0!important;padding-top:11px!
 @media screen and (min-width:901px){
  html body #modalroot .modal.odoo-product-modal{width:min(980px,94vw)!important;max-width:980px!important;max-height:92vh!important;border-radius:12px!important}
 }
+
+/* FINAL REFINEMENT: centered compact detail panel, not full-screen */
+@media screen and (max-width:900px){
+ html body #modalroot .modalback.odoo-product-back{
+  position:fixed!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
+  padding:12px!important;overflow:hidden!important;background:rgba(22,35,50,.34)!important;
+ }
+ html body #modalroot .modal.odoo-product-modal{
+  display:flex!important;flex-direction:column!important;flex:0 1 auto!important;
+  width: min(92vw, 520px)!important;max-width:min(92vw,520px)!important;min-width:0!important;
+  height:auto!important;max-height:82dvh!important;min-height:0!important;
+  margin:auto!important;padding:0!important;overflow:hidden!important;
+  border:1px solid #e2e8ef!important;border-radius:15px!important;box-shadow:0 12px 36px rgba(20,35,55,.18)!important;background:#fff!important;
+ }
+ html body #modalroot .odoo-product-top{
+  flex:0 0 auto!important;min-height:48px!important;padding:8px 12px!important;gap:7px!important;
+ }
+ html body #modalroot .odoo-product-top h2{font-size:15px!important;line-height:1.2!important;gap:6px!important}
+ html body #modalroot .odoo-product-title-icon{width:24px!important;height:24px!important;flex-basis:24px!important}
+ html body #modalroot .mobile-product-close{width:30px!important;height:30px!important;flex-basis:30px!important;font-size:19px!important}
+ html body #modalroot .odoo-product-scroll{
+  flex:1 1 auto!important;min-height:0!important;max-height:none!important;
+  padding:0 12px!important;overflow-y:auto!important;overflow-x:hidden!important;
+ }
+ html body #modalroot .odoo-product-tabs{margin:0 -12px 8px!important;padding:0 6px!important}
+ html body #modalroot .odoo-product-tabs button{min-height:42px!important;padding:4px 2px!important;font-size:10px!important}
+ html body #modalroot .odoo-product-tabs .sm-tab-icon{font-size:14px!important;margin-bottom:2px!important}
+ html body #modalroot .odoo-section-title{font-size:13px!important;margin:7px 0!important;padding-bottom:6px!important}
+ html body #modalroot .odoo-general-grid .odoo-form-grid{gap:6px!important}
+ html body #modalroot .odoo-form-grid label{font-size:11px!important;gap:3px!important}
+ html body #modalroot .odoo-form-grid .field{
+  height:34px!important;min-height:34px!important;padding:5px 9px!important;
+  border-radius:7px!important;font-size:12px!important;
+ }
+ html body #modalroot .odoo-active-label{padding:3px 0!important;font-size:11px!important}
+ html body #modalroot .odoo-product-footer.sm-compact-actions{
+  flex:0 0 auto!important;padding:7px 10px calc(7px + env(safe-area-inset-bottom))!important;
+ }
+ html body #modalroot .odoo-product-footer.sm-compact-actions>div{gap:6px!important}
+ html body #modalroot .odoo-product-footer.sm-compact-actions button{
+  height:34px!important;min-height:34px!important;font-size:11px!important;border-radius:7px!important;
+ }
+}
+@media screen and (max-width:380px){
+ html body #modalroot .modal.odoo-product-modal{width:94vw!important;max-width:94vw!important;max-height:84dvh!important}
+ html body #modalroot .odoo-product-scroll{padding-left:10px!important;padding-right:10px!important}
+}
 </style>
 </head>
 <body>
