@@ -4322,6 +4322,16 @@ body.seamart-pos-fullscreen .odoo-scan-hint{display:none!important}
  }
 }
 
+
+/* Header refresh control: compact icon beside SeaMart brand on mobile and desktop */
+.seamart-header-refresh{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;margin:0 0 0 2px!important;border:1px solid #d8e5f1!important;border-radius:11px!important;background:#fff!important;color:#1264a3!important;box-shadow:0 2px 8px #173b5c10!important}
+.seamart-header-refresh svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.seamart-header-refresh:disabled{opacity:.55;cursor:wait}
+.seamart-header-refresh.is-loading svg{animation:seamartRefreshSpin .8s linear infinite}
+@keyframes seamartRefreshSpin{to{transform:rotate(360deg)}}
+@media(max-width:1100px){.topbar-left{gap:8px!important;flex:1 1 auto!important;min-width:0!important}.topbar-left .mobile-brand{flex:0 1 auto!important;min-width:0!important}.topbar-left .mobile-brand strong{white-space:nowrap!important}.seamart-header-refresh{flex:0 0 38px!important;width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;margin-left:auto!important}.topbar .user{flex:0 0 auto!important;min-width:0!important}.topbar .user #seamartRefreshStatus{display:none!important}}
+@media(max-width:520px){.topbar{flex-wrap:nowrap!important;justify-content:space-between!important}.topbar-left{gap:7px!important}.topbar-left .mobile-brand{gap:4px!important}.topbar-left .mobile-brand strong{font-size:18px!important}.topbar-left .mobile-brand>span:last-child{font-size:9px!important}.seamart-header-refresh{width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;flex-basis:36px!important}.topbar .user{gap:4px!important}.topbar .user .sm-live-search,.topbar .user .sm-admin-shortcut{flex-shrink:0!important}}
+
 </style>
 <script>
 window.__seamartRuntimeError = '';
@@ -6468,7 +6478,7 @@ html body #loginroot .login-footnote{margin:14px 0 0!important;padding-top:11px!
  <div class="sidefoot">SeaMart POS · Web Preview</div>
 </aside>
 <main class="main">
- <header class="topbar"><div class="topbar-left"><button class="mobile-menu-btn" type="button" onclick="toggleAppLauncher()" aria-label="Buka daftar menu">☰ Menu</button><div class="mobile-brand" aria-label="SeaMart POS"><span class="mobile-brand-icon">🛒</span><strong>SeaMart</strong><span>POS</span></div><div class="crumb" id="crumb">Dashboard</div></div><div class="user"><button type="button" class="btn-light" id="seamartRefreshBtn" onclick="refreshSeaMartNow()" title="Ambil data terbaru tanpa memuat ulang halaman">↻ Refresh</button><span id="seamartRefreshStatus" aria-live="polite">Siap</span><span id="sessionUser">Belum login</span><button type="button" class="sm-live-search" aria-label="Cari" title="Cari" onclick="openSeaMartGlobalSearch()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><div class="sm-admin-menu-wrap">
+ <header class="topbar"><div class="topbar-left"><button class="mobile-menu-btn" type="button" onclick="toggleAppLauncher()" aria-label="Buka daftar menu">☰ Menu</button><div class="mobile-brand" aria-label="SeaMart POS"><span class="mobile-brand-icon">🛒</span><strong>SeaMart</strong><span>POS</span></div><button type="button" class="seamart-header-refresh" id="seamartRefreshBtn" onclick="refreshSeaMartNow()" aria-label="Refresh data" title="Ambil data terbaru dari cloud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg></button><div class="crumb" id="crumb">Dashboard</div></div><div class="user"><span id="seamartRefreshStatus" aria-live="polite">Siap</span><span id="sessionUser">Belum login</span><button type="button" class="sm-live-search" aria-label="Cari" title="Cari" onclick="openSeaMartGlobalSearch()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button><div class="sm-admin-menu-wrap">
 <button type="button" class="sm-admin-shortcut" aria-label="Menu admin" aria-expanded="false" title="Akun administrator" onclick="event.preventDefault();event.stopPropagation();toggleSeaMartAdminMenu(event)"><span class="sm-admin-user-icon">♙</span><span>AD</span><span class="sm-admin-chevron">⌄</span></button>
 <div class="sm-admin-menu-panel" id="smAdminMenuPanel" hidden>
 <div class="sm-admin-menu-name"><small>Nama admin login</small><strong id="smAdminLoggedName">Admin</strong></div>
@@ -6666,6 +6676,7 @@ async function refreshSeaMartNow(){
   save();
   if(window.seamartCurrentPage==='kasir'){renderPosProducts();renderCart();}
   else if(window.seamartCurrentPage==='dashboard'){dashboard();}
+  else if(window.seamartCurrentPage==='penjualan'){sales();}
   if(status)status.textContent=warnings.length?'Refresh sebagian · '+warnings.join(', '):'Terakhir: '+new Date().toLocaleTimeString('id-ID');
  }catch(e){console.error('Refresh SeaMart gagal pada tahap '+refreshPhase+':',e);if(status)status.textContent='Gagal: '+refreshPhase;const message=e?.message||String(e);if(refreshPhase==='mengambil master barang'&&/Supabase|fetch|network/i.test(message)){alert('Refresh belum berhasil mengambil master barang dari cloud.\\n\\nPeriksa koneksi internet dan akses Supabase, kemudian tekan Refresh lagi. Data lokal, foto, dan transaksi tidak dihapus.');}else{const detail=(e&&e.stack)?String(e.stack).split('\\n').slice(0,5).join('\\n'):message;alert('Refresh gagal pada tahap: '+refreshPhase+'\\n'+message+'\\n\\nDetail: '+detail);}}
  finally{window.seamartRefreshBusy=false;if(button){button.disabled=false;button.textContent='↻ Refresh';}}
