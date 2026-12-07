@@ -7157,14 +7157,17 @@ body:not(.seamart-pos-fullscreen) > .app > .main > header.topbar {
 <input id="csvfile" type="file" accept=".csv,text/csv" class="hidden">
 <script>
 (function () {
-  // Android WebView uses UNPKG; regular browsers keep jsDelivr.
-  // document.write keeps this dependency parser-blocking so app code cannot
-  // run before the Supabase global has finished loading.
-  var isAndroid = new URLSearchParams(window.location.search).get('seamartPlatform') === 'android';
+  // Detect Android by both the app query flag and the native WebView user agent.
+  // The query flag can be lost by domain/CDN redirects, while the Android WebView
+  // user agent remains available on the final login page.
+  // Keep this parser-blocking so the Supabase global exists before app code runs.
+  var queryPlatform = new URLSearchParams(window.location.search).get('seamartPlatform');
+  var ua = navigator.userAgent || '';
+  var isAndroid = queryPlatform === 'android' || /Android/i.test(ua);
   var src = isAndroid
     ? 'https://unpkg.com/@supabase/supabase-js@2.119.2'
     : 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2';
-  document.write('<script src="' + src + '" crossorigin="anonymous"><\/script>');
+  document.write('<script src="' + src + '" crossorigin="anonymous"><\\/script>');
 })();
 </script>
 <script>
