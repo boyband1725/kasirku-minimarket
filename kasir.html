@@ -6575,6 +6575,18 @@ html body #loginroot .login-footnote{margin:14px 0 0!important;padding-top:11px!
 }
 </style>
 
+
+<style id="seamart-admin-button-rightmost-v1">
+/* Tablet and desktop only: move AD to the far-right end of the header. */
+@media screen and (min-width: 701px) {
+  body > .app > .main > header.topbar > .user > .sm-admin-menu-wrap {
+    order: 99 !important;
+    margin-left: auto !important;
+    flex: 0 0 auto !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="app">
