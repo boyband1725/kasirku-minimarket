@@ -6506,6 +6506,31 @@ html body #loginroot .login-footnote{margin:14px 0 0!important;padding-top:11px!
   body:has(#odooPosLayout) .odoo-checkout{min-height:46px!important;border-radius:9px!important;font-weight:800!important}
 }
 </style>
+
+<style id="seamart-tablet-cart-hide-exact">
+/* Tablet/desktop cart cleanup. Mobile viewport is untouched. */
+@media screen and (min-width: 700px) {
+  body:has(#odooPosLayout) #odooOrderPanel .odoo-order-body > .desktop-total-card,
+  body:has(#odooPosLayout) #odooOrderPanel .odoo-order-body > .ref-quick-cash,
+  body:has(#odooPosLayout) #odooOrderPanel .odoo-order-body > .totalrow.grand {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  body:has(#odooPosLayout) #odooOrderPanel #checkoutBtn {
+    font-size: 0 !important;
+  }
+  body:has(#odooPosLayout) #odooOrderPanel #checkoutBtn::after {
+    content: "Bayar →";
+    font-size: 15px;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="app">
