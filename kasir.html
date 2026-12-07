@@ -6506,18 +6506,6 @@ html body #loginroot .login-footnote{margin:14px 0 0!important;padding-top:11px!
   body:has(#odooPosLayout) .odoo-checkout{min-height:46px!important;border-radius:9px!important;font-weight:800!important}
 }
 </style>
-
-<style id="seamart-tablet-cart-cleanup-live">
-/* Tablet/PC only: show Subtotal as the only amount summary; keep HP unchanged. */
-@media screen and (min-width: 701px) {
-  #view #odooPosLayout .desktop-total-card,
-  #view #odooPosLayout .ref-quick-cash,
-  #view #odooPosLayout .totalrow.grand {
-    display: none !important;
-  }
-}
-</style>
-
 </head>
 <body>
 <div class="app">
@@ -8136,62 +8124,7 @@ if(seamartStickyShell&&seamartCatalogToolbar&&window.matchMedia('(max-width:700p
  window.addEventListener('resize',syncSeamartHeaderSpace,{passive:true});
  if(window.ResizeObserver){new ResizeObserver(syncSeamartHeaderSpace).observe(seamartStickyShell)}
  if(window.visualViewport)window.visualViewport.addEventListener('resize',syncSeamartHeaderSpace,{passive:true});
-}updateShiftButton();window.posCategoriesHidden=localStorage.getItem('seamart_pos_categories_hidden')==='1';document.getElementById('odooPosLayout').classList.toggle('categories-hidden',window.posCategoriesHidden);document.getElementById('odooCategoryPanel').classList.toggle('categories-collapsed',window.posCategoriesHidden);updatePosCategoryToggle();renderPosProducts();renderCart();startPosClock();let search=document.getElementById('possearch');search.oninput=()=>renderPosProducts();
-let scanner=document.getElementById('posbarcode'),productSearch=document.getElementById('possearch');
-const normalizeScannedCode=value=>{
- let v=String(value??'').replace(/[\\r\\n\\t]/g,'').trim();
- // Some scanner profiles prepend an AIM symbology identifier, e.g. ]C1 or ]E0.
- v=v.replace(/^\\][A-Za-z]\\d/,'').replace(/\\s+/g,'').toLocaleLowerCase('id-ID');
- return v;
-};
-const barcodeCandidates=p=>[p.barcode,p.kode,p.code,p.default_code,p.ean,p.ean13,p.upc,p.bar_code]
- .filter(v=>v!==undefined&&v!==null&&String(v).trim()!=='')
- .map(normalizeScannedCode);
-const scanCodesEqual=(a,b)=>{
- if(!a||!b)return false;
- if(a===b)return true;
- // Numeric barcodes sometimes lose leading zeroes when imported as numbers.
- if(/^\\d+$/.test(a)&&/^\\d+$/.test(b))return a.replace(/^0+(?=\\d)/,'')===b.replace(/^0+(?=\\d)/,'');
- return false;
-};
-scanner.oninput=()=>{if(productSearch){productSearch.value=scanner.value;renderPosProducts()}};
-scanner.onkeydown=e=>{
- if(e.key!=='Enter')return;
- e.preventDefault();
- const raw=String(e.target.value??'').replace(/[\\r\\n\\t]/g,'').trim();
- const norm=normalizeScannedCode(raw);
- if(!norm)return;
- const active=db.products.filter(x=>x.active!==false);
- const p=active.find(x=>barcodeCandidates(x).some(code=>scanCodesEqual(code,norm)))
-  ||active.find(x=>[x.nama,x.kode,x.barcode].some(v=>normalizeScannedCode(v)===norm));
- // Tablet touch devices must use the cashier flow (scan adds the item); desktop PC
- // keeps the safer "show result, then press Tambah" workflow.
- const isDesktopPC=!!(window.matchMedia&&window.matchMedia('(min-width:1101px)').matches
-  &&window.matchMedia('(any-pointer:fine)').matches
-  &&!window.matchMedia('(any-pointer:coarse)').matches);
- if(productSearch)productSearch.value=raw;
- if(isDesktopPC){
-  renderPosProducts();
-  const row=p?document.querySelector('#posproducts [data-pos-product="'+CSS.escape(String(p.id))+'"]'):null;
-  const addButton=row?.querySelector('[data-pos-action="add"]');
-  if(addButton){addButton.focus();e.target.value='';}
-  else{alert('Produk dengan barcode/kode '+raw+' tidak ditemukan pada barang aktif.');e.target.select();}
-  return;
- }
- if(p){
-  addCart(p.id);
-  e.target.value='';
-  if(productSearch)productSearch.value='';
-  renderPosProducts();
-  scanner.focus();
- }else{
-  renderPosProducts();
-  alert('Barcode '+raw+' tidak cocok dengan barcode atau kode barang aktif. Periksa data barcode di Master Barang.');
-  e.target.select();
-  scanner.focus();
- }
-};
-let posClockTimer=null;function startPosClock(){if(posClockTimer)clearInterval(posClockTimer);const tick=()=>{const now=new Date(),time=document.getElementById('posClockTime'),date=document.getElementById('posClockDate'),zone='Asia/Jakarta',fmt=(opts)=>new Intl.DateTimeFormat('id-ID',{timeZone:zone,...opts}).format(now),clock=fmt({hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}),day=fmt({weekday:'short',day:'2-digit',month:'short',year:'numeric'}),stamp=day+' • '+clock+' WIB';if(time)time.textContent=clock;if(date)date.textContent=stamp;document.querySelectorAll('.sagara-ticker-clock').forEach(el=>el.textContent=stamp)};tick();posClockTimer=setInterval(tick,1000);}
+}updateShiftButton();window.posCategoriesHidden=localStorage.getItem('seamart_pos_categories_hidden')==='1';document.getElementById('odooPosLayout').classList.toggle('categories-hidden',window.posCategoriesHidden);document.getElementById('odooCategoryPanel').classList.toggle('categories-collapsed',window.posCategoriesHidden);updatePosCategoryToggle();renderPosProducts();renderCart();startPosClock();let search=document.getElementById('possearch');search.oninput=()=>renderPosProducts();let scanner=document.getElementById('posbarcode'),productSearch=document.getElementById('possearch');scanner.oninput=()=>{if(productSearch){productSearch.value=scanner.value;renderPosProducts()}};scanner.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const raw=e.target.value.trim(),norm=normalizePosSearchValue(raw);if(!norm)return;const active=db.products.filter(x=>x.active!==false),desktopList=window.matchMedia&&window.matchMedia('(min-width:1101px)').matches;let p=active.find(x=>String(x.barcode||'').trim()===raw||String(x.kode||'').trim()===raw);if(!p){const exact=active.filter(x=>normalizePosSearchValue(x.nama)===norm);if(exact.length===1)p=exact[0]}if(desktopList){/* PC: barcode scan/search only displays the matching product in Input Barang. Cashier adds it deliberately with the Tambah button. */if(productSearch)productSearch.value=raw;renderPosProducts();const row=p?document.querySelector('#posproducts [data-pos-product="'+CSS.escape(String(p.id))+'"]'):document.querySelector('#posproducts [data-pos-product]');const addButton=row?.querySelector('[data-pos-action="add"]');if(addButton)addButton.focus();else if(!p&&!document.querySelector('#posproducts [data-pos-product]')){alert('Produk dengan nama, kode, atau barcode tersebut tidak ditemukan.');e.target.select()}return;}if(p){addCart(p.id);e.target.value='';if(productSearch)productSearch.value='';renderPosProducts();scanner.focus()}else{if(productSearch)productSearch.value=raw;renderPosProducts();const matches=active.filter(x=>normalizePosSearchValue([x.nama,x.kode,x.barcode].join(' ')).includes(norm));if(!matches.length){alert('Produk dengan nama, kode, atau barcode tersebut tidak ditemukan.');e.target.select()}else{const first=document.querySelector('#posproducts .odoo-product');if(first)first.focus()}}}};}let posClockTimer=null;function startPosClock(){if(posClockTimer)clearInterval(posClockTimer);const tick=()=>{const now=new Date(),time=document.getElementById('posClockTime'),date=document.getElementById('posClockDate'),zone='Asia/Jakarta',fmt=(opts)=>new Intl.DateTimeFormat('id-ID',{timeZone:zone,...opts}).format(now),clock=fmt({hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}),day=fmt({weekday:'short',day:'2-digit',month:'short',year:'numeric'}),stamp=day+' • '+clock+' WIB';if(time)time.textContent=clock;if(date)date.textContent=stamp;document.querySelectorAll('.sagara-ticker-clock').forEach(el=>el.textContent=stamp)};tick();posClockTimer=setInterval(tick,1000);}
 function updatePosCategoryToggle(){const b=document.getElementById('togglePosCategories');const panel=document.getElementById('odooCategoryPanel');const hidden=!!(panel&&panel.classList.contains('categories-collapsed'));if(b){b.textContent=hidden?'Tampilkan':'Sembunyikan';b.setAttribute('aria-expanded',hidden?'false':'true');b.setAttribute('title',hidden?'Tampilkan kategori produk':'Sembunyikan kategori produk');}}
 function togglePosCategories(){const panel=document.getElementById('odooCategoryPanel');if(!panel)return;panel.classList.toggle('categories-collapsed');localStorage.setItem('seamart_pos_categories_hidden',panel.classList.contains('categories-collapsed')?'1':'0');updatePosCategoryToggle();}
 function normalizePosSearchValue(v){const raw=String(v??'').toLocaleLowerCase('id-ID').trim();return raw.replace(/\d+/g,n=>n.replace(/^0+(?=\d)/,''));}
@@ -15493,25 +15426,4 @@ html.sm-keyboard-open #modalroot .odoo-product-scroll{scroll-padding-bottom:180p
  }
 }
 </style>
-
-<script id="seamart-tablet-pay-label-live">
-(function(){
-  function updateTabletPayLabel(){
-    var isTabletOrPC=window.matchMedia && window.matchMedia('(min-width: 701px)').matches;
-    var button=document.getElementById('checkoutBtn');
-    if(!button) return;
-    var label=isTabletOrPC?'Bayar →':(function(){
-      var total=document.getElementById('grandtotal');
-      return 'Bayar '+(total?total.textContent:'Rp 0')+' →';
-    })();
-    if(button.textContent.trim()!==label) button.textContent=label;
-  }
-  updateTabletPayLabel();
-  if(document.body && window.MutationObserver){
-    new MutationObserver(updateTabletPayLabel).observe(document.body,{childList:true,subtree:true,characterData:true});
-  }
-  window.addEventListener('resize',updateTabletPayLabel,{passive:true});
-})();
-</script>
-
 </body></html>
