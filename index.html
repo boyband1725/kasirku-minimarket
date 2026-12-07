@@ -7082,6 +7082,16 @@ html body #appLauncherBackdrop .launcher-row:hover,html body #appLauncherBackdro
 }
 </style>
 
+
+<style id="seamart-mobile-cashier-hide-blue-header-v1">
+/* HP saja: sembunyikan header navigasi biru hanya saat halaman Kasir aktif. */
+@media screen and (max-width:600px){
+  body:has(#view .odoo-pos-layout) .topbar{
+    display:none!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="app">
