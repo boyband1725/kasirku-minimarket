@@ -8698,20 +8698,6 @@ async function printReceiptNow(id,isCopy=false){
     const logoAt=paperHtml.indexOf(logoSrc);
     if(logoAt>=0)paperHtml=paperHtml.slice(0,logoAt)+'data:image/png;base64,'+thermalLogoBase64+paperHtml.slice(logoAt+logoSrc.length);
     const printHtml='<!doctype html><html><head><meta charset="utf-8"><title>Cetak Struk</title><style>@page{size:58mm auto;margin:2mm}*{box-sizing:border-box}html,body{width:100%;margin:0;padding:0}body{font:13px/1.45 Arial,sans-serif;font-weight:600;letter-spacing:.12px;color:#000;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}.paper{width:100%;max-width:54mm;margin:0 auto;padding:0 1mm;overflow:visible}.sm-receipt-brand{display:block;width:100%;max-width:100%;margin:0 auto 3mm;text-align:center;overflow:visible}.sm-receipt-brand img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;margin:0 auto}.sm-receipt-brand svg{display:block;width:100%;height:auto;max-width:100%}.sm-receipt-paper img{max-width:100%;height:auto;object-fit:contain}.sm-receipt-detail,.sm-receipt-total{display:flex;justify-content:space-between;gap:4px;margin:7px 0}.sm-receipt-item{margin:9px 0}.sm-receipt-name{font-weight:800;overflow-wrap:anywhere;color:#000}.sm-receipt-detail{font-weight:600;color:#000}.sm-receipt-total{font-weight:900;color:#000}.sm-receipt-thanks{text-align:center}hr{border:0;border-top:1px dashed #777}</style></head><body><article class="paper">'+copy+(paper?paperHtml:"")+'</article>
-<style id="seamart-refresh-icon-only-final">
-/* Header: show refresh control as icon only, preserving refreshSeaMartNow() */
-.topbar #seamartRefreshBtn{
- display:inline-flex!important;align-items:center!important;justify-content:center!important;
- box-sizing:border-box!important;flex:0 0 40px!important;width:40px!important;
- min-width:40px!important;max-width:40px!important;height:40px!important;min-height:40px!important;
- padding:0!important;gap:0!important;font-size:0!important;line-height:0!important;
- white-space:nowrap!important;overflow:hidden!important;
-}
-.topbar #seamartRefreshBtn svg{display:block!important;width:22px!important;height:22px!important;flex:0 0 22px!important}
-.topbar #seamartRefreshBtn::before,.topbar #seamartRefreshBtn::after{content:none!important;display:none!important}
-.topbar #seamartRefreshStatus{display:none!important}
-</style>
-
 </body></html>';
    w.document.open();w.document.write(printHtml);w.document.close();w.focus();w.print();const b=document.getElementById('smPrintAgainBtn');if(b){b.textContent='Cetak Lagi';b.dataset.copy='1';}return;
   }
@@ -15770,4 +15756,12 @@ html.sm-keyboard-open #modalroot .odoo-product-scroll{scroll-padding-bottom:180p
 })();
 </script>
 
+
+<style id="seamart-refresh-icon-only-final">
+/* Header: show refresh control as icon only, preserving refreshSeaMartNow() */
+.topbar #seamartRefreshBtn{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;flex:0 0 40px!important;width:40px!important;min-width:40px!important;max-width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;gap:0!important;font-size:0!important;line-height:0!important;white-space:nowrap!important;overflow:hidden!important}
+.topbar #seamartRefreshBtn svg{display:block!important;width:22px!important;height:22px!important;flex:0 0 22px!important}
+.topbar #seamartRefreshBtn::before,.topbar #seamartRefreshBtn::after{content:none!important;display:none!important}
+.topbar #seamartRefreshStatus{display:none!important}
+</style>
 </body></html>
