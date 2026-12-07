@@ -15425,5 +15425,40 @@ html.sm-keyboard-open #modalroot .odoo-product-scroll{scroll-padding-bottom:180p
   flex:0 0 36px!important;width:100%!important;min-height:36px!important;margin:0!important;
  }
 }
+
+/* Final override: tablet/desktop cart must retain Subtotal only. Mobile is untouched. */
+@media screen and (min-width:701px) {
+ body:has(#odooPosLayout) #odooOrderPanel .odoo-order-body .ref-quick-cash,
+ body:has(#odooPosLayout) #odooOrderPanel .odoo-order-body .totalrow.grand,
+ body:has(#odooPosLayout) #odooOrderPanel .odoo-order-body .desktop-total-card {
+   display:none!important;
+   visibility:hidden!important;
+   max-height:0!important;
+   min-height:0!important;
+   height:0!important;
+   margin:0!important;
+   padding:0!important;
+   overflow:hidden!important;
+ }
+ body:has(#odooPosLayout) #odooOrderPanel .odoo-order-body #checkoutBtn {
+   margin-top:8px!important;
+ }
+}
 </style>
+
+<script id="seamart-tablet-cart-pay-label">
+(function(){
+ function cleanTabletCart(){
+  if(!window.matchMedia || !window.matchMedia('(min-width:701px)').matches) return;
+  var button=document.getElementById('checkoutBtn');
+  if(button && button.textContent.trim()!=='Bayar →') button.textContent='Bayar →';
+ }
+ cleanTabletCart();
+ if(document.body && window.MutationObserver){
+  new MutationObserver(cleanTabletCart).observe(document.body,{childList:true,subtree:true,characterData:true});
+ }
+ window.addEventListener('resize',cleanTabletCart,{passive:true});
+})();
+</script>
+
 </body></html>
