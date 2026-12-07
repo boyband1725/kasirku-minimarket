@@ -6506,6 +6506,18 @@ html body #loginroot .login-footnote{margin:14px 0 0!important;padding-top:11px!
   body:has(#odooPosLayout) .odoo-checkout{min-height:46px!important;border-radius:9px!important;font-weight:800!important}
 }
 </style>
+
+<style id="seamart-tablet-cart-cleanup-live">
+/* Tablet/PC only: show Subtotal as the only amount summary; keep HP unchanged. */
+@media screen and (min-width: 701px) {
+  #view #odooPosLayout .desktop-total-card,
+  #view #odooPosLayout .ref-quick-cash,
+  #view #odooPosLayout .totalrow.grand {
+    display: none !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="app">
@@ -15481,4 +15493,25 @@ html.sm-keyboard-open #modalroot .odoo-product-scroll{scroll-padding-bottom:180p
  }
 }
 </style>
+
+<script id="seamart-tablet-pay-label-live">
+(function(){
+  function updateTabletPayLabel(){
+    var isTabletOrPC=window.matchMedia && window.matchMedia('(min-width: 701px)').matches;
+    var button=document.getElementById('checkoutBtn');
+    if(!button) return;
+    var label=isTabletOrPC?'Bayar →':(function(){
+      var total=document.getElementById('grandtotal');
+      return 'Bayar '+(total?total.textContent:'Rp 0')+' →';
+    })();
+    if(button.textContent.trim()!==label) button.textContent=label;
+  }
+  updateTabletPayLabel();
+  if(document.body && window.MutationObserver){
+    new MutationObserver(updateTabletPayLabel).observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
+  window.addEventListener('resize',updateTabletPayLabel,{passive:true});
+})();
+</script>
+
 </body></html>
