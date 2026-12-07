@@ -13923,6 +13923,26 @@ function applySeaMartRoleAccess(){
 }
 </script>
 
+
+<script id="seamart-tablet-hide-cash-presets">
+(function(){
+  function hideTabletCashPresets(){
+    if(!window.matchMedia || !window.matchMedia('(min-width: 768px)').matches) return;
+    document.querySelectorAll('#odooOrderPanel button, #seamartDesktopCart button').forEach(function(button){
+      var label=(button.textContent||'').replace(/\\s+/g,'').replace(/^Rp/i,'');
+      if(/^(5|10|20|50|100)\\.000$/.test(label) || /^(5000|10000|20000|50000|100000)$/.test(label)){
+        button.style.setProperty('display','none','important');
+      }
+    });
+  }
+  hideTabletCashPresets();
+  if(document.body && window.MutationObserver){
+    new MutationObserver(hideTabletCashPresets).observe(document.body,{childList:true,subtree:true});
+  }
+  window.addEventListener('resize',hideTabletCashPresets,{passive:true});
+})();
+</script>
+
 </body>
 <style id="seamart-pc-payment-summary-three-column">
 /* Desktop: align Total, Uang Diterima and Kembalian as three equal payment cards. */
