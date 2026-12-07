@@ -1,3 +1,4 @@
+// Android WebView compatibility build trigger
 package id.kasirku.minimarket
 
 import android.annotation.SuppressLint
