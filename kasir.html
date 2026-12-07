@@ -6714,6 +6714,51 @@ html body #loginroot .login-footnote{margin:14px 0 0!important;padding-top:11px!
   }
 }
 </style>
+
+<style id="seamart-tablet-scroll-container-correction">
+/* Tablet landscape: .content is the single scrolling viewport.
+   Keep #view from becoming a nested scroll container so its header can stick. */
+@media screen and (min-width:700px) and (max-width:1100px) and (orientation:landscape) {
+  body.seamart-pos-fullscreen,
+  body.seamart-pos-fullscreen .app,
+  body.seamart-pos-fullscreen .main {
+    height:100dvh!important;
+    min-height:0!important;
+    max-height:100dvh!important;
+    overflow:hidden!important;
+  }
+  body.seamart-pos-fullscreen .content {
+    display:block!important;
+    height:100dvh!important;
+    min-height:0!important;
+    max-height:100dvh!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior-y:contain!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+  body.seamart-pos-fullscreen #view,
+  body:has(#odooPosLayout) .content #view {
+    display:block!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  body.seamart-pos-fullscreen .content #view > .seamart-mobile-sticky-shell,
+  body:has(#odooPosLayout) .content #view > .seamart-mobile-sticky-shell {
+    position:-webkit-sticky!important;
+    position:sticky!important;
+    top:0!important;
+    z-index:2147482500!important;
+    width:100%!important;
+    flex:none!important;
+    margin-top:0!important;
+    background:#fff!important;
+    isolation:isolate!important;
+  }
+}
+</style>
 </head>
 <body>
 <div class="app">
