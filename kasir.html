@@ -6990,6 +6990,33 @@ body:not(.seamart-pos-fullscreen) > .app > .main > header.topbar {
 }
 </style>
 
+<style id="seamart-phone-header-fit-v2">
+/* Final phone header layout: no overlap between menu, brand and actions. */
+@media screen and (max-width:600px){
+ html body .app>.main>header.topbar{box-sizing:border-box!important;display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;width:100%!important;min-width:0!important;height:60px!important;min-height:60px!important;padding:0 8px!important;gap:6px!important;overflow:visible!important}
+ html body .app>.main>header.topbar>.topbar-left{box-sizing:border-box!important;display:flex!important;flex:1 1 auto!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;width:auto!important;min-width:0!important;max-width:none!important;gap:7px!important;margin:0!important;padding:0!important;overflow:visible!important}
+ html body .app>.main>header.topbar>.topbar-left>.mobile-menu-btn{box-sizing:border-box!important;display:inline-flex!important;position:static!important;flex:0 0 72px!important;width:72px!important;min-width:72px!important;max-width:72px!important;height:38px!important;min-height:38px!important;padding:0 5px!important;margin:0!important;align-items:center!important;justify-content:center!important;gap:4px!important;white-space:nowrap!important;font-size:12px!important;border-radius:10px!important}
+ html body .app>.main>header.topbar>.topbar-left>.mobile-brand{box-sizing:border-box!important;display:flex!important;position:static!important;flex:0 0 auto!important;width:auto!important;min-width:max-content!important;max-width:none!important;align-items:baseline!important;justify-content:flex-start!important;gap:0!important;margin:0!important;padding:0!important;overflow:visible!important;white-space:nowrap!important;line-height:1!important}
+ html body .app>.main>header.topbar>.topbar-left>.mobile-brand .mobile-brand-icon{display:none!important}
+ html body .app>.main>header.topbar>.topbar-left>.mobile-brand strong{display:inline!important;flex:none!important;font-size:16px!important;font-weight:850!important;letter-spacing:-.45px!important;white-space:nowrap!important;color:#203b63!important}
+ html body .app>.main>header.topbar>.topbar-left>.mobile-brand>span:last-child{display:none!important}
+ html body .app>.main>header.topbar>.user{box-sizing:border-box!important;display:flex!important;position:static!important;flex:0 0 auto!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-end!important;width:auto!important;min-width:max-content!important;max-width:none!important;gap:4px!important;margin:0!important;padding:0!important;overflow:visible!important;transform:none!important}
+ html body .app>.main>header.topbar>.user>#seamartRefreshBtn,html body .app>.main>header.topbar>.user>.sm-live-search{box-sizing:border-box!important;display:inline-flex!important;position:static!important;inset:auto!important;float:none!important;flex:0 0 34px!important;width:34px!important;min-width:34px!important;max-width:34px!important;height:36px!important;min-height:36px!important;margin:0!important;padding:0!important;align-items:center!important;justify-content:center!important;border-radius:9px!important}
+ html body .app>.main>header.topbar>.user>#seamartRefreshBtn svg,html body .app>.main>header.topbar>.user>.sm-live-search svg{display:block!important;width:21px!important;height:21px!important}
+ html body .app>.main>header.topbar>.user>.sm-admin-menu-wrap{box-sizing:border-box!important;display:inline-flex!important;position:static!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;margin:0!important;padding:0!important}
+ html body .app>.main>header.topbar>.user>.sm-admin-menu-wrap>.sm-admin-shortcut{box-sizing:border-box!important;display:inline-flex!important;position:static!important;flex:0 0 auto!important;width:auto!important;min-width:62px!important;max-width:none!important;height:36px!important;min-height:36px!important;padding:0 6px!important;margin:0!important;align-items:center!important;justify-content:center!important;gap:4px!important;font-size:11px!important;white-space:nowrap!important;border-radius:9px!important}
+}
+@media screen and (max-width:360px){
+ html body .app>.main>header.topbar{gap:4px!important;padding-left:6px!important;padding-right:6px!important}
+ html body .app>.main>header.topbar>.topbar-left{gap:5px!important}
+ html body .app>.main>header.topbar>.topbar-left>.mobile-menu-btn{flex-basis:66px!important;width:66px!important;min-width:66px!important;max-width:66px!important;font-size:11px!important}
+ html body .app>.main>header.topbar>.topbar-left>.mobile-brand strong{font-size:15px!important}
+ html body .app>.main>header.topbar>.user{gap:3px!important}
+ html body .app>.main>header.topbar>.user>#seamartRefreshBtn,html body .app>.main>header.topbar>.user>.sm-live-search{flex-basis:32px!important;width:32px!important;min-width:32px!important;max-width:32px!important}
+ html body .app>.main>header.topbar>.user>.sm-admin-menu-wrap>.sm-admin-shortcut{min-width:58px!important;padding:0 4px!important}
+}
+</style>
+
 </head>
 <body>
 <div class="app">
