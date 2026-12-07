@@ -7107,7 +7107,7 @@ body:not(.seamart-pos-fullscreen) > .app > .main > header.topbar {
 </div>
 <div id="modalroot"></div><div id="loginroot"></div>
 <input id="csvfile" type="file" accept=".csv,text/csv" class="hidden">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" crossorigin="anonymous" onerror="(function(){var fallback=document.createElement('script');fallback.src='https://unpkg.com/@supabase/supabase-js@2';fallback.crossOrigin='anonymous';fallback.onerror=function(){var status=document.getElementById('cloudLoginError');if(status)status.textContent='Pustaka login gagal dimuat. Periksa koneksi internet lalu muat ulang halaman.';};document.head.appendChild(fallback);})()"></script>
 <script>
 const KEY='seamart_web_preview_v1';
 let db=load(),cart=[];
