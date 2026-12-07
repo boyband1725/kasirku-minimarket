@@ -7161,12 +7161,10 @@ body:not(.seamart-pos-fullscreen) > .app > .main > header.topbar {
   // The query flag can be lost by domain/CDN redirects, while the Android WebView
   // user agent remains available on the final login page.
   // Keep this parser-blocking so the Supabase global exists before app code runs.
-  var queryPlatform = new URLSearchParams(window.location.search).get('seamartPlatform');
-  var ua = navigator.userAgent || '';
-  var isAndroid = queryPlatform === 'android' || /Android/i.test(ua);
-  var src = isAndroid
-    ? 'https://unpkg.com/@supabase/supabase-js@2.119.2'
-    : 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2';
+  // Use the same CDN on Android WebView and desktop browsers.
+  // Android previously used unpkg, which can fail in some WebView/network
+  // environments and prevent the Supabase client from initializing.
+  var src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2';
   document.write('<script src="' + src + '" crossorigin="anonymous"><\/script>');
 })();
 </script>
