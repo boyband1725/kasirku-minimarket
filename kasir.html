@@ -6642,6 +6642,31 @@ html body #loginroot .login-footnote{margin:14px 0 0!important;padding-top:11px!
   }
 }
 </style>
+
+<style id="seamart-dashboard-header-fixed-v3">
+/* Tablet Dashboard: pin the topbar to the viewport; reserve its original space.
+   Scope is dashboard only, and never applies to cashier or phone layouts. */
+@media screen and (min-width:701px) and (max-width:1100px) {
+  body.seamart-dashboard > .app > .main > header.topbar {
+    position:fixed!important;
+    top:0!important;
+    left:0!important;
+    right:0!important;
+    width:100%!important;
+    height:64px!important;
+    min-height:64px!important;
+    max-height:64px!important;
+    box-sizing:border-box!important;
+    z-index:2147483000!important;
+    background:#fff!important;
+    transform:none!important;
+  }
+  body.seamart-dashboard > .app > .main > .content {
+    padding-top:90px!important;
+    scroll-margin-top:64px!important;
+  }
+}
+</style>
 </head>
 <body>
 <div class="app">
