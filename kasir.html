@@ -9006,72 +9006,7 @@ async function printReceiptNow(id,isCopy=false){
     const logoAt=paperHtml.indexOf(logoSrc);
     if(logoAt>=0)paperHtml=paperHtml.slice(0,logoAt)+'data:image/png;base64,'+thermalLogoBase64+paperHtml.slice(logoAt+logoSrc.length);
     const printHtml='<!doctype html><html><head><meta charset="utf-8"><title>Cetak Struk</title><style>@page{size:58mm auto;margin:2mm}*{box-sizing:border-box}html,body{width:100%;margin:0;padding:0}body{font:13px/1.45 Arial,sans-serif;font-weight:600;letter-spacing:.12px;color:#000;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}.paper{width:100%;max-width:54mm;margin:0 auto;padding:0 1mm;overflow:visible}.sm-receipt-brand{display:block;width:100%;max-width:100%;margin:0 auto 3mm;text-align:center;overflow:visible}.sm-receipt-brand img{display:block;width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;margin:0 auto}.sm-receipt-brand svg{display:block;width:100%;height:auto;max-width:100%}.sm-receipt-paper img{max-width:100%;height:auto;object-fit:contain}.sm-receipt-detail,.sm-receipt-total{display:flex;justify-content:space-between;gap:4px;margin:7px 0}.sm-receipt-item{margin:9px 0}.sm-receipt-name{font-weight:800;overflow-wrap:anywhere;color:#000}.sm-receipt-detail{font-weight:600;color:#000}.sm-receipt-total{font-weight:900;color:#000}.sm-receipt-thanks{text-align:center}hr{border:0;border-top:1px dashed #777}</style></head><body><article class="paper">'+copy+(paper?paperHtml:"")+'</article>
-<style id="seamart-phone-header-fit-v1">
-/* Phone-only header fit: remove the extra top offset and keep all controls on one row.
-   Tablet and desktop layouts are intentionally untouched. */
-@media screen and (max-width:600px){
-  body:not(.seamart-pos-fullscreen) .main>header.topbar{
-    top:-58px!important;
-    left:0!important;right:0!important;
-    width:100%!important;max-width:100vw!important;
-    height:56px!important;min-height:56px!important;
-    display:flex!important;flex-wrap:nowrap!important;
-    align-items:center!important;justify-content:space-between!important;
-    gap:6px!important;padding:0 8px!important;
-    box-sizing:border-box!important;overflow:visible!important;
-  }
-  body:not(.seamart-pos-fullscreen) .topbar-left{
-    display:flex!important;flex:0 1 auto!important;
-    min-width:0!important;align-items:center!important;gap:7px!important;
-  }
-  body:not(.seamart-pos-fullscreen) .topbar-left .mobile-menu-btn{
-    flex:0 0 auto!important;min-width:70px!important;width:auto!important;
-    height:40px!important;padding:0 9px!important;
-    font-size:12px!important;white-space:nowrap!important;
-  }
-  body:not(.seamart-pos-fullscreen) .topbar-left .mobile-brand{
-    display:flex!important;flex:0 1 auto!important;min-width:0!important;
-    align-items:center!important;gap:3px!important;
-    font-size:15px!important;white-space:nowrap!important;
-  }
-  body:not(.seamart-pos-fullscreen) .topbar-left .mobile-brand strong{font-size:15px!important}
-  body:not(.seamart-pos-fullscreen) .topbar-left .mobile-brand>span:not(.mobile-brand-icon){display:none!important}
-  body:not(.seamart-pos-fullscreen) .topbar .user{
-    display:flex!important;flex:1 1 auto!important;min-width:0!important;
-    width:auto!important;max-width:none!important;
-    justify-content:flex-end!important;align-items:center!important;
-    flex-wrap:nowrap!important;gap:6px!important;margin:0!important;
-  }
-  body:not(.seamart-pos-fullscreen) .topbar .user>*{flex-shrink:0!important}
-  body:not(.seamart-pos-fullscreen) .topbar #seamartRefreshBtn,
-  body:not(.seamart-pos-fullscreen) .topbar .sm-live-search{
-    flex:0 0 40px!important;width:40px!important;min-width:40px!important;
-    max-width:40px!important;height:40px!important;min-height:40px!important;
-    padding:0!important;margin:0!important;
-  }
-  body:not(.seamart-pos-fullscreen) .topbar .sm-admin-menu-wrap{flex:0 0 auto!important}
-  body:not(.seamart-pos-fullscreen) .topbar .sm-admin-shortcut{
-    display:inline-flex!important;align-items:center!important;justify-content:center!important;
-    gap:4px!important;min-width:58px!important;width:auto!important;
-    height:40px!important;padding:0 8px!important;font-size:12px!important;
-    white-space:nowrap!important;
-  }
-  body:not(.seamart-pos-fullscreen) .topbar #sessionUser,
-  body:not(.seamart-pos-fullscreen) .topbar #sessionAvatar,
-  body:not(.seamart-pos-fullscreen) .topbar #mobileCartTrigger,
-  body:not(.seamart-pos-fullscreen) .topbar .sm-order-notify-wrap,
-  body:not(.seamart-pos-fullscreen) .topbar #seamartRefreshStatus{display:none!important}
-}
-@media screen and (max-width:380px){
-  body:not(.seamart-pos-fullscreen) .main>header.topbar{gap:4px!important;padding-left:6px!important;padding-right:6px!important}
-  body:not(.seamart-pos-fullscreen) .topbar-left{gap:5px!important}
-  body:not(.seamart-pos-fullscreen) .topbar-left .mobile-menu-btn{min-width:64px!important;padding:0 7px!important;font-size:11px!important}
-  body:not(.seamart-pos-fullscreen) .topbar-left .mobile-brand strong{font-size:14px!important}
-  body:not(.seamart-pos-fullscreen) .topbar #seamartRefreshBtn,
-  body:not(.seamart-pos-fullscreen) .topbar .sm-live-search{flex-basis:36px!important;width:36px!important;min-width:36px!important;max-width:36px!important}
-  body:not(.seamart-pos-fullscreen) .topbar .sm-admin-shortcut{min-width:52px!important;padding:0 6px!important}
-}
-</style>
+
 </body></html>';
    w.document.open();w.document.write(printHtml);w.document.close();w.focus();w.print();const b=document.getElementById('smPrintAgainBtn');if(b){b.textContent='Cetak Lagi';b.dataset.copy='1';}return;
   }
@@ -16140,5 +16075,15 @@ html.sm-keyboard-open #modalroot .odoo-product-scroll{scroll-padding-bottom:180p
 
 
 
+</style>
+<style id="seamart-phone-header-top-offset-fix-v1">
+/* Phone only: move the fixed header into the top reserved header slot.
+   Existing phone sizing rules remain in force; tablet/desktop are untouched. */
+@media screen and (max-width:600px){
+ body:not(.seamart-pos-fullscreen) .main>header.topbar{
+   position:fixed!important;top:-58px!important;left:0!important;right:0!important;
+   width:100%!important;max-width:100vw!important;z-index:100!important;
+ }
+}
 </style>
 </body></html>
