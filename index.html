@@ -15,7 +15,7 @@
     // Without these, the WebView is mistaken for a regular browser.
     (function () {
       var target = new URL('./kasir.html', window.location.href);
-      target.searchParams.set('v', '20261208-android-webview-fix-04');
+      target.searchParams.set('v', '20261209-android-supabase-umd-fix-v1');
       var incoming = new URLSearchParams(window.location.search);
       ['seamartPlatform', 'seamartAppVersion'].forEach(function (key) {
         var value = incoming.get(key);
@@ -28,6 +28,6 @@
 <body style="font-family:system-ui,sans-serif;padding:24px;color:#173326">
   <h2>SeaMart POS</h2>
   <p>Membuka dashboard kasir…</p>
-  <p><a href="./kasir.html?v=20261208-android-webview-fix-04">Klik di sini jika halaman tidak berpindah otomatis.</a></p>
+  <p><a href="./kasir.html?v=20261209-android-supabase-umd-fix-v1">Klik di sini jika halaman tidak berpindah otomatis.</a></p>
 </body>
 </html>
