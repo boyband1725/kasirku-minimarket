@@ -2,7 +2,7 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="seamart-build" content="20261208-supabase-login-cdn-fallback-v2"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="seamart-build" content="20261209-android-supabase-umd-fix-v1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SeaMart POS — Web</title>
 <style>
 :root{--ink:#20252b;--muted:#77808b;--line:#e8ebef;--bg:#f5f7f9;--green:#16845b;--green2:#e8f5ef;--nav:#202a34;--white:#fff;--shadow:0 5px 22px #17212b0b}
@@ -7157,15 +7157,12 @@ body:not(.seamart-pos-fullscreen) > .app > .main > header.topbar {
 <input id="csvfile" type="file" accept=".csv,text/csv" class="hidden">
 <script>
 (function () {
-  // Detect Android by both the app query flag and the native WebView user agent.
-  // The query flag can be lost by domain/CDN redirects, while the Android WebView
-  // user agent remains available on the final login page.
-  // Keep this parser-blocking so the Supabase global exists before app code runs.
-  // Use the same CDN on Android WebView and desktop browsers.
-  // Android previously used unpkg, which can fail in some WebView/network
-  // environments and prevent the Supabase client from initializing.
-  var src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2';
-  document.write('<script src="' + src + '" crossorigin="anonymous"><\/script>');
+  // Load the browser UMD build explicitly so Android WebView receives window.supabase.
+  // Pin the version and keep a second CDN fallback; do not load the package's
+  // default module entry, which may not expose the expected browser global.
+  var primary = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js';
+  var fallback = 'https://unpkg.com/@supabase/supabase-js@2.49.1/dist/umd/supabase.js';
+  document.write('<script src="' + primary + '" crossorigin="anonymous" onerror="this.onerror=null;this.src=\'' + fallback + '\';"><\/script>');
 })();
 </script>
 <script>
