@@ -2,7 +2,7 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="seamart-build" content="20261209-android-supabase-umd-fix-v1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="seamart-build" content="20261209-mobile-screen-fit-v1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SeaMart POS — Web</title>
 <style>
 :root{--ink:#20252b;--muted:#77808b;--line:#e8ebef;--bg:#f5f7f9;--green:#16845b;--green2:#e8f5ef;--nav:#202a34;--white:#fff;--shadow:0 5px 22px #17212b0b}
@@ -4333,6 +4333,29 @@ body.seamart-pos-fullscreen .odoo-scan-hint{display:none!important}
 @media(max-width:1100px){.topbar-left{gap:8px!important;flex:1 1 auto!important;min-width:0!important}.topbar-left .mobile-brand{flex:0 1 auto!important;min-width:0!important}.topbar-left .mobile-brand strong{white-space:nowrap!important}.seamart-header-refresh{flex:0 0 38px!important;width:38px!important;min-width:38px!important;height:38px!important;min-height:38px!important;margin-left:auto!important}.topbar .user{flex:0 0 auto!important;min-width:0!important}.topbar .user #seamartRefreshStatus{display:none!important}}
 @media(max-width:520px){.topbar{flex-wrap:nowrap!important;justify-content:space-between!important}.topbar-left{gap:7px!important}.topbar-left .mobile-brand{gap:4px!important}.topbar-left .mobile-brand strong{font-size:18px!important}.topbar-left .mobile-brand>span:last-child{font-size:9px!important}.seamart-header-refresh{width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;flex-basis:36px!important}.topbar .user{gap:4px!important}.topbar .user .sm-live-search,.topbar .user .sm-admin-shortcut{flex-shrink:0!important}}
 
+
+/* SeaMart mobile screen fit: phone only; tablet and desktop remain unchanged */
+@media (max-width:600px){
+ html{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
+ body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+ .app{display:block!important;width:100%!important;max-width:100%!important;min-height:100svh!important}
+ .main{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important}
+ .content{width:100%!important;max-width:100%!important;min-width:0!important;padding:12px 10px calc(18px + env(safe-area-inset-bottom))!important}
+ .topbar{position:sticky!important;top:0!important;z-index:20!important;width:100%!important;max-width:100%!important;padding-left:12px!important;padding-right:12px!important}
+ .pagehead{gap:10px!important;margin-bottom:14px!important}
+ .pagehead h1{font-size:20px!important;line-height:1.25!important}
+ .toolbar{width:100%;min-width:0}
+ .field,.search{max-width:100%;min-width:0}
+ .panel,.stat,.odoo-category-panel,.odoo-catalog-panel,.odoo-order-panel{min-width:0;max-width:100%}
+ .tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .modalback{padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))!important;overflow-y:auto!important}
+ .modal{width:100%!important;max-width:480px!important;max-height:calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;overflow-y:auto!important}
+ #loginroot .login-screen{width:100%!important;min-height:100svh!important;height:100dvh!important;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))!important;overflow-y:auto!important}
+ #loginroot .login-card{width:min(420px,100%)!important;max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;padding:22px 18px!important;overflow-y:auto!important}
+ .odoo-pos-layout{width:100%!important;max-width:100%!important;min-width:0!important}
+ .odoo-catalog-panel,.odoo-order-panel{width:100%!important;min-width:0!important}
+ #posproducts .odoo-product{min-width:0!important}
+}
 </style>
 <script>
 window.__seamartRuntimeError = '';
