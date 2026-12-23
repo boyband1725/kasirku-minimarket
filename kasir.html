@@ -4381,6 +4381,9 @@ window.__seamartShowRuntimeError = function(message) {
   if (target) target.textContent = window.__seamartRuntimeError;
 };
 window.addEventListener('error', function(e) {
+  // Browser resource failures (especially remote product photos) also fire "error".
+  // They are not JavaScript exceptions and must not trigger the POS error panel.
+  if (e.target && e.target !== window) return;
   var detail = e.message || 'Kesalahan JavaScript';
   if (e.filename) detail += ' · ' + e.filename.split('/').pop();
   if (e.lineno) detail += ' · baris ' + e.lineno;
@@ -8048,7 +8051,7 @@ function knownCatalogProductPhoto(p){
 
 function productPicture(p){
  const sharedPhoto=p.foto||p.image_url||knownCatalogProductPhoto(p);
- if(sharedPhoto)return '<img src="'+esc(sharedPhoto)+'" alt="Foto kemasan '+esc(p.nama||'produk')+'" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:contain;border-radius:8px;background:#fff">';
+ if(sharedPhoto)return '<img src="'+esc(sharedPhoto)+'" alt="Foto kemasan '+esc(p.nama||'produk')+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.parentElement.textContent=\'▧\'" style="width:100%;height:100%;object-fit:contain;border-radius:8px;background:#fff">';
  const cigarettePhoto=knownCigarettePhoto(p);
  if(cigarettePhoto)return '<img src="'+cigarettePhoto+'" alt="Foto kemasan '+esc(p.nama||'produk')+'" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:contain;border-radius:8px;background:#fff">';
  return categoryIcon(p);
